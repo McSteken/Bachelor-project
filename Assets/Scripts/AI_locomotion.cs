@@ -13,6 +13,8 @@ public class AIlocomotion : MonoBehaviour
 
     public GameObject[] towers;
 
+    private GameObject enemy;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -31,7 +33,20 @@ public class AIlocomotion : MonoBehaviour
         }
         int minIndex = Array.IndexOf(distances, distances.Min());
 
-        // Agent sets destination to closest tower
-        agent.destination = towers[minIndex].transform.position;
+        if (enemy)
+        {
+            agent.destination = enemy.transform.position;
+        }
+        {
+            // Agent sets destination to closest tower
+            agent.destination = towers[minIndex].transform.position;
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        enemy = other.gameObject;
+        agent.destination = enemy.transform.position;
+        Debug.Log("Collision");
     }
 }
