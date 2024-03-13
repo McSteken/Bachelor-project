@@ -13,20 +13,31 @@
 		_RimColor("Rim Color", Color) = (1,1,1,1)
 		_RimAmount("Rim Amount", Range(0, 1)) = 0.716
 		_RimThreshold("Rim Threshold", Range(0, 1)) = 0.1
+
+
 	}
 	SubShader
 	{
-		Pass
-		{	
-			Tags
+		Tags
 			{
+				"Queue" = "Geometry"
+				"RenderType" = "Opaque"
+				
 				"LightMode" = "ForwardBase"
 				"PassFlags" = "OnlyDirectional"
 				}
+		Pass
+		{	
+			
+			
+			
+
 			CGPROGRAM
 			#pragma vertex vert
 			#pragma fragment frag
 			#pragma multi_compile_fwdbase
+			#pragma shader_feature_local _ _RENDERMODE_CUTOUT
+			
 			
 			
 			#include "UnityCG.cginc"
@@ -51,10 +62,13 @@
 
 			sampler2D _MainTex;
 			float4 _MainTex_ST;
+
 			
 			v2f vert (appdata v)
 			{
+				
 				v2f o;
+				
 				o.viewDir = WorldSpaceViewDir(v.vertex);
 				o.pos = UnityObjectToClipPos(v.vertex);
 				o.uv = TRANSFORM_TEX(v.uv, _MainTex);
@@ -101,4 +115,7 @@
 		}
 		UsePass "Legacy Shaders/VertexLit/SHADOWCASTER"
 	}
+	Fallback "Diffuse"
+
+	
 }
