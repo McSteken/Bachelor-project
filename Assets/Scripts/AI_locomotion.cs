@@ -8,12 +8,15 @@ using UnityEngine.AI;
 public class AIlocomotion : MonoBehaviour
 {
     NavMeshAgent agent;
-
+    
     float[] distances;
 
     public GameObject[] towers;
 
-    private GameObject enemy;
+    public GameObject enemy = null;
+
+    public float collisionRadius = 1.0f;
+    public LayerMask agentLayer;
 
     // Start is called before the first frame update
     void Start()
@@ -21,6 +24,9 @@ public class AIlocomotion : MonoBehaviour
         towers = GameObject.FindGameObjectsWithTag("Tower");
         agent = GetComponent<NavMeshAgent>();
         distances = new float[towers.Length];
+
+        agentLayer = LayerMask.GetMask("Agent");
+        InvokeRepeating("CheckForCollisions", 0f, 0.1f); // Periodically check for collisions
     }
 
     // Update is called once per frame
@@ -33,20 +39,29 @@ public class AIlocomotion : MonoBehaviour
         }
         int minIndex = Array.IndexOf(distances, distances.Min());
 
-        if (enemy)
-        {
-            agent.destination = enemy.transform.position;
-        }
-        {
-            // Agent sets destination to closest tower
-            agent.destination = towers[minIndex].transform.position;
-        }
+        // Agent sets destination to closest tower
+        agent.destination = towers[minIndex].transform.position;
     }
 
-    private void OnTriggerEnter(Collider other)
+    void CheckForCollisions()
     {
-        enemy = other.gameObject;
-        agent.destination = enemy.transform.position;
-        Debug.Log("Collision");
+        Collider[] hitCollider = Physics.OverlapSphere(transform.position, collisionRadius, agentLayer);
+
+        // Check if there has been a collision
+        if (hitCollider.Length != 0)
+        {
+            // Check if object is not colliding with itself
+            if (hitCollider[0].gameObject != gameObject)
+            {
+                enemy = hitCollider[0].gameObject;
+                Debug.Log("Collision");
+                agent.isStopped = true;
+            }
+        }
+        else
+        {
+            agent.isStopped = false;
+        }
+        
     }
 }
