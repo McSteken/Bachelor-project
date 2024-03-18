@@ -8,6 +8,7 @@ using UnityEngine.AI;
 public class AIlocomotion : MonoBehaviour
 {
     NavMeshAgent agent;
+    Rigidbody rb;
     
     float[] distances;
 
@@ -15,18 +16,13 @@ public class AIlocomotion : MonoBehaviour
 
     public GameObject enemy = null;
 
-    public float collisionRadius = 1.0f;
-    public LayerMask agentLayer;
-
     // Start is called before the first frame update
     void Start()
     {
         towers = GameObject.FindGameObjectsWithTag("Tower");
         agent = GetComponent<NavMeshAgent>();
+        rb = GetComponent<Rigidbody>();
         distances = new float[towers.Length];
-
-        agentLayer = LayerMask.GetMask("Agent");
-        InvokeRepeating("CheckForCollisions", 0f, 0.1f); // Periodically check for collisions
     }
 
     // Update is called once per frame
@@ -39,29 +35,25 @@ public class AIlocomotion : MonoBehaviour
         }
         int minIndex = Array.IndexOf(distances, distances.Min());
 
-        // Agent sets destination to closest tower
-        agent.destination = towers[minIndex].transform.position;
+        if (!enemy)
+        {
+            // Agent sets destination to closest tower
+            agent.destination = towers[minIndex].transform.position;
+
+            // allows the agent to walk again
+            agent.isStopped = false;
+            rb.isKinematic = false;
+        }
     }
 
-    void CheckForCollisions()
+    private void OnCollisionEnter(Collision collision)
     {
-        Collider[] hitCollider = Physics.OverlapSphere(transform.position, collisionRadius, agentLayer);
-
-        // Check if there has been a collision
-        if (hitCollider.Length != 0)
+        if (collision.gameObject.tag == "Agent")
         {
-            // Check if object is not colliding with itself
-            if (hitCollider[0].gameObject != gameObject)
-            {
-                enemy = hitCollider[0].gameObject;
-                Debug.Log("Collision");
-                agent.isStopped = true;
-            }
+            enemy = collision.gameObject;
+            agent.isStopped = true; // stops agent from pathing
+            rb.isKinematic = true; // adds physics to prevent agent from sliding while supposed to be still
+            Debug.Log("Collision with agent");
         }
-        else
-        {
-            agent.isStopped = false;
-        }
-        
     }
 }

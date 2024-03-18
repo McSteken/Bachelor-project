@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.18122235, g: 0.22682112, b: 0.30734268, a: 1}
+  m_IndirectSpecularColor: {r: 0.18123008, g: 0.2268303, b: 0.3073443, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -818,17 +818,45 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1406183497}
     m_Modifications:
+    - target: {fileID: 1283258876082855053, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+      propertyPath: damage
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1283258876082855053, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+      propertyPath: health
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1283258876082855053, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+      propertyPath: maxHealth
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1283258876082855053, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+      propertyPath: locomotion
+      value: 
+      objectReference: {fileID: 2015164298}
+    - target: {fileID: 6133623874037200041, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+      propertyPath: m_Drag
+      value: 1000
+      objectReference: {fileID: 0}
     - target: {fileID: 6133623874037200041, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
       propertyPath: m_Mass
-      value: 1
+      value: 1000
       objectReference: {fileID: 0}
     - target: {fileID: 6133623874037200041, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
       propertyPath: m_UseGravity
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6133623874037200041, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+      propertyPath: m_IsKinematic
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7599640583960634527, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
       propertyPath: m_Name
       value: TestAI
+      objectReference: {fileID: 0}
+    - target: {fileID: 7599640583960634527, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+      propertyPath: m_TagString
+      value: Agent
       objectReference: {fileID: 0}
     - target: {fileID: 8618958274745536183, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1742,9 +1770,45 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1406183497}
     m_Modifications:
+    - target: {fileID: -8076929028415079849, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+      propertyPath: m_Radius
+      value: 1.14
+      objectReference: {fileID: 0}
+    - target: {fileID: 1283258876082855053, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+      propertyPath: damage
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1283258876082855053, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+      propertyPath: health
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1283258876082855053, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+      propertyPath: maxHealth
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1283258876082855053, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+      propertyPath: locomotion
+      value: 
+      objectReference: {fileID: 2092449829}
+    - target: {fileID: 6133623874037200041, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+      propertyPath: m_Drag
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6133623874037200041, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+      propertyPath: m_Mass
+      value: 1000
+      objectReference: {fileID: 0}
+    - target: {fileID: 6133623874037200041, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+      propertyPath: m_IsKinematic
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7599640583960634527, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
       propertyPath: m_Name
       value: TestAI
+      objectReference: {fileID: 0}
+    - target: {fileID: 7599640583960634527, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+      propertyPath: m_TagString
+      value: Agent
       objectReference: {fileID: 0}
     - target: {fileID: 8618958274745536183, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2211,6 +2275,28 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1840236577}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &2015164298 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5670622027300911884, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+  m_PrefabInstance: {fileID: 812325851}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04669f41430b85d459a47a815878041e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2092449829 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5670622027300911884, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+  m_PrefabInstance: {fileID: 1666406180}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 04669f41430b85d459a47a815878041e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
