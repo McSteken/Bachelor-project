@@ -9,41 +9,73 @@ public class AIlocomotion : MonoBehaviour
 {
     NavMeshAgent agent;
     Rigidbody rb;
-    
-    float[] distances;
 
-    public GameObject[] towers;
+    private GameObject[] towers;
+    private GameObject[] agents;
 
     public GameObject enemy = null;
+
+    public float detectRange;
+    public float speed;
 
     // Start is called before the first frame update
     void Start()
     {
         towers = GameObject.FindGameObjectsWithTag("Tower");
+        agents = GameObject.FindGameObjectsWithTag("Agent");
         agent = GetComponent<NavMeshAgent>();
         rb = GetComponent<Rigidbody>();
-        distances = new float[towers.Length];
     }
 
     // Update is called once per frame
+    // TODO: Add so that the destination is not updated every frame, unecessary computations
     void Update()
     {
-        // Calculates the manhattan distance between AI and towers
-        for (int i = 0; i < towers.Length; i++) // TODO: Add so that the destination is not updated every frame, unecessary computations 
-        {
-            distances[i] = Mathf.Abs(transform.position.x - towers[i].transform.position.x) + Mathf.Abs(transform.position.z - towers[i].transform.position.z);
-        }
-        int minIndex = Array.IndexOf(distances, distances.Min());
+        towers = GameObject.FindGameObjectsWithTag("Tower");
+        agents = GameObject.FindGameObjectsWithTag("Agent");
 
-        if (!enemy)
+        GameObject[] allHostiles = towers.Concat(agents).ToArray();
+
+        float[] distances = new float[allHostiles.Length];
+        float[] towerDistances = new float[towers.Length];
+
+        // Calculates the eucledian distance from the agent to all other hostiles
+        for (int i = 0; i < allHostiles.Length; i++) 
+        {
+            if (transform.position != allHostiles[i].transform.position) // dont include agent itself
+            {
+                distances[i] = Vector3.Distance(transform.position, allHostiles[i].transform.position);
+            }
+            else
+            {
+                distances[i] = 2e21f; // ser till så att avståndet till sig själv inte ställer till problem
+            }
+        }
+        // Calculates distance from agent to towers, might be able to optimize, currently duplicate calculations since they were calced in previous loop
+        for (int i = 0; i < towers.Length; i++)
+        {
+            towerDistances[i] = Vector3.Distance(transform.position, towers[i].transform.position);
+        }
+        int minIndexHostiles = Array.IndexOf(distances, distances.Min());
+        int minIndexTowers = Array.IndexOf(towerDistances, towerDistances.Min());
+
+        // If no enemy is targeted but one is in range
+        if (!enemy && distances[minIndexHostiles] <= detectRange)
+        {
+            agent.destination = allHostiles[minIndexHostiles].transform.position;
+        }
+        // No enemy is targeted
+        else if (!enemy)
         {
             // Agent sets destination to closest tower
-            agent.destination = towers[minIndex].transform.position;
+            agent.destination = towers[minIndexTowers].transform.position;
 
-            // allows the agent to walk again
+            // allows the agent to walk again if it was in a fight
             agent.isStopped = false;
             rb.isKinematic = false;
         }
+
+        Debug.Log(distances[minIndexHostiles]);
     }
 
     private void OnCollisionEnter(Collision collision)

@@ -1,0 +1,17 @@
+Pathing av agent:
+Kolla om det finns fiender/torn inom radie
+	Gå mot fiende/torn tills fiende/torn är borta
+annars,
+	gå mot närmaste torn
+
+Spelare som tagit ner flest torn vinner, eller tagit ner alla
+
+Implementera algoritm, lägg till olika typer av karaktärer
+
+ideer:
+
+Karaktär som springer fram och slår ner folk från broarna.
+
+Gör spelaren större, lika stor som tornen nästan för att se modellerna tydligare och för att matcha det fysiska kortens storlek.
+	
+Gör tornen mindre, smalare

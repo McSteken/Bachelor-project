@@ -30,11 +30,11 @@ Material:
     m_Ints: []
     m_Floats:
     - _Glossiness: 32
-    - _RimAmount: 0.716
-    - _RimThreshold: 0.1
+    - _RimAmount: 0.729
+    - _RimThreshold: 0.106
     m_Colors:
     - _AmbientColor: {r: 0.4, g: 0.4, b: 0.4, a: 1}
-    - _Color: {r: 0.374466, g: 0.5418745, b: 0.9339623, a: 1}
+    - _Color: {r: 0.13976283, g: 0.2679245, b: 0, a: 1}
     - _RimColor: {r: 1, g: 1, b: 1, a: 1}
     - _SpecularColor: {r: 0.9, g: 0.9, b: 0.9, a: 1}
   m_BuildTextureStacks: []
