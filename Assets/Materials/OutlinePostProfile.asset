@@ -103,13 +103,13 @@ MonoBehaviour:
     overrideState: 1
     value: 1
   normalThreshold:
-    overrideState: 0
-    value: 0.4
+    overrideState: 1
+    value: 0.122
   depthNormalThreshold:
-    overrideState: 0
+    overrideState: 1
     value: 0.5
   depthNormalThresholdScale:
-    overrideState: 0
+    overrideState: 1
     value: 7
   color:
     overrideState: 1
