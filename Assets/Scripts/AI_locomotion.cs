@@ -16,6 +16,7 @@ public class AIlocomotion : MonoBehaviour
     public GameObject enemy = null;
 
     public float detectRange;
+    public float attackRange;
     public float speed;
 
     // Start is called before the first frame update
@@ -59,11 +60,21 @@ public class AIlocomotion : MonoBehaviour
         int minIndexHostiles = Array.IndexOf(distances, distances.Min());
         int minIndexTowers = Array.IndexOf(towerDistances, towerDistances.Min());
 
+        // If enemy is within attack range
+        if (distances[minIndexHostiles] <= attackRange)
+        {
+            enemy = allHostiles[minIndexHostiles];
+            agent.isStopped = true; // stops agent from pathing
+            rb.isKinematic = true; // adds physics to prevent agent from sliding while supposed to be still
+            Debug.Log("Attacking agent");
+        }
+
         // If no enemy is targeted but one is in range
-        if (!enemy && distances[minIndexHostiles] <= detectRange)
+        else if (!enemy && distances[minIndexHostiles] <= detectRange)
         {
             agent.destination = allHostiles[minIndexHostiles].transform.position;
         }
+
         // No enemy is targeted
         else if (!enemy)
         {
@@ -78,14 +89,19 @@ public class AIlocomotion : MonoBehaviour
         Debug.Log(distances[minIndexHostiles]);
     }
 
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.tag == "Agent")
-        {
+    /* 
+
+     private void OnCollisionEnter(Collision collision)
+     {
+         if (collision.gameObject.tag == "Agent")
+         {            
             enemy = collision.gameObject;
-            agent.isStopped = true; // stops agent from pathing
-            rb.isKinematic = true; // adds physics to prevent agent from sliding while supposed to be still
-            Debug.Log("Collision with agent");
-        }
-    }
+             agent.isStopped = true; // stops agent from pathing
+             rb.isKinematic = true; // adds physics to prevent agent from sliding while supposed to be still
+             Debug.Log("Attacking agent");
+
+         }
+     }
+
+     */
 }
