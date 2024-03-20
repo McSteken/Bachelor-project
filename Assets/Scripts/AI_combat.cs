@@ -4,17 +4,19 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class AI_combat : MonoBehaviour
-{
+{ 
+
     public float health;
     public float maxHealth;
-    public float damage;
+    public float baseDamage;
+    public string elementType;
+    public string team;
 
     [SerializeField] AIlocomotion locomotion;
 
     // Start is called before the first frame update
     void Start()
     {
-
     }
 
     // Update is called once per frame
@@ -38,6 +40,102 @@ public class AI_combat : MonoBehaviour
 
     void DealDamage()
     {
-        locomotion.enemy.GetComponent<AI_combat>().health -= damage; // Deal damage to enemy
+        AI_combat enemyCombat = locomotion.enemy.GetComponent<AI_combat>(); //Get enemy
+        enemyCombat.health -= baseDamage; //Deal base damage to enemy
+
+        // Deal enemy damage depending on element type of both
+        switch (elementType)
+        {
+            case "fire":
+                switch (enemyCombat.elementType)
+                {
+                    case "fire":
+                        enemyCombat.health -= 0;
+                        break;
+
+                    case "water":
+                        enemyCombat.health -= 0;
+                        break;
+
+                    case "earth":
+                        enemyCombat.health -= 0;
+                        break;
+
+                    case "wind":
+                        enemyCombat.health -= 0;
+                        break;
+                }
+
+                break;
+
+            case "water":
+
+                switch (enemyCombat.elementType)
+                {
+                    case "fire":
+                        enemyCombat.health -= 0;
+                        break;
+
+                    case "water":
+                        enemyCombat.health -= 0;
+                        break;
+
+                    case "earth":
+                        enemyCombat.health -= 0;
+                        break;
+
+                    case "wind":
+                        enemyCombat.health -= 0;
+                        break;
+                }
+
+                break;
+
+            case "earth":
+
+                switch (enemyCombat.elementType)
+                {
+                    case "fire":
+                        enemyCombat.health -= 0;
+                        break;
+
+                    case "water":
+                        enemyCombat.health -= 0;
+                        break;
+
+                    case "earth":
+                        enemyCombat.health -= 0;
+                        break;
+
+                    case "wind":
+                        enemyCombat.health -= 0;
+                        break;
+                }
+
+                break;
+
+            case "wind":
+
+                switch (enemyCombat.elementType)
+                {
+                    case "fire":
+                        enemyCombat.health -= 0;
+                        break;
+
+                    case "water":
+                        enemyCombat.health -= 0;
+                        break;
+
+                    case "earth":
+                        enemyCombat.health -= 0;
+                        break;
+
+                    case "wind":
+                        enemyCombat.health -= 0;
+                        break;
+                }
+
+                break;
+        }
     }
 }

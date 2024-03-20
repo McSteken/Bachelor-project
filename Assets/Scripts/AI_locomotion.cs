@@ -8,7 +8,6 @@ using UnityEngine.AI;
 public class AIlocomotion : MonoBehaviour
 {
     NavMeshAgent agent;
-    Rigidbody rb;
 
     private GameObject[] towers;
     private GameObject[] agents;
@@ -16,7 +15,7 @@ public class AIlocomotion : MonoBehaviour
     public GameObject enemy = null;
 
     public float detectRange;
-    public float speed;
+    public float attackRange;
 
     // Start is called before the first frame update
     void Start()
@@ -24,7 +23,6 @@ public class AIlocomotion : MonoBehaviour
         towers = GameObject.FindGameObjectsWithTag("Tower");
         agents = GameObject.FindGameObjectsWithTag("Agent");
         agent = GetComponent<NavMeshAgent>();
-        rb = GetComponent<Rigidbody>();
     }
 
     // Update is called once per frame
@@ -59,11 +57,21 @@ public class AIlocomotion : MonoBehaviour
         int minIndexHostiles = Array.IndexOf(distances, distances.Min());
         int minIndexTowers = Array.IndexOf(towerDistances, towerDistances.Min());
 
+        // If enemy is within attack range
+        if (distances[minIndexHostiles] <= attackRange)
+        {
+            enemy = allHostiles[minIndexHostiles];
+            agent.isStopped = true; // stops agent from pathing
+            agent.velocity = Vector3.zero; // Stops agent immediately
+            Debug.Log("Attacking agent");
+        }
+
         // If no enemy is targeted but one is in range
-        if (!enemy && distances[minIndexHostiles] <= detectRange)
+        else if (!enemy && distances[minIndexHostiles] <= detectRange)
         {
             agent.destination = allHostiles[minIndexHostiles].transform.position;
         }
+
         // No enemy is targeted
         else if (!enemy)
         {
@@ -72,20 +80,9 @@ public class AIlocomotion : MonoBehaviour
 
             // allows the agent to walk again if it was in a fight
             agent.isStopped = false;
-            rb.isKinematic = false;
+            // rb.isKinematic = false;
         }
 
         Debug.Log(distances[minIndexHostiles]);
-    }
-
-    private void OnCollisionEnter(Collision collision)
-    {
-        if (collision.gameObject.tag == "Agent")
-        {
-            enemy = collision.gameObject;
-            agent.isStopped = true; // stops agent from pathing
-            rb.isKinematic = true; // adds physics to prevent agent from sliding while supposed to be still
-            Debug.Log("Collision with agent");
-        }
     }
 }
