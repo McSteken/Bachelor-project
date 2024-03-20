@@ -8,7 +8,6 @@ using UnityEngine.AI;
 public class AIlocomotion : MonoBehaviour
 {
     NavMeshAgent agent;
-    Rigidbody rb;
 
     private GameObject[] towers;
     private GameObject[] agents;
@@ -17,7 +16,6 @@ public class AIlocomotion : MonoBehaviour
 
     public float detectRange;
     public float attackRange;
-    public float speed;
 
     // Start is called before the first frame update
     void Start()
@@ -25,7 +23,6 @@ public class AIlocomotion : MonoBehaviour
         towers = GameObject.FindGameObjectsWithTag("Tower");
         agents = GameObject.FindGameObjectsWithTag("Agent");
         agent = GetComponent<NavMeshAgent>();
-        rb = GetComponent<Rigidbody>();
     }
 
     // Update is called once per frame
@@ -65,7 +62,7 @@ public class AIlocomotion : MonoBehaviour
         {
             enemy = allHostiles[minIndexHostiles];
             agent.isStopped = true; // stops agent from pathing
-            rb.isKinematic = true; // adds physics to prevent agent from sliding while supposed to be still
+            agent.velocity = Vector3.zero; // Stops agent immediately
             Debug.Log("Attacking agent");
         }
 
@@ -83,25 +80,9 @@ public class AIlocomotion : MonoBehaviour
 
             // allows the agent to walk again if it was in a fight
             agent.isStopped = false;
-            rb.isKinematic = false;
+            // rb.isKinematic = false;
         }
 
         Debug.Log(distances[minIndexHostiles]);
     }
-
-    /* 
-
-     private void OnCollisionEnter(Collision collision)
-     {
-         if (collision.gameObject.tag == "Agent")
-         {            
-            enemy = collision.gameObject;
-             agent.isStopped = true; // stops agent from pathing
-             rb.isKinematic = true; // adds physics to prevent agent from sliding while supposed to be still
-             Debug.Log("Attacking agent");
-
-         }
-     }
-
-     */
 }
