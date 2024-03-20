@@ -4,11 +4,11 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class AI_combat : MonoBehaviour
+{ 
 
     public float health;
     public float maxHealth;
     public float baseDamage;
-    public float attackRange;
     public string elementType;
     public string team;
 
