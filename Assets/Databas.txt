@@ -1,0 +1,604 @@
+{
+	"card": [
+	    {
+        "id": "65f832e978fafb470e4dc6c9",
+        "mana": 2,
+        "name": "Earth elemental",
+        "index": 0,
+        "range": 10,
+        "attack": 50,
+        "health": 51,
+        "movmentspeed": 10
+      },
+      {
+        "id": "65f832e9d9a6fde8042b10d4",
+        "mana": 9,
+        "name": "Earth spirit",
+        "index": 1,
+        "range": 7,
+        "attack": 14,
+        "health": 28,
+        "movmentspeed": 3
+      },
+      {
+        "id": "65f832e9a654bdcd4ca024b6",
+        "mana": 7,
+        "name": "Water spirit",
+        "index": 2,
+        "range": 6,
+        "attack": 87,
+        "health": 43,
+        "movmentspeed": 1
+      },
+      {
+        "id": "65f832e9c9be337aed980396",
+        "mana": 6,
+        "name": "Water spirit",
+        "index": 3,
+        "range": 4,
+        "attack": 78,
+        "health": 29,
+        "movmentspeed": 10
+      },
+      {
+        "id": "65f832e9c4c98ce4ba52f51f",
+        "mana": 1,
+        "name": "Water spirit",
+        "index": 4,
+        "range": 4,
+        "attack": 79,
+        "health": 61,
+        "movmentspeed": 5
+      },
+      {
+        "id": "65f832e9b566cc078ea464c2",
+        "mana": 9,
+        "name": "Wind spirit",
+        "index": 5,
+        "range": 5,
+        "attack": 26,
+        "health": 18,
+        "movmentspeed": 8
+      },
+      {
+        "id": "65f832e9269ad9962a4a5fe9",
+        "mana": 1,
+        "name": "Earth spirit",
+        "index": 6,
+        "range": 8,
+        "attack": 51,
+        "health": 30,
+        "movmentspeed": 2
+      },
+      {
+        "id": "65f832e99011a5ca73e918c1",
+        "mana": 2,
+        "name": "Wind spirit",
+        "index": 7,
+        "range": 6,
+        "attack": 28,
+        "health": 39,
+        "movmentspeed": 7
+      },
+      {
+        "id": "65f832e924117d10f7016ddd",
+        "mana": 9,
+        "name": "Fire elemental",
+        "index": 8,
+        "range": 1,
+        "attack": 48,
+        "health": 20,
+        "movmentspeed": 4
+      },
+      {
+        "id": "65f832e9acbe32fee01e2685",
+        "mana": 4,
+        "name": "Fire spirit",
+        "index": 9,
+        "range": 4,
+        "attack": 41,
+        "health": 97,
+        "movmentspeed": 1
+      },
+      {
+        "id": "65f832e9b05ee585f7dd2a02",
+        "mana": 9,
+        "name": "Water elemental",
+        "index": 10,
+        "range": 8,
+        "attack": 34,
+        "health": 23,
+        "movmentspeed": 7
+      },
+      {
+        "id": "65f832e9ecd2b90024d3d944",
+        "mana": 3,
+        "name": "Water elemental",
+        "index": 11,
+        "range": 4,
+        "attack": 32,
+        "health": 78,
+        "movmentspeed": 3
+      },
+      {
+        "id": "65f832e96ce29eba986d6664",
+        "mana": 5,
+        "name": "Fire spirit",
+        "index": 12,
+        "range": 1,
+        "attack": 31,
+        "health": 70,
+        "movmentspeed": 9
+      },
+      {
+        "id": "65f832e901e10f95f811e8a3",
+        "mana": 4,
+        "name": "Water elemental",
+        "index": 13,
+        "range": 6,
+        "attack": 67,
+        "health": 100,
+        "movmentspeed": 2
+      },
+      {
+        "id": "65f832e966a58bd9f62b7ec6",
+        "mana": 9,
+        "name": "Water elemental",
+        "index": 14,
+        "range": 5,
+        "attack": 12,
+        "health": 30,
+        "movmentspeed": 6
+      },
+      {
+        "id": "65f832e921c2a2b4dc6cb643",
+        "mana": 5,
+        "name": "Wind elemental",
+        "index": 15,
+        "range": 9,
+        "attack": 19,
+        "health": 67,
+        "movmentspeed": 9
+      },
+      {
+        "id": "65f832e95af5bd6f3002a200",
+        "mana": 8,
+        "name": "Wind spirit",
+        "index": 16,
+        "range": 3,
+        "attack": 71,
+        "health": 36,
+        "movmentspeed": 2
+      },
+      {
+        "id": "65f832e90441d13d73edadd7",
+        "mana": 3,
+        "name": "Wind elemental",
+        "index": 17,
+        "range": 5,
+        "attack": 70,
+        "health": 21,
+        "movmentspeed": 7
+      },
+      {
+        "id": "65f832e987dc42cb626ea4bd",
+        "mana": 8,
+        "name": "Water spirit",
+        "index": 18,
+        "range": 7,
+        "attack": 83,
+        "health": 63,
+        "movmentspeed": 6
+      },
+      {
+        "id": "65f832e93b22b56bead11a8e",
+        "mana": 2,
+        "name": "Earth spirit",
+        "index": 19,
+        "range": 6,
+        "attack": 64,
+        "health": 87,
+        "movmentspeed": 3
+      },
+      {
+        "id": "65f832e9f795bb8069f8bab1",
+        "mana": 3,
+        "name": "Earth spirit",
+        "index": 20,
+        "range": 1,
+        "attack": 63,
+        "health": 76,
+        "movmentspeed": 4
+      },
+      {
+        "id": "65f832e9a9e7c5ace104b17a",
+        "mana": 10,
+        "name": "Wind spirit",
+        "index": 21,
+        "range": 7,
+        "attack": 23,
+        "health": 93,
+        "movmentspeed": 10
+      },
+      {
+        "id": "65f832e9891d7926205256f6",
+        "mana": 4,
+        "name": "Wind elemental",
+        "index": 22,
+        "range": 8,
+        "attack": 47,
+        "health": 90,
+        "movmentspeed": 5
+      },
+      {
+        "id": "65f832e91129deffa50fc199",
+        "mana": 6,
+        "name": "Water spirit",
+        "index": 23,
+        "range": 3,
+        "attack": 29,
+        "health": 79,
+        "movmentspeed": 5
+      },
+      {
+        "id": "65f832e9e269c76af92fdb00",
+        "mana": 2,
+        "name": "Fire elemental",
+        "index": 24,
+        "range": 2,
+        "attack": 86,
+        "health": 32,
+        "movmentspeed": 9
+      },
+      {
+        "id": "65f832e92dfb1f1aae66f455",
+        "mana": 9,
+        "name": "Fire elemental",
+        "index": 25,
+        "range": 8,
+        "attack": 53,
+        "health": 95,
+        "movmentspeed": 10
+      },
+      {
+        "id": "65f832e9fdcdfcf294669e08",
+        "mana": 1,
+        "name": "Water spirit",
+        "index": 26,
+        "range": 8,
+        "attack": 32,
+        "health": 77,
+        "movmentspeed": 8
+      },
+      {
+        "id": "65f832e9e04b0ff215c61bf3",
+        "mana": 6,
+        "name": "Water elemental",
+        "index": 27,
+        "range": 5,
+        "attack": 25,
+        "health": 62,
+        "movmentspeed": 9
+      },
+      {
+        "id": "65f832e92ca7c8c75afd6482",
+        "mana": 8,
+        "name": "Water spirit",
+        "index": 28,
+        "range": 9,
+        "attack": 90,
+        "health": 10,
+        "movmentspeed": 4
+      },
+      {
+        "id": "65f832e9cfc969ea3983f8bb",
+        "mana": 2,
+        "name": "Wind elemental",
+        "index": 29,
+        "range": 1,
+        "attack": 44,
+        "health": 59,
+        "movmentspeed": 3
+      },
+      {
+        "id": "65f832e9eb8fc8481af7e55e",
+        "mana": 7,
+        "name": "Wind elemental",
+        "index": 30,
+        "range": 2,
+        "attack": 87,
+        "health": 65,
+        "movmentspeed": 6
+      },
+      {
+        "id": "65f832e94f8d089c021cb91f",
+        "mana": 8,
+        "name": "Earth spirit",
+        "index": 31,
+        "range": 8,
+        "attack": 17,
+        "health": 79,
+        "movmentspeed": 9
+      },
+      {
+        "id": "65f832e98a3190950c1d52d5",
+        "mana": 6,
+        "name": "Earth spirit",
+        "index": 32,
+        "range": 9,
+        "attack": 14,
+        "health": 59,
+        "movmentspeed": 1
+      },
+      {
+        "id": "65f832e99b69d83099bfe4e2",
+        "mana": 4,
+        "name": "Water spirit",
+        "index": 33,
+        "range": 8,
+        "attack": 88,
+        "health": 44,
+        "movmentspeed": 8
+      },
+      {
+        "id": "65f832e96d923b0ea00d2ff3",
+        "mana": 1,
+        "name": "Fire elemental",
+        "index": 34,
+        "range": 4,
+        "attack": 74,
+        "health": 52,
+        "movmentspeed": 10
+      },
+      {
+        "id": "65f832e930b8699ed90ec0bc",
+        "mana": 2,
+        "name": "Wind elemental",
+        "index": 35,
+        "range": 8,
+        "attack": 54,
+        "health": 84,
+        "movmentspeed": 4
+      },
+      {
+        "id": "65f832e92fe7818e4a43b2a0",
+        "mana": 8,
+        "name": "Water spirit",
+        "index": 36,
+        "range": 2,
+        "attack": 98,
+        "health": 53,
+        "movmentspeed": 1
+      },
+      {
+        "id": "65f832e9f6e71e3398554a63",
+        "mana": 3,
+        "name": "Fire spirit",
+        "index": 37,
+        "range": 4,
+        "attack": 94,
+        "health": 75,
+        "movmentspeed": 8
+      },
+      {
+        "id": "65f832e90df504d456f75be8",
+        "mana": 7,
+        "name": "Earth elemental",
+        "index": 38,
+        "range": 6,
+        "attack": 46,
+        "health": 99,
+        "movmentspeed": 2
+      },
+      {
+        "id": "65f832e94adcfc2a393b13f2",
+        "mana": 9,
+        "name": "Earth spirit",
+        "index": 39,
+        "range": 8,
+        "attack": 21,
+        "health": 53,
+        "movmentspeed": 8
+      },
+      {
+        "id": "65f832e937ef2c427d982d40",
+        "mana": 9,
+        "name": "Wind elemental",
+        "index": 40,
+        "range": 4,
+        "attack": 42,
+        "health": 23,
+        "movmentspeed": 7
+      },
+      {
+        "id": "65f832e9fbb3e8e95902c727",
+        "mana": 5,
+        "name": "Fire spirit",
+        "index": 41,
+        "range": 9,
+        "attack": 52,
+        "health": 71,
+        "movmentspeed": 2
+      },
+      {
+        "id": "65f832e99c3dad4bb5820e81",
+        "mana": 10,
+        "name": "Wind elemental",
+        "index": 42,
+        "range": 2,
+        "attack": 84,
+        "health": 37,
+        "movmentspeed": 9
+      },
+      {
+        "id": "65f832e99f4ab238f7d76bb2",
+        "mana": 10,
+        "name": "Fire spirit",
+        "index": 43,
+        "range": 1,
+        "attack": 42,
+        "health": 16,
+        "movmentspeed": 3
+      },
+      {
+        "id": "65f832e9a72946ceda461711",
+        "mana": 8,
+        "name": "Water elemental",
+        "index": 44,
+        "range": 4,
+        "attack": 68,
+        "health": 99,
+        "movmentspeed": 6
+      },
+      {
+        "id": "65f832e969d2eae491edd295",
+        "mana": 2,
+        "name": "Earth elemental",
+        "index": 45,
+        "range": 5,
+        "attack": 37,
+        "health": 73,
+        "movmentspeed": 10
+      },
+      {
+        "id": "65f832e96fb9ad03bbc67d85",
+        "mana": 7,
+        "name": "Fire spirit",
+        "index": 46,
+        "range": 1,
+        "attack": 80,
+        "health": 86,
+        "movmentspeed": 10
+      },
+      {
+        "id": "65f832e93ed4323cef230a72",
+        "mana": 4,
+        "name": "Wind elemental",
+        "index": 47,
+        "range": 10,
+        "attack": 79,
+        "health": 14,
+        "movmentspeed": 2
+      },
+      {
+        "id": "65f832e93c8a3399c1a6245e",
+        "mana": 6,
+        "name": "Fire elemental",
+        "index": 48,
+        "range": 5,
+        "attack": 68,
+        "health": 78,
+        "movmentspeed": 2
+      },
+      {
+        "id": "65f832e97a3777f09645b4c6",
+        "mana": 9,
+        "name": "Water spirit",
+        "index": 49,
+        "range": 9,
+        "attack": 47,
+        "health": 58,
+        "movmentspeed": 4
+      },
+      {
+        "id": "65f832e938d61ccd8fbf91f5",
+        "mana": 1,
+        "name": "Fire spirit",
+        "index": 50,
+        "range": 5,
+        "attack": 10,
+        "health": 81,
+        "movmentspeed": 6
+      },
+      {
+        "id": "65f832e9c73ca4e390ab303a",
+        "mana": 5,
+        "name": "Wind spirit",
+        "index": 51,
+        "range": 4,
+        "attack": 71,
+        "health": 40,
+        "movmentspeed": 6
+      },
+      {
+        "id": "65f832e91777433c8fbbb144",
+        "mana": 9,
+        "name": "Earth spirit",
+        "index": 52,
+        "range": 4,
+        "attack": 50,
+        "health": 93,
+        "movmentspeed": 10
+      },
+      {
+        "id": "65f832e95f67187085030ce6",
+        "mana": 8,
+        "name": "Fire elemental",
+        "index": 53,
+        "range": 4,
+        "attack": 29,
+        "health": 76,
+        "movmentspeed": 8
+      },
+      {
+        "id": "65f832e99d85a09326325410",
+        "mana": 5,
+        "name": "Wind spirit",
+        "index": 54,
+        "range": 9,
+        "attack": 98,
+        "health": 74,
+        "movmentspeed": 4
+      },
+      {
+        "id": "65f832e9e6e5c5c3a485fe52",
+        "mana": 2,
+        "name": "Earth spirit",
+        "index": 55,
+        "range": 3,
+        "attack": 94,
+        "health": 20,
+        "movmentspeed": 5
+      },
+      {
+        "id": "65f832e9cd60bba4b9f7f9ce",
+        "mana": 2,
+        "name": "Wind elemental",
+        "index": 56,
+        "range": 9,
+        "attack": 17,
+        "health": 38,
+        "movmentspeed": 3
+      },
+      {
+        "id": "65f832e99259121c06d6fd47",
+        "mana": 1,
+        "name": "Water spirit",
+        "index": 57,
+        "range": 7,
+        "attack": 10,
+        "health": 43,
+        "movmentspeed": 6
+      },
+      {
+        "id": "65f832e996b6409cb14db5b1",
+        "mana": 5,
+        "name": "Fire spirit",
+        "index": 58,
+        "range": 2,
+        "attack": 32,
+        "health": 62,
+        "movmentspeed": 9
+      },
+      {
+        "id": "65f832e9c407f4c5316b6985",
+        "mana": 6,
+        "name": "Fire elemental",
+        "index": 59,
+        "range": 10,
+        "attack": 31,
+        "health": 64,
+        "movmentspeed": 7
+      }
+    ]
+}
