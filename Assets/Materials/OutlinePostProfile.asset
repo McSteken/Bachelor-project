@@ -98,7 +98,7 @@ MonoBehaviour:
     value: 1
   depthThreshold:
     overrideState: 1
-    value: 0.8
+    value: 8
   scale:
     overrideState: 1
     value: 1
