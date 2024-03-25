@@ -11621,6 +11621,7 @@ GameObject:
   - component: {fileID: 1630182406}
   - component: {fileID: 1630182405}
   - component: {fileID: 1630182404}
+  - component: {fileID: 1630182407}
   m_Layer: 8
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -11800,6 +11801,19 @@ MonoBehaviour:
   - assemblyQualifiedName: PostProcessOutline, Assembly-CSharp, Version=0.0.0.0,
       Culture=neutral, PublicKeyToken=null
   m_AfterStackBundles: []
+--- !u!114 &1630182407
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1630182400}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d421f0e06a63e634aabf4b00bf282442, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spawnObject: {fileID: 6699809909560181537, guid: 1ce92842124b6144091b66da2217f9ff, type: 3}
 --- !u!4 &1639613665 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: cbaf3b6e6334c0846bff97a1b65ad039, type: 3}
