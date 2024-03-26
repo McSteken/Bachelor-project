@@ -28,7 +28,7 @@ Transform:
   m_GameObject: {fileID: 6699809909560181537}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -1.2526957, y: 763.82855, z: -61.706985}
+  m_LocalPosition: {x: -4.691573, y: 763.82855, z: -56.120564}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4843,3 +4843,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1861a58761375cb43b31cd8eb00d3c48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  pressObject: {fileID: 2090554164970548125, guid: 7cc50d9743c3eb147a1e7b1f16023b4c, type: 3}
