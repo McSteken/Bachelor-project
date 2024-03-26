@@ -8,10 +8,12 @@ public class LookForPress : MonoBehaviour
     // Start is called before the first frame update
     public GameObject spawnObject;
 	private List<GameObject> Effects;
+	private List<int> TouchOrder;
 
     void Start()
     {
 		Effects = new List<GameObject>();
+		TouchOrder = new List<int>();
 	}
 	
     // Update is called once per frame
@@ -28,33 +30,41 @@ public class LookForPress : MonoBehaviour
 				clone = Instantiate(spawnObject);
 			
 				Effects.Add(clone);
-				Debug.Log(touch.fingerId);
+				TouchOrder.Add(touch.fingerId);
+				//Debug.Log(touch.fingerId);
 
 			}
 				
 				else if(touch.phase == TouchPhase.Ended) {
-				
-				Destroy(Effects[touch.fingerId]);
-				Effects.Remove(Effects[touch.fingerId]);
-				for (int i = touch.fingerId; i < Input.touches.Length - 1; i++)
+				for(int i = 0; i < TouchOrder.Count ; i++)
 				{
-					if(i == Input.touches.Length - 1)
+					Debug.Log(TouchOrder.Count);
+					if (TouchOrder.Count == 0)
 					{
 						break;
 					}
-					Input.touches[i].fingerId = i-1;
+					else if (touch.fingerId == TouchOrder[i])
+					{
+						Destroy(Effects[i]);
+						Effects.RemoveAt(i);
+						TouchOrder.RemoveAt(i);
+					}
 				}
-				Debug.Log(Effects.Count);
+				
+
+				
+				//Debug.Log(touch.fingerId);
+				//Debug.Log(Input.touches.Length);
 			}
 
 		}
 
-		if (Input.GetMouseButtonUp(0) && GameObject.Find("MagiEffekt(Clone)") != null) 
+		/*if (Input.GetMouseButtonUp(0) && GameObject.Find("MagiEffekt(Clone)") != null) 
         {
 
 			Destroy(Effects[Effects.Count-1]);
 			
 			
-		}
+		}*/
 	}
 }
