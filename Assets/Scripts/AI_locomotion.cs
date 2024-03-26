@@ -63,7 +63,7 @@ public class AIlocomotion : MonoBehaviour
             enemy = allHostiles[minIndexHostiles];
             agent.isStopped = true; // stops agent from pathing
             agent.velocity = Vector3.zero; // Stops agent immediately
-            Debug.Log("Attacking agent");
+            //Debug.Log("Attacking agent");
         }
 
         // If no enemy is targeted but one is in range
@@ -83,6 +83,6 @@ public class AIlocomotion : MonoBehaviour
             // rb.isKinematic = false;
         }
 
-        Debug.Log(distances[minIndexHostiles]);
+        //Debug.Log(distances[minIndexHostiles]);
     }
 }
