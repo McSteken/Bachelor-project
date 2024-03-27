@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+
 
 public class LookForPress : MonoBehaviour
 {
@@ -9,12 +11,34 @@ public class LookForPress : MonoBehaviour
     public GameObject spawnObject;
 	public List<GameObject> Effects;
 	public List<int> TouchOrder;
+	private bool passed;
 
     void Start()
     {
 		Effects = new List<GameObject>();
 		TouchOrder = new List<int>();
+		passed = false;
 	}
+	public double DistanceCalc(Vector3 x, Vector3 y)
+	{
+		Vector3 distanceVec = x-y;
+		double distance = Math.Sqrt(distanceVec.magnitude);
+		return distance;
+	}
+	public void ObjectTargetCheck(Touch touch)
+	{
+		
+		
+			
+			if ((DistanceCalc(Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, 40)), Camera.main.ScreenToWorldPoint(new Vector3(100, 100, 40))) ) < 50)
+			{
+				Debug.Log("Hej");
+				passed = true;
+			}
+		
+		
+	}
+
 	public void MoveObject(Touch touch)
 	{
 		for(int i = 0; i < TouchOrder.Count; i++) {
@@ -40,7 +64,7 @@ public class LookForPress : MonoBehaviour
 			if ((touch.phase == TouchPhase.Began))
 				{
 				
-				spawnObject.transform.position = Camera.main.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, -Camera.main.transform.position.z));
+				spawnObject.transform.position = Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, -Camera.main.transform.position.z));
 				GameObject clone;
 				clone = Instantiate(spawnObject);
 			
@@ -73,6 +97,7 @@ public class LookForPress : MonoBehaviour
 			else if (touch.phase == TouchPhase.Moved)
 				{
 					MoveObject(touch);
+					ObjectTargetCheck(touch);
 				}
 
 
