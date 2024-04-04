@@ -13,7 +13,7 @@
     "attackSpeed": 10,
     "detectRange": 8,
     "personality": "Coward",
-    "movmentspeed": 4
+    "movementspeed": 4
   },
   {
     "mana": 4,
@@ -28,7 +28,7 @@
     "attackSpeed": 3,
     "detectRange": 3,
     "personality": "Coward",
-    "movmentspeed": 7
+    "movementspeed": 7
   },
   {
     "mana": 4,
@@ -43,7 +43,7 @@
     "attackSpeed": 9,
     "detectRange": 8,
     "personality": "towerLover",
-    "movmentspeed": 7
+    "movementspeed": 7
   },
   {
     "mana": 4,
@@ -58,7 +58,7 @@
     "attackSpeed": 4,
     "detectRange": 9,
     "personality": "towerLover",
-    "movmentspeed": 10
+    "movementspeed": 10
   },
   {
     "mana": 8,
@@ -73,7 +73,7 @@
     "attackSpeed": 2,
     "detectRange": 1,
     "personality": "Coward",
-    "movmentspeed": 1
+    "movementspeed": 1
   },
   {
     "mana": 2,
@@ -88,7 +88,7 @@
     "attackSpeed": 2,
     "detectRange": 9,
     "personality": "towerLover",
-    "movmentspeed": 1
+    "movementspeed": 1
   },
   {
     "mana": 1,
@@ -103,7 +103,7 @@
     "attackSpeed": 3,
     "detectRange": 5,
     "personality": "towerLover",
-    "movmentspeed": 2
+    "movementspeed": 2
   },
   {
     "mana": 7,
@@ -118,7 +118,7 @@
     "attackSpeed": 9,
     "detectRange": 6,
     "personality": "towerLover",
-    "movmentspeed": 6
+    "movementspeed": 6
   },
   {
     "mana": 10,
@@ -133,7 +133,7 @@
     "attackSpeed": 4,
     "detectRange": 8,
     "personality": "towerLover",
-    "movmentspeed": 9
+    "movementspeed": 9
   },
   {
     "mana": 9,
@@ -148,7 +148,7 @@
     "attackSpeed": 8,
     "detectRange": 10,
     "personality": "Coward",
-    "movmentspeed": 3
+    "movementspeed": 3
   },
   {
     "mana": 5,
@@ -163,7 +163,7 @@
     "attackSpeed": 5,
     "detectRange": 2,
     "personality": "towerLover",
-    "movmentspeed": 2
+    "movementspeed": 2
   },
   {
     "mana": 2,
@@ -178,7 +178,7 @@
     "attackSpeed": 9,
     "detectRange": 3,
     "personality": "Coward",
-    "movmentspeed": 9
+    "movementspeed": 9
   },
   {
     "mana": 7,
@@ -193,7 +193,7 @@
     "attackSpeed": 6,
     "detectRange": 7,
     "personality": "Coward",
-    "movmentspeed": 9
+    "movementspeed": 9
   },
   {
     "mana": 6,
@@ -208,7 +208,7 @@
     "attackSpeed": 6,
     "detectRange": 5,
     "personality": "towerLover",
-    "movmentspeed": 7
+    "movementspeed": 7
   },
   {
     "mana": 2,
@@ -223,7 +223,7 @@
     "attackSpeed": 4,
     "detectRange": 8,
     "personality": "towerLover",
-    "movmentspeed": 3
+    "movementspeed": 3
   },
   {
     "mana": 1,
@@ -238,7 +238,7 @@
     "attackSpeed": 1,
     "detectRange": 6,
     "personality": "Coward",
-    "movmentspeed": 7
+    "movementspeed": 7
   },
   {
     "mana": 9,
@@ -253,7 +253,7 @@
     "attackSpeed": 7,
     "detectRange": 3,
     "personality": "Coward",
-    "movmentspeed": 4
+    "movementspeed": 4
   },
   {
     "mana": 1,
@@ -268,7 +268,7 @@
     "attackSpeed": 2,
     "detectRange": 7,
     "personality": "Coward",
-    "movmentspeed": 9
+    "movementspeed": 9
   },
   {
     "mana": 3,
@@ -283,7 +283,7 @@
     "attackSpeed": 2,
     "detectRange": 1,
     "personality": "towerLover",
-    "movmentspeed": 9
+    "movementspeed": 9
   },
   {
     "mana": 6,
@@ -298,7 +298,7 @@
     "attackSpeed": 1,
     "detectRange": 8,
     "personality": "Coward",
-    "movmentspeed": 4
+    "movementspeed": 4
   },
   {
     "mana": 8,
@@ -313,7 +313,7 @@
     "attackSpeed": 1,
     "detectRange": 8,
     "personality": "Coward",
-    "movmentspeed": 10
+    "movementspeed": 10
   },
   {
     "mana": 4,
@@ -328,7 +328,7 @@
     "attackSpeed": 9,
     "detectRange": 4,
     "personality": "towerLover",
-    "movmentspeed": 9
+    "movementspeed": 9
   },
   {
     "mana": 8,
@@ -343,7 +343,7 @@
     "attackSpeed": 9,
     "detectRange": 2,
     "personality": "towerLover",
-    "movmentspeed": 5
+    "movementspeed": 5
   },
   {
     "mana": 8,
@@ -358,7 +358,7 @@
     "attackSpeed": 1,
     "detectRange": 8,
     "personality": "Coward",
-    "movmentspeed": 3
+    "movementspeed": 3
   },
   {
     "mana": 10,
@@ -373,7 +373,7 @@
     "attackSpeed": 2,
     "detectRange": 9,
     "personality": "towerLover",
-    "movmentspeed": 9
+    "movementspeed": 9
   },
   {
     "mana": 2,
@@ -388,7 +388,7 @@
     "attackSpeed": 8,
     "detectRange": 1,
     "personality": "towerLover",
-    "movmentspeed": 8
+    "movementspeed": 8
   },
   {
     "mana": 10,
@@ -403,7 +403,7 @@
     "attackSpeed": 3,
     "detectRange": 3,
     "personality": "Coward",
-    "movmentspeed": 6
+    "movementspeed": 6
   },
   {
     "mana": 2,
@@ -418,7 +418,7 @@
     "attackSpeed": 1,
     "detectRange": 1,
     "personality": "Coward",
-    "movmentspeed": 3
+    "movementspeed": 3
   },
   {
     "mana": 1,
@@ -433,7 +433,7 @@
     "attackSpeed": 2,
     "detectRange": 1,
     "personality": "towerLover",
-    "movmentspeed": 3
+    "movementspeed": 3
   },
   {
     "mana": 5,
@@ -448,7 +448,7 @@
     "attackSpeed": 4,
     "detectRange": 2,
     "personality": "Coward",
-    "movmentspeed": 5
+    "movementspeed": 5
   },
   {
     "mana": 1,
@@ -463,7 +463,7 @@
     "attackSpeed": 10,
     "detectRange": 3,
     "personality": "Coward",
-    "movmentspeed": 6
+    "movementspeed": 6
   },
   {
     "mana": 10,
@@ -478,7 +478,7 @@
     "attackSpeed": 5,
     "detectRange": 1,
     "personality": "towerLover",
-    "movmentspeed": 10
+    "movementspeed": 10
   },
   {
     "mana": 4,
@@ -493,7 +493,7 @@
     "attackSpeed": 1,
     "detectRange": 5,
     "personality": "Coward",
-    "movmentspeed": 2
+    "movementspeed": 2
   },
   {
     "mana": 3,
@@ -508,7 +508,7 @@
     "attackSpeed": 4,
     "detectRange": 1,
     "personality": "Coward",
-    "movmentspeed": 9
+    "movementspeed": 9
   },
   {
     "mana": 7,
@@ -523,7 +523,7 @@
     "attackSpeed": 8,
     "detectRange": 6,
     "personality": "towerLover",
-    "movmentspeed": 3
+    "movementspeed": 3
   },
   {
     "mana": 10,
@@ -538,7 +538,7 @@
     "attackSpeed": 2,
     "detectRange": 3,
     "personality": "towerLover",
-    "movmentspeed": 1
+    "movementspeed": 1
   },
   {
     "mana": 6,
@@ -553,7 +553,7 @@
     "attackSpeed": 1,
     "detectRange": 9,
     "personality": "Coward",
-    "movmentspeed": 4
+    "movementspeed": 4
   },
   {
     "mana": 9,
@@ -568,7 +568,7 @@
     "attackSpeed": 6,
     "detectRange": 7,
     "personality": "towerLover",
-    "movmentspeed": 3
+    "movementspeed": 3
   },
   {
     "mana": 8,
@@ -583,7 +583,7 @@
     "attackSpeed": 2,
     "detectRange": 8,
     "personality": "towerLover",
-    "movmentspeed": 6
+    "movementspeed": 6
   },
   {
     "mana": 10,
@@ -598,7 +598,7 @@
     "attackSpeed": 6,
     "detectRange": 3,
     "personality": "towerLover",
-    "movmentspeed": 10
+    "movementspeed": 10
   },
   {
     "mana": 7,
@@ -613,7 +613,7 @@
     "attackSpeed": 6,
     "detectRange": 6,
     "personality": "Coward",
-    "movmentspeed": 10
+    "movementspeed": 10
   },
   {
     "mana": 7,
@@ -628,7 +628,7 @@
     "attackSpeed": 4,
     "detectRange": 7,
     "personality": "Coward",
-    "movmentspeed": 7
+    "movementspeed": 7
   },
   {
     "mana": 1,
@@ -643,7 +643,7 @@
     "attackSpeed": 5,
     "detectRange": 8,
     "personality": "Coward",
-    "movmentspeed": 9
+    "movementspeed": 9
   },
   {
     "mana": 2,
@@ -658,7 +658,7 @@
     "attackSpeed": 7,
     "detectRange": 10,
     "personality": "towerLover",
-    "movmentspeed": 1
+    "movementspeed": 1
   },
   {
     "mana": 9,
@@ -673,7 +673,7 @@
     "attackSpeed": 7,
     "detectRange": 7,
     "personality": "Coward",
-    "movmentspeed": 1
+    "movementspeed": 1
   },
   {
     "mana": 5,
@@ -688,7 +688,7 @@
     "attackSpeed": 3,
     "detectRange": 8,
     "personality": "Coward",
-    "movmentspeed": 9
+    "movementspeed": 9
   },
   {
     "mana": 7,
@@ -703,7 +703,7 @@
     "attackSpeed": 2,
     "detectRange": 5,
     "personality": "Coward",
-    "movmentspeed": 2
+    "movementspeed": 2
   },
   {
     "mana": 1,
@@ -718,7 +718,7 @@
     "attackSpeed": 5,
     "detectRange": 10,
     "personality": "towerLover",
-    "movmentspeed": 5
+    "movementspeed": 5
   },
   {
     "mana": 8,
@@ -733,7 +733,7 @@
     "attackSpeed": 1,
     "detectRange": 8,
     "personality": "Coward",
-    "movmentspeed": 8
+    "movementspeed": 8
   },
   {
     "mana": 8,
@@ -748,7 +748,7 @@
     "attackSpeed": 10,
     "detectRange": 10,
     "personality": "Coward",
-    "movmentspeed": 6
+    "movementspeed": 6
   },
   {
     "mana": 1,
@@ -763,7 +763,7 @@
     "attackSpeed": 7,
     "detectRange": 6,
     "personality": "Coward",
-    "movmentspeed": 3
+    "movementspeed": 3
   },
   {
     "mana": 1,
@@ -778,7 +778,7 @@
     "attackSpeed": 1,
     "detectRange": 9,
     "personality": "Coward",
-    "movmentspeed": 2
+    "movementspeed": 2
   },
   {
     "mana": 1,
@@ -793,7 +793,7 @@
     "attackSpeed": 1,
     "detectRange": 9,
     "personality": "towerLover",
-    "movmentspeed": 10
+    "movementspeed": 10
   },
   {
     "mana": 2,
@@ -808,7 +808,7 @@
     "attackSpeed": 5,
     "detectRange": 8,
     "personality": "Coward",
-    "movmentspeed": 6
+    "movementspeed": 6
   },
   {
     "mana": 6,
@@ -823,7 +823,7 @@
     "attackSpeed": 10,
     "detectRange": 7,
     "personality": "Coward",
-    "movmentspeed": 10
+    "movementspeed": 10
   },
   {
     "mana": 2,
@@ -838,7 +838,7 @@
     "attackSpeed": 8,
     "detectRange": 7,
     "personality": "towerLover",
-    "movmentspeed": 8
+    "movementspeed": 8
   },
   {
     "mana": 9,
@@ -853,7 +853,7 @@
     "attackSpeed": 6,
     "detectRange": 7,
     "personality": "Coward",
-    "movmentspeed": 2
+    "movementspeed": 2
   },
   {
     "mana": 6,
@@ -868,7 +868,7 @@
     "attackSpeed": 8,
     "detectRange": 3,
     "personality": "towerLover",
-    "movmentspeed": 8
+    "movementspeed": 8
   },
   {
     "mana": 6,
@@ -883,7 +883,7 @@
     "attackSpeed": 3,
     "detectRange": 10,
     "personality": "towerLover",
-    "movmentspeed": 9
+    "movementspeed": 9
   },
   {
     "mana": 4,
@@ -898,7 +898,7 @@
     "attackSpeed": 1,
     "detectRange": 5,
     "personality": "towerLover",
-    "movmentspeed": 2
+    "movementspeed": 2
   }
 ]
     
