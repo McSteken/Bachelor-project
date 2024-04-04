@@ -29,12 +29,12 @@ Material:
         m_Offset: {x: 0, y: 0}
     m_Ints: []
     m_Floats:
-    - _Glossiness: 32
-    - _RimAmount: 0.716
-    - _RimThreshold: 0.1
+    - _Glossiness: 3
+    - _RimAmount: 0.848
+    - _RimThreshold: 0.048
     m_Colors:
-    - _AmbientColor: {r: 0.4, g: 0.4, b: 0.4, a: 1}
-    - _Color: {r: 0.13937342, g: 0.509434, b: 0.1273585, a: 1}
+    - _AmbientColor: {r: 0.6320754, g: 0.62909395, b: 0.62909395, a: 1}
+    - _Color: {r: 0.17254902, g: 0.3529412, b: 0.34117648, a: 1}
     - _RimColor: {r: 1, g: 1, b: 1, a: 1}
-    - _SpecularColor: {r: 0.9, g: 0.9, b: 0.9, a: 1}
+    - _SpecularColor: {r: 0.3962264, g: 0.3962264, b: 0.3962264, a: 1}
   m_BuildTextureStacks: []

@@ -24,7 +24,13 @@ Material:
     serializedVersion: 3
     m_TexEnvs: []
     m_Ints: []
-    m_Floats: []
+    m_Floats:
+    - _Glossiness: 3
+    - _RimAmount: 0.815
+    - _RimThreshold: 0.1
     m_Colors:
-    - _Color: {r: 1, g: 0.7028302, b: 0.8403136, a: 1}
+    - _AmbientColor: {r: 0.24528301, g: 0.24528301, b: 0.24528301, a: 1}
+    - _Color: {r: 0.37647063, g: 0.5411765, b: 0.36078432, a: 1}
+    - _RimColor: {r: 1, g: 1, b: 1, a: 1}
+    - _SpecularColor: {r: 0.5188679, g: 0.5188679, b: 0.5188679, a: 1}
   m_BuildTextureStacks: []

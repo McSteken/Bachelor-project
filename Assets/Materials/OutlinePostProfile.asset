@@ -98,19 +98,19 @@ MonoBehaviour:
     value: 1
   depthThreshold:
     overrideState: 1
-    value: 8
+    value: 3
   scale:
     overrideState: 1
     value: 1
   normalThreshold:
     overrideState: 1
-    value: 0.122
+    value: 0.21
   depthNormalThreshold:
     overrideState: 1
     value: 0.5
   depthNormalThresholdScale:
     overrideState: 1
-    value: 7
+    value: 2
   color:
     overrideState: 1
     value: {r: 0, g: 0, b: 0, a: 1}
