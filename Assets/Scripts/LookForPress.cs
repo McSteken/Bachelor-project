@@ -30,7 +30,7 @@ public class LookForPress : MonoBehaviour
 		
 		
 			
-			if ((DistanceCalc(Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, 40)), Camera.main.ScreenToWorldPoint(new Vector3(100, 100, 40))) ) < 50)
+			if ((DistanceCalc(Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, 40)), Camera.main.ScreenToWorldPoint(new Vector3(500, 500, 40))) ) < 2 )
 			{
 				Debug.Log("Hej");
 				passed = true;
@@ -60,7 +60,43 @@ public class LookForPress : MonoBehaviour
 
 		foreach (Touch touch in Input.touches)
 		{
+			switch (touch.phase)
+			{
+
+				case TouchPhase.Began:
+					spawnObject.transform.position = Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, -Camera.main.transform.position.z));
+					GameObject clone;
+					clone = Instantiate(spawnObject);
+
+					Effects.Add(clone);
+					TouchOrder.Add(touch.fingerId);
+
+					break;
+
+				case TouchPhase.Moved:
+					MoveObject(touch);
+					ObjectTargetCheck(touch);
+					break;
 				
+				
+				case TouchPhase.Ended:
+					for (int i = 0; i < TouchOrder.Count; i++)
+					{
+
+						if (TouchOrder.Count == 0)
+						{
+							break;
+						}
+
+						else if (touch.fingerId == TouchOrder[i])
+						{
+							Destroy(Effects[i], 2);
+							Effects.RemoveAt(i);
+							TouchOrder.RemoveAt(i);
+						}
+					}
+					break;
+			}/*
 			if ((touch.phase == TouchPhase.Began))
 				{
 				
@@ -104,15 +140,10 @@ public class LookForPress : MonoBehaviour
 				//Debug.Log(touch.fingerId);
 				//Debug.Log(Input.touches.Length);
 			}
+			*/
 
 		}
 
-		/*if (Input.GetMouseButtonUp(0) && GameObject.Find("MagiEffekt(Clone)") != null) 
-        {
-
-			Destroy(Effects[Effects.Count-1]);
-			
-			
-		}*/
+		
 	}
-
+}

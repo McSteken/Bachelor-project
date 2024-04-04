@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 7478217937230985511}
   - component: {fileID: 4460235303039213558}
   - component: {fileID: 3237003634630730588}
-  - component: {fileID: -5789655511202788281}
   m_Layer: 0
   m_Name: MagiEffekt
   m_TagString: Untagged
@@ -28,7 +27,7 @@ Transform:
   m_GameObject: {fileID: 6699809909560181537}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -4.691573, y: 763.82855, z: -56.120564}
+  m_LocalPosition: {x: 4.0137467, y: 763.82855, z: -60.265587}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -117,7 +116,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 1
+      scalar: 2
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -288,7 +287,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 2
+      scalar: 1
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -752,7 +751,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 0.2
+      value: 0.1
       mode: 0
       spread: 0
       speed:
@@ -989,20 +988,20 @@ ParticleSystem:
         - serializedVersion: 3
           time: 0
           value: 1
-          inSlope: 0.20972872
-          outSlope: 0.20972872
+          inSlope: -2.2778563
+          outSlope: -2.2778563
           tangentMode: 0
           weightedMode: 0
           inWeight: 0.33333334
-          outWeight: 0.12886596
+          outWeight: 0.19181946
         - serializedVersion: 3
           time: 1
           value: 0.25675964
-          inSlope: -0.62918836
-          outSlope: -0.62918836
+          inSlope: -0.036487024
+          outSlope: -0.036487024
           tangentMode: 0
           weightedMode: 0
-          inWeight: 0.12886614
+          inWeight: 0.24682647
           outWeight: 0.33333334
         m_PreInfinity: 2
         m_PostInfinity: 2
@@ -2690,7 +2689,7 @@ ParticleSystem:
     strength:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 2
+      scalar: 0.5
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -4831,16 +4830,3 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
---- !u!114 &-5789655511202788281
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6699809909560181537}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1861a58761375cb43b31cd8eb00d3c48, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pressObject: {fileID: 2090554164970548125, guid: 7cc50d9743c3eb147a1e7b1f16023b4c, type: 3}
