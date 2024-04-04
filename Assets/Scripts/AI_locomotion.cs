@@ -34,6 +34,57 @@ public class AIlocomotion : MonoBehaviour
 
         GameObject[] allHostiles = towers.Concat(agents).ToArray();
 
+        (GameObject, float)[] allHostilesDistances = new (GameObject, float)[allHostiles.Length]; // A tuple
+
+        // Calculates the eucledian distance from the agent to all other hostiles
+        for (int i = 0; i < allHostiles.Length; i++)
+        {
+            if (transform.position != allHostiles[i].transform.position) // dont include agent itself
+            {
+                allHostilesDistances[i] = (allHostiles[i], Vector3.Distance(transform.position, allHostiles[i].transform.position));
+            }
+            else
+            {
+                allHostilesDistances[i] = (allHostiles[i], 2e21f); // ser till så att avståndet till sig själv inte ställer till problem
+            }
+        }
+
+        // Sorts the hostiles in increasing order of distance
+        Array.Sort(allHostilesDistances, (x, y) => x.Item2.CompareTo(y.Item2));
+
+        int minIndexHostiles = 0;
+        int minIndexTowers = 0;
+
+        for (int i = 0; i < allHostilesDistances.Length; i++)
+        {
+            AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
+            AI_combat self = GetComponent<AI_combat>();
+
+            // Finds closest hostile
+            if (ai_combat.team != self.team)
+            {
+                minIndexHostiles = i;
+                break;
+            }
+        }
+        
+        for (int i = 0; i < allHostilesDistances.Length; i++)
+        {
+            AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
+            AI_combat self = GetComponent<AI_combat>();
+
+            // Finds closest tower
+            if (ai_combat.team != self.team && allHostilesDistances[i].Item1.tag == "Tower")
+            {
+                minIndexTowers = i;
+                break;
+            }
+        }
+
+        
+        /*
+        GameObject[] allHostiles = towers.Concat(agents).ToArray();
+
         float[] distances = new float[allHostiles.Length];
         float[] towerDistances = new float[towers.Length];
 
@@ -56,33 +107,35 @@ public class AIlocomotion : MonoBehaviour
         }
         int minIndexHostiles = Array.IndexOf(distances, distances.Min());
         int minIndexTowers = Array.IndexOf(towerDistances, towerDistances.Min());
+        */
+
+
+
 
         // If enemy is within attack range
-        if (distances[minIndexHostiles] <= attackRange)
+        if (allHostilesDistances[minIndexHostiles].Item2 <= attackRange)
         {
-            enemy = allHostiles[minIndexHostiles];
+            enemy = allHostilesDistances[minIndexHostiles].Item1;
             agent.isStopped = true; // stops agent from pathing
             agent.velocity = Vector3.zero; // Stops agent immediately
             Debug.Log("Attacking agent");
         }
 
         // If no enemy is targeted but one is in range
-        else if (!enemy && distances[minIndexHostiles] <= detectRange)
+        else if (!enemy && allHostilesDistances[minIndexHostiles].Item2 <= detectRange)
         {
-            agent.destination = allHostiles[minIndexHostiles].transform.position;
+            agent.destination = allHostilesDistances[minIndexHostiles].Item1.transform.position;
         }
 
         // No enemy is targeted
         else if (!enemy)
         {
             // Agent sets destination to closest tower
-            agent.destination = towers[minIndexTowers].transform.position;
+            agent.destination = allHostilesDistances[minIndexTowers].Item1.transform.position;
 
             // allows the agent to walk again if it was in a fight
             agent.isStopped = false;
             // rb.isKinematic = false;
-        }
-
-        Debug.Log(distances[minIndexHostiles]);
+        } 
     }
 }
