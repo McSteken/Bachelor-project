@@ -9,7 +9,7 @@ public class SpawnRune : MonoBehaviour
 {
     private bool Team;
     private string Type;
-    private string temp;
+
     
     public TMP_Dropdown DropdownOption;
 
