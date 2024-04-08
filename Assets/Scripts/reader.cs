@@ -9,31 +9,34 @@ public class reader : MonoBehaviour
     [System.Serializable]
     public class Card
     {
-        public string name;
-        public string description;
-        public string type;
         public int index;
-        public string id;
+        public string type;
+        public string name;
         public int health;
         public int mana;
         public int range;
         public int movementspeed;
-        public int attack;
+        public int attackspeed;
+        public int attackrange;
+        public string team;
+        public string personality;
+        public bool spell;
+        public int detectrange;
     }
 
     [System.Serializable]
 
     public class CardList
     {
-        public Card[] card;
+        public Card[] Card;
     }
 
-    public CardList myCardList = new();
+    public CardList newCardList = new();
 
     // Start is called before the first frame update
     void Start()
     {
-        myCardList = JsonUtility.FromJson<CardList>(db.text);
+        newCardList = JsonUtility.FromJson<CardList>(db.text);
     }
 
     // Update is called once per frame
