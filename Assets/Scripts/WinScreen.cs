@@ -1,0 +1,86 @@
+using System.Collections;
+using System.Collections.Generic;
+using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class WinScreen : MonoBehaviour
+{
+    public GameObject WinScreenCanvas;
+    public TextMeshProUGUI WinText;
+
+    private GameObject[] towers;
+    private int LeftTowers;
+    private int RightTowers;
+
+    // Start is called before the first frame update
+    void Start()
+    {
+        LeftTowers = 3; 
+        RightTowers = 3;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        CheckTowersLeft();
+
+        ActivateWinScreen();
+    }
+
+    void CheckTowersLeft()
+    {
+        towers = GameObject.FindGameObjectsWithTag("Tower");
+        LeftTowers = 0;
+        RightTowers = 0;
+
+        for (int i = 0; i < towers.Length; i++)
+        {
+            AI_combat ai_combat = towers[i].GetComponent<AI_combat>();
+            if (ai_combat.team == "Left")
+            {
+                LeftTowers++;
+            }
+            else
+            {
+                RightTowers++;
+            }
+        }
+    }
+
+    void ActivateWinScreen()
+    {
+        if (!WinScreenCanvas.activeSelf)
+        {
+            if (LeftTowers == 0)
+            {
+                WinScreenCanvas.SetActive(true);
+                WinText.text = "Right player has won!";
+                Time.timeScale = 0f;
+            }
+            else if (RightTowers == 0)
+            {
+                WinScreenCanvas.SetActive(true);
+                WinText.text = "Left player has won!";
+                Time.timeScale = 0f;
+            }
+        }
+    }
+
+    public void PlayAgain()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadSceneAsync(1);
+    }
+
+    public void GoToMainMenu()
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadSceneAsync(0);
+    }
+
+    public void QuitGame()
+    {
+        Application.Quit();
+    }
+}
