@@ -14,10 +14,11 @@ public class reader : MonoBehaviour
         public string name;
         public int health;
         public int mana;
-        public int range;
+        public int detectRange;
+        public int baseDamage;
         public int movementspeed;
-        public int attackspeed;
-        public int attackrange;
+        public int attackSpeed;
+        public int attackRange;
         public string team;
         public string personality;
         public bool spell;

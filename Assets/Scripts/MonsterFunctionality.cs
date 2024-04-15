@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class MonsterFunctionality : MonoBehaviour
 {
@@ -30,7 +31,29 @@ public class MonsterFunctionality : MonoBehaviour
         // Resets scale to 1, since it for some reason was around 0.1 by default
         monsterAI.transform.localScale = Vector3.one;
 
-        Debug.Log("Monster Spawned");
+
+
+
+        // Generate random id for testing
+        int id = (int)Random.Range(0.0f, 59.0f);
+
+
+
+        // Set attributes for monster from id
+        // [mana]
+        monsterAI.name = cardFetcher.newCardList.Card[id].name;
+        //monsterAI.GetComponent<AI_combat>().team = cardFetcher.newCardList.Card[id].team;
+        monsterAI.GetComponent<AI_combat>().elementType = cardFetcher.newCardList.Card[id].type;
+        monsterAI.GetComponent<AI_combat>().health = cardFetcher.newCardList.Card[id].health;
+        monsterAI.GetComponent<AI_combat>().baseDamage = cardFetcher.newCardList.Card[id].baseDamage;
+        monsterAI.GetComponent<AIlocomotion>().attackRange = cardFetcher.newCardList.Card[id].attackRange;
+        // [attackSpeed]
+        monsterAI.GetComponent<AIlocomotion>().detectRange = cardFetcher.newCardList.Card[id].detectRange;
+        // [personality]
+        monsterAI.GetComponent<NavMeshAgent>().speed = cardFetcher.newCardList.Card[id].movementspeed;
+
+        Debug.Log("Monster Spawned with id: " + id);
+
     }
     
     // Start is called before the first frame update

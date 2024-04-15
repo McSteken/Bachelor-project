@@ -29,14 +29,34 @@ namespace OpenCvSharp.Demo
 
 
         // Variables to hold results
-        Point2f[][] corners;
         protected int[] ids;
 
+
+        Point2f[][] corners;
+
         public int[] idsBlue;
+
         public int[] idsRed;
+
         Point2f[][] rejectedImgPoints;
        
 
+        public Point2f[][] GetCorners()
+        {
+            return corners;
+        }
+
+
+        public int[] GetIdsBlue()
+        {
+            return idsBlue;
+        }
+
+
+        public int[] GetIdsRed()
+        {
+            return idsRed;
+        }
         protected override bool ProcessTexture(WebCamTexture input, ref Texture2D output)
         {
 
