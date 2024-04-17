@@ -12,6 +12,7 @@ public class LookForPress : MonoBehaviour
 	public List<GameObject> Effects;
 	public List<int> TouchOrder;
 	private bool passed;
+	public Camera Camera;
 
     void Start()
     {
@@ -27,10 +28,10 @@ public class LookForPress : MonoBehaviour
 	}
 	public void ObjectTargetCheck(Touch touch)
 	{
+
 		
-		
-			
-			if ((DistanceCalc(Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, 40)), Camera.main.ScreenToWorldPoint(new Vector3(500, 500, 40))) ) < 2 )
+
+		if ((DistanceCalc(Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, 40)), Camera.main.ScreenToWorldPoint(new Vector3(500, 500, 40))) ) < 2 )
 			{
 				Debug.Log("Hej");
 				passed = true;
@@ -38,13 +39,14 @@ public class LookForPress : MonoBehaviour
 		
 		
 	}
-
+	
 	public void MoveObject(Touch touch)
 	{
 		for(int i = 0; i < TouchOrder.Count; i++) {
 			
 			if (TouchOrder[i] == touch.fingerId)
 			{
+				
 
 				Effects[i].transform.position = Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, 40));
 				
@@ -64,10 +66,12 @@ public class LookForPress : MonoBehaviour
 			{
 
 				case TouchPhase.Began:
+					
 					spawnObject.transform.position = Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, -Camera.main.transform.position.z));
+					spawnObject.transform.position = Camera.main.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, -Camera.main.transform.position.z));
 					GameObject clone;
 					clone = Instantiate(spawnObject);
-
+					
 					Effects.Add(clone);
 					TouchOrder.Add(touch.fingerId);
 
