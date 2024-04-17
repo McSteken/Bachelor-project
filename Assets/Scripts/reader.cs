@@ -17,12 +17,11 @@ public class reader : MonoBehaviour
         public int detectRange;
         public int baseDamage;
         public int movementspeed;
-        public int attackSpeed;
+        public double attackSpeed;
         public int attackRange;
         public string team;
         public string personality;
         public bool spell;
-        public int detectrange;
     }
 
     [System.Serializable]
