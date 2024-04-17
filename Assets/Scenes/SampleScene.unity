@@ -10554,63 +10554,6 @@ MonoBehaviour:
   Effects: []
   TouchOrder: 
   Camera: {fileID: 0}
---- !u!1001 &1491746416
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 5633177666348318846, guid: 189b9430ec262784fb1f68ba88c1cfcc, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -50.286453
-      objectReference: {fileID: 0}
-    - target: {fileID: 5633177666348318846, guid: 189b9430ec262784fb1f68ba88c1cfcc, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 39.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5633177666348318846, guid: 189b9430ec262784fb1f68ba88c1cfcc, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 102.53864
-      objectReference: {fileID: 0}
-    - target: {fileID: 5633177666348318846, guid: 189b9430ec262784fb1f68ba88c1cfcc, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 5633177666348318846, guid: 189b9430ec262784fb1f68ba88c1cfcc, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.7071068
-      objectReference: {fileID: 0}
-    - target: {fileID: 5633177666348318846, guid: 189b9430ec262784fb1f68ba88c1cfcc, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5633177666348318846, guid: 189b9430ec262784fb1f68ba88c1cfcc, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5633177666348318846, guid: 189b9430ec262784fb1f68ba88c1cfcc, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: -90
-      objectReference: {fileID: 0}
-    - target: {fileID: 5633177666348318846, guid: 189b9430ec262784fb1f68ba88c1cfcc, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5633177666348318846, guid: 189b9430ec262784fb1f68ba88c1cfcc, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5953101486186703057, guid: 189b9430ec262784fb1f68ba88c1cfcc, type: 3}
-      propertyPath: m_Name
-      value: Vind_Spell
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 189b9430ec262784fb1f68ba88c1cfcc, type: 3}
 --- !u!1001 &1491766952
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22218,4 +22161,3 @@ SceneRoots:
   - {fileID: 450536899}
   - {fileID: 2142469505}
   - {fileID: 472334729}
-  - {fileID: 1491746416}
