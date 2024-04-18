@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Tower
   - Agent
+  - Digital Card
   layers:
   - Default
   - TransparentFX
