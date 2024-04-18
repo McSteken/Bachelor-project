@@ -13,12 +13,17 @@ public class LookForPress : MonoBehaviour
 	public List<int> TouchOrder;
 	private bool passed;
 	public Camera Camera;
+	private Vector3 minimapPosRight;
+	private Vector3 minimapPosLeft;
 
-    void Start()
+
+	void Start()
     {
 		Effects = new List<GameObject>();
 		TouchOrder = new List<int>();
 		passed = false;
+		minimapPosRight = Vector3.zero;
+		minimapPosLeft = Vector3.zero;
 	}
 	public double DistanceCalc(Vector3 x, Vector3 y)
 	{
@@ -56,9 +61,29 @@ public class LookForPress : MonoBehaviour
 		
 		
 	}
+	public Vector3 GetMiniMapPos(Touch touchPos)
+	{
+		if ((-29.2 > touchPos.position.x && touchPos.position.x > -34.61) && (-6.2 < touchPos.position.y && touchPos.position.y < -2.9))
+		{
+			//GameObject cloneLeft;
+
+			return new Vector3(-12.2f + 7.8f * (touchPos.position.y + 6.2f), 763, -28 + 8.2f * (touchPos.position.x + 29.2f));
+		}
+		if ((-71 < touchPos.position.x && touchPos.position.x < -65.6) && (3 < touchPos.position.y && touchPos.position.y < 6.5))
+		{
+			
+			
+			return new Vector3(8 * (touchPos.position.y - 4.675f), 763, -28 + 8.2f * (touchPos.position.x + 65.6f));
+		}
+		return new Vector3(0, 0, 0);
+
+	}
+
 	// Update is called once per frame
 	void Update()
     {
+		SpawnRune temp = GameObject.FindObjectOfType(typeof(SpawnRune)) as SpawnRune;
+		
 
 		foreach (Touch touch in Input.touches)
 		{
@@ -79,6 +104,17 @@ public class LookForPress : MonoBehaviour
 
 				case TouchPhase.Moved:
 					MoveObject(touch);
+					minimapPosRight = GetMiniMapPos(touch);
+					minimapPosLeft = GetMiniMapPos(touch);
+					if(minimapPosLeft != Vector3.zero)
+					{
+						temp.setPositions(minimapPosLeft);
+					}
+					if (minimapPosLeft != Vector3.zero)
+					{
+						temp.setPositions(minimapPosRight);
+					}
+					
 					ObjectTargetCheck(touch);
 					break;
 				

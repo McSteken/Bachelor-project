@@ -9,9 +9,11 @@ public class SpawnRune : MonoBehaviour
 {
     private bool Team;
     private string Type;
+	private Vector3 minimapPosRight;
+	private Vector3 minimapPosLeft;
 
-    
-    public TMP_Dropdown DropdownOption;
+
+	public TMP_Dropdown DropdownOption;
 
     public void DropdownSample(int index)
     {
@@ -37,10 +39,21 @@ public class SpawnRune : MonoBehaviour
     {
         Type = "Rock";
 		Team = false;
-		// Update is called once per frame
-
-
+		minimapPosRight = Vector3.zero;
+		minimapPosLeft = Vector3.zero;
 	}
+    public void setPositions(Vector3 pos)
+    {
+        if(pos.z > -50)
+        {
+            minimapPosLeft = pos;
+        }
+        else
+        {
+            minimapPosRight = pos;
+        }
+        
+    }
 
    
 
@@ -49,7 +62,11 @@ public class SpawnRune : MonoBehaviour
         Team = !Team;
     }
 
-    
+    public void SpawnSpell()
+    {
+		SpellCaster temp = GameObject.FindObjectOfType(typeof(SpellCaster)) as SpellCaster;
+        temp.SpellPlacer("Grass",minimapPosLeft,minimapPosRight);
+	}
     public void Click()
     {
 		RuneMaker temp = GameObject.FindObjectOfType(typeof(RuneMaker)) as RuneMaker;
