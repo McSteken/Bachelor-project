@@ -10,6 +10,9 @@ public class DigitalCardHandler : MonoBehaviour
     private int LeftNumberOfCards;
     private int RightNumberOfCards;
 
+    private List<GameObject> leftCards = new List<GameObject>();
+    private List<GameObject> rightCards = new List<GameObject>();
+
     public GameObject CardPrefab;
     public GameObject canvas;
 
@@ -19,50 +22,71 @@ public class DigitalCardHandler : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        rect = CardPrefab.GetComponent<RectTransform>();
-        width = rect.sizeDelta.x;
-
         LeftNumberOfCards = MaxNumberOfCards;
         RightNumberOfCards = MaxNumberOfCards;
 
-        for (int i = 0; i < MaxNumberOfCards; i++)
-        {
-            GameObject card = Instantiate(CardPrefab, new Vector3(0, 0, 0), Quaternion.Euler(0, 0, 90)) as GameObject;
-            card.transform.SetParent(canvas.transform);
-            card.transform.localPosition = new Vector2(850, -460 + i * (width+10));
-        }
-        for (int i = 0; i < MaxNumberOfCards; i++)
-        {
-            GameObject card = Instantiate(CardPrefab, new Vector3(0, 0, 0), Quaternion.Euler(0, 0, -90)) as GameObject;
-            card.transform.SetParent(canvas.transform);
-            card.transform.localPosition = new Vector2(-850, 460 + i * (-width - 10));
-        }
+        // Creates the initial cards for both teams
+        CreateInitialCards();
     }
 
     // Update is called once per frame
     void Update()
     {
+        HandleTouch();
+    }
+
+    void HandleTouch()
+    {
+        int touchCounter = 0;
+
+        // Loops through all touch inputs and checks by raycasting if the touch interacts with any UI elements
         foreach (Touch touch in Input.touches)
         {
-            if (touch.phase == TouchPhase.Ended)
+            PointerEventData eventDataCurrentPosition = new PointerEventData(EventSystem.current);
+            eventDataCurrentPosition.position = new Vector2(Input.GetTouch(touchCounter).position.x, Input.GetTouch(touchCounter).position.y);
+
+            List<RaycastResult> results = new List<RaycastResult>();
+            EventSystem.current.RaycastAll(eventDataCurrentPosition, results);
+
+            touchCounter++;
+
+            // Handle different touch-phases
+            switch (touch.phase)
             {
-                PointerEventData eventDataCurrentPosition = new PointerEventData(EventSystem.current);
-                eventDataCurrentPosition.position = new Vector2(Input.GetTouch(0).position.x, Input.GetTouch(0).position.y);
-
-                List<RaycastResult> results = new List<RaycastResult>();
-                EventSystem.current.RaycastAll(eventDataCurrentPosition, results);
-                if (results.Count > 0)
-                {
-                    if (results[0].gameObject.CompareTag("Digital Card"))
+                case TouchPhase.Began:
+                    for (int i = 0; i < results.Count; i++)
                     {
-                        Debug.Log("Touching something");
+                        if (results[i].gameObject.CompareTag("Digital Card"))
+                        {
+                            RectTransform cardRect = results[i].gameObject.GetComponent<RectTransform>();
+                            cardRect.localScale = new Vector2(1.2f, 1.2f);
+                        }
                     }
-                }
-
+                    break;
             }
-            
         }
-        
-        Debug.Log(Input.touchCount);
+    }
+
+    void CreateInitialCards()
+    {
+        rect = CardPrefab.GetComponent<RectTransform>();
+        width = rect.sizeDelta.x;
+
+        for (int i = 0; i < RightNumberOfCards; i++)
+        {
+            GameObject card = Instantiate(CardPrefab, new Vector3(0, 0, 0), Quaternion.Euler(0, 0, 90)) as GameObject;
+            card.transform.SetParent(canvas.transform);
+            card.transform.localPosition = new Vector2(850, -460 + i * (width + 10));
+
+            rightCards.Add(card);
+        }
+        for (int i = 0; i < LeftNumberOfCards; i++)
+        {
+            GameObject card = Instantiate(CardPrefab, new Vector3(0, 0, 0), Quaternion.Euler(0, 0, -90)) as GameObject;
+            card.transform.SetParent(canvas.transform);
+            card.transform.localPosition = new Vector2(-850, 460 + i * (-width - 10));
+
+            leftCards.Add(card);
+        }
     }
 }
