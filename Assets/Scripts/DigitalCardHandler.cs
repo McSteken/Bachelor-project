@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -18,10 +19,12 @@ public class DigitalCardHandler : MonoBehaviour
 
     private RectTransform rect;
     private float width;
+    MonsterFunctionality spawner;
 
     // Start is called before the first frame update
     void Start()
     {
+        spawner = FindObjectOfType<MonsterFunctionality>();
         LeftNumberOfCards = MaxNumberOfCards;
         RightNumberOfCards = MaxNumberOfCards;
 
@@ -77,6 +80,7 @@ public class DigitalCardHandler : MonoBehaviour
             GameObject card = Instantiate(CardPrefab, new Vector3(0, 0, 0), Quaternion.Euler(0, 0, 90)) as GameObject;
             card.transform.SetParent(canvas.transform);
             card.transform.localPosition = new Vector2(850, -460 + i * (width + 10));
+            //spawner.AssignRandomToDigitalCard(ref card); // Assigns a random card from the database to each card's text
 
             rightCards.Add(card);
         }
@@ -85,6 +89,7 @@ public class DigitalCardHandler : MonoBehaviour
             GameObject card = Instantiate(CardPrefab, new Vector3(0, 0, 0), Quaternion.Euler(0, 0, -90)) as GameObject;
             card.transform.SetParent(canvas.transform);
             card.transform.localPosition = new Vector2(-850, 460 + i * (-width - 10));
+            //spawner.AssignRandomToDigitalCard(ref card); // Assigns a random card from the database to each card's text
 
             leftCards.Add(card);
         }
