@@ -62,7 +62,7 @@ public class MonsterFunctionality : MonoBehaviour
 
     }
 
-    public void AssignRandomToDigitalCard(ref GameObject digitalCard)
+    public int AssignRandomToDigitalCard(ref GameObject digitalCard)
     {
         int id = (int)UnityEngine.Random.Range(0.0f, 18.0f);
 
@@ -77,6 +77,8 @@ public class MonsterFunctionality : MonoBehaviour
         healthText.text = "Health: " + cardFetcher.newCardList.Card[id].health.ToString();
         damageText.text = "Damage: " + cardFetcher.newCardList.Card[id].baseDamage.ToString();
         manaText.text = "Mana cost: " + cardFetcher.newCardList.Card[id].mana.ToString();
+
+        return id;
     }
 
     // Start is called before the first frame update

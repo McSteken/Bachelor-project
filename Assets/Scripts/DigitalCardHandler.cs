@@ -11,8 +11,9 @@ public class DigitalCardHandler : MonoBehaviour
     private int LeftNumberOfCards;
     private int RightNumberOfCards;
 
-    private List<GameObject> leftCards = new List<GameObject>();
-    private List<GameObject> rightCards = new List<GameObject>();
+    // Tuple som innehåller kort GameObject och sitt id
+    private List<(GameObject, int)> leftCards = new List<(GameObject, int)>();
+    private List<(GameObject, int)> rightCards = new List<(GameObject, int)>();
 
     public GameObject CardPrefab;
     public GameObject canvas;
@@ -80,18 +81,23 @@ public class DigitalCardHandler : MonoBehaviour
             GameObject card = Instantiate(CardPrefab, new Vector3(0, 0, 0), Quaternion.Euler(0, 0, 90)) as GameObject;
             card.transform.SetParent(canvas.transform);
             card.transform.localPosition = new Vector2(850, -460 + i * (width + 10));
-            spawner.AssignRandomToDigitalCard(ref card); // Assigns a random card from the database to each card's text
+            int id = spawner.AssignRandomToDigitalCard(ref card); // Assigns a random card from the database to each card's text
 
-            rightCards.Add(card);
+            rightCards.Add((card, id));
         }
         for (int i = 0; i < LeftNumberOfCards; i++)
         {
             GameObject card = Instantiate(CardPrefab, new Vector3(0, 0, 0), Quaternion.Euler(0, 0, -90)) as GameObject;
             card.transform.SetParent(canvas.transform);
             card.transform.localPosition = new Vector2(-850, 460 + i * (-width - 10));
-            spawner.AssignRandomToDigitalCard(ref card); // Assigns a random card from the database to each card's text
+            int id = spawner.AssignRandomToDigitalCard(ref card); // Assigns a random card from the database to each card's text
 
-            leftCards.Add(card);
+            leftCards.Add((card, id));
         }
+    }
+
+    void ReplaceCard(List<(GameObject, int)> cards, int index)
+    {
+        // Will run when a card of index has been placed from cards list. Card is then replaced and positioned in the correct position
     }
 }
