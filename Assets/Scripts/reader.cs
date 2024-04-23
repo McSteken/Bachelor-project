@@ -34,7 +34,7 @@ public class reader : MonoBehaviour
     public CardList newCardList = new();
 
     // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
         newCardList = JsonUtility.FromJson<CardList>(db.text);
     }

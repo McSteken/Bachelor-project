@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.18122235, g: 0.22682112, b: 0.30734268, a: 1}
+  m_IndirectSpecularColor: {r: 0.18123008, g: 0.2268303, b: 0.3073443, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -5303,7 +5303,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e604ceb393645c64cbf01be9fba85fda, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MaxNumberOfCards: 3
+  MaxNumberOfCards: 5
   CardPrefab: {fileID: 6895165262112151692, guid: 1fb6b10aff93830448b95a455365bff7, type: 3}
   canvas: {fileID: 1282706822}
 --- !u!1 &1225501663

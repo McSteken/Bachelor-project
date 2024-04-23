@@ -64,7 +64,7 @@ public class MonsterFunctionality : MonoBehaviour
 
     public void AssignRandomToDigitalCard(ref GameObject digitalCard)
     {
-        int id = (int)UnityEngine.Random.Range(0.0f, 12.0f);
+        int id = (int)UnityEngine.Random.Range(0.0f, 18.0f);
 
         TextMeshProUGUI nameText = digitalCard.transform.Find("NameText").gameObject.GetComponent<TextMeshProUGUI>();
         TextMeshProUGUI typeText = digitalCard.transform.Find("TypeText").gameObject.GetComponent<TextMeshProUGUI>();
@@ -72,13 +72,11 @@ public class MonsterFunctionality : MonoBehaviour
         TextMeshProUGUI damageText = digitalCard.transform.Find("DamageText").gameObject.GetComponent<TextMeshProUGUI>();
         TextMeshProUGUI manaText = digitalCard.transform.Find("ManaText").gameObject.GetComponent<TextMeshProUGUI>();
 
-        Debug.Log(cardFetcher.newCardList.Card.Length);
-
         nameText.text = cardFetcher.newCardList.Card[id].name;
         typeText.text = cardFetcher.newCardList.Card[id].type;
-        healthText.text = cardFetcher.newCardList.Card[id].health.ToString();
-        damageText.text = cardFetcher.newCardList.Card[id].baseDamage.ToString();
-        manaText.text = cardFetcher.newCardList.Card[id].mana.ToString();
+        healthText.text = "Health: " + cardFetcher.newCardList.Card[id].health.ToString();
+        damageText.text = "Damage: " + cardFetcher.newCardList.Card[id].baseDamage.ToString();
+        manaText.text = "Mana cost: " + cardFetcher.newCardList.Card[id].mana.ToString();
     }
 
     // Start is called before the first frame update
@@ -92,7 +90,6 @@ public class MonsterFunctionality : MonoBehaviour
         cardFetcher = FindObjectOfType<reader>();
         Debug.Log(cardFetcher.newCardList.Card[0].name);  
         cameraFeed = FindObjectOfType<CameraFeed>();
-
     }
 
     // Update is called once per frame
