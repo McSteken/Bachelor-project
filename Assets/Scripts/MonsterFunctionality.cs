@@ -33,58 +33,57 @@ public class MonsterFunctionality : MonoBehaviour
 	{
 		Team = "Left";
 	}
-    public void spawnMonster(int inputId, Vector2 position)
-    {
 
 	public void spawnMonster()
 	{
-		/* Kallar p� spawnSpell. TODO: G�r att denna endast kallas d� det �r en spell 
-	 	 * och inte ett monster samt best�m team och kalla p� r�tt spawn funktion (left/right).*/
-		if(Team == "Right")
-		{
-			Debug.Log("Right");
-			temp.SpawnSpellRight("Lightning", Team);
-		}
-		else if(Team == "Left")
-		{
-			Debug.Log("Left");
-			temp.SpawnSpellLeft("Grass", Team);
-		}
-		
-		// Generate random id for testing
-		int id = (int)UnityEngine.Random.Range(0.0f, 2.0f);
+			/* Kallar p� spawnSpell. TODO: G�r att denna endast kallas d� det �r en spell 
+			 * och inte ett monster samt best�m team och kalla p� r�tt spawn funktion (left/right).*/
+			if (Team == "Right")
+			{
+				Debug.Log("Right");
+				temp.SpawnSpellRight("Lightning", Team);
+			}
+			else if (Team == "Left")
+			{
+				Debug.Log("Left");
+				temp.SpawnSpellLeft("Grass", Team);
+			}
 
-		// Temp vector for spawnlocation. Will be replaced by position from Aruco.
-		Vector3 spawnPosition = new Vector3(0, 40, 0);
+			// Generate random id for testing
+			int id = (int)UnityEngine.Random.Range(0.0f, 2.0f);
 
-		// Temp quaternion for spawnrotation. Will be replaced so that the monster faces towards the enemy depending on which team the monster is spawned in.
-		Quaternion spawnRotation = new Quaternion(0, 0, 0, 0);
+			// Temp vector for spawnlocation. Will be replaced by position from Aruco.
+			Vector3 spawnPosition = new Vector3(0, 40, 0);
 
-		// Spawns defined monster at "spawnLocation" with rotation set to "spawnRotation". 
-		GameObject monsterAI = Instantiate(monsterList[id], spawnPosition, spawnRotation);
+			// Temp quaternion for spawnrotation. Will be replaced so that the monster faces towards the enemy depending on which team the monster is spawned in.
+			Quaternion spawnRotation = new Quaternion(0, 0, 0, 0);
 
-		// Makes the monster a child of "Funktionalitet - spelplan"
-		monsterAI.transform.parent = prefabLocation.transform;
+			// Spawns defined monster at "spawnLocation" with rotation set to "spawnRotation". 
+			GameObject monsterAI = Instantiate(monsterList[id], spawnPosition, spawnRotation);
 
-		// Resets scale to 1, since it for some reason was around 0.1 by default
-		//monsterAI.transform.localScale = Vector3.one;
+			// Makes the monster a child of "Funktionalitet - spelplan"
+			monsterAI.transform.parent = prefabLocation.transform;
+
+			// Resets scale to 1, since it for some reason was around 0.1 by default
+			//monsterAI.transform.localScale = Vector3.one;
 
 
 
-		// Set attributes for monster from id
-		// [mana]
-		monsterAI.name = cardFetcher.newCardList.Card[id].name;
-		monsterAI.GetComponent<AI_combat>().team = Team;
-		monsterAI.GetComponent<AI_combat>().elementType = cardFetcher.newCardList.Card[id].type;
-		monsterAI.GetComponent<AI_combat>().health = cardFetcher.newCardList.Card[id].health;
-		monsterAI.GetComponent<AI_combat>().baseDamage = cardFetcher.newCardList.Card[id].baseDamage;
-		monsterAI.GetComponent<AIlocomotion>().attackRange = cardFetcher.newCardList.Card[id].attackRange;
-		// [attackSpeed]
-		monsterAI.GetComponent<AIlocomotion>().detectRange = cardFetcher.newCardList.Card[id].detectRange;
-		// [personality]
-		monsterAI.GetComponent<NavMeshAgent>().speed = cardFetcher.newCardList.Card[id].movementspeed;
+			// Set attributes for monster from id
+			// [mana]
+			monsterAI.name = cardFetcher.newCardList.Card[id].name;
+			monsterAI.GetComponent<AI_combat>().team = Team;
+			monsterAI.GetComponent<AI_combat>().elementType = cardFetcher.newCardList.Card[id].type;
+			monsterAI.GetComponent<AI_combat>().health = cardFetcher.newCardList.Card[id].health;
+			monsterAI.GetComponent<AI_combat>().baseDamage = cardFetcher.newCardList.Card[id].baseDamage;
+			monsterAI.GetComponent<AIlocomotion>().attackRange = cardFetcher.newCardList.Card[id].attackRange;
+			// [attackSpeed]
+			monsterAI.GetComponent<AIlocomotion>().detectRange = cardFetcher.newCardList.Card[id].detectRange;
+			// [personality]
+			monsterAI.GetComponent<NavMeshAgent>().speed = cardFetcher.newCardList.Card[id].movementspeed;
 
-		Debug.Log("Monster Spawned with id: " + id);
+			Debug.Log("Monster Spawned with id: " + id);
+	}
 
     public int AssignRandomToDigitalCard(ref GameObject digitalCard)
     {
@@ -104,11 +103,6 @@ public class MonsterFunctionality : MonoBehaviour
 
         return id;
     }
-
-    // Start is called before the first frame update
-    void Start()
-    {
-	}
 
 	// Start is called before the first frame update
 	void Start()
