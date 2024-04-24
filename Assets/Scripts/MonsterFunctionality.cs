@@ -35,7 +35,9 @@ public class MonsterFunctionality : MonoBehaviour
 
 	public void spawnMonster()
 	{
-		temp.SpawnSpellLeft("Wind", Team);
+		/* Kallar på spawnSpell. TODO: Gör att denna endast kallas då det är en spell 
+	 	 * och inte ett monster samt bestäm team och kalla på rätt spawn funktion (left/right).*/
+		temp.SpawnSpellLeft("Grass", Team);
 		// Generate random id for testing
 		int id = (int)UnityEngine.Random.Range(0.0f, 2.0f);
 
@@ -75,10 +77,9 @@ public class MonsterFunctionality : MonoBehaviour
 
 	// Start is called before the first frame update
 	void Start()
-	{	/* Kallar på spawnSpell. TODO: Gör att denna endast kallas då det är en spell 
-	 	 * och inte ett monster samt bestäm team och kalla på rätt spawn funktion (left/right).
+	{	
 		temp = GameObject.FindObjectOfType(typeof(SpawnRune)) as SpawnRune;
-		*/
+		
 		Team = "";
 		// Locate where in the hierarchy to spawn the monster
 		prefabLocation = GameObject.Find("Funktionalitet - spelplan");
