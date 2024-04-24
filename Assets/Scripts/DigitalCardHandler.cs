@@ -35,8 +35,6 @@ public class DigitalCardHandler : MonoBehaviour
 
         // Creates the initial cards for both teams
         CreateInitialCards();
-        leftSelectedCard = leftCards[0].Item1;
-        rightSelectedCard = rightCards[0].Item1;
     }
 
     // Update is called once per frame
@@ -67,10 +65,13 @@ public class DigitalCardHandler : MonoBehaviour
                             // If left card is being touched
                             if (results[i].gameObject.transform.localPosition.x < 0 )
                             {
-                                RectTransform rect = leftSelectedCard.gameObject.GetComponent<RectTransform>();
-                                // Reset scale to 1
-                                rect.localScale = new Vector2(1.0f, 1.0f);
-
+                                if (leftSelectedCard)
+                                {
+                                    RectTransform rect = leftSelectedCard.gameObject.GetComponent<RectTransform>();
+                                    // Reset scale to 1
+                                    rect.localScale = new Vector2(1.0f, 1.0f);
+                                }
+                                
                                 leftSelectedCard = results[i].gameObject;
                                 RectTransform cardRect = leftSelectedCard.GetComponent<RectTransform>();
                                 cardRect.localScale = new Vector2(1.2f, 1.2f);
@@ -78,9 +79,12 @@ public class DigitalCardHandler : MonoBehaviour
                             // If right card is being touched
                             else
                             {
-                                RectTransform rect = rightSelectedCard.gameObject.GetComponent<RectTransform>();
-                                // Reset scale to 1
-                                rect.localScale = new Vector2(1.0f, 1.0f);
+                                if (rightSelectedCard)
+                                {
+                                    RectTransform rect = rightSelectedCard.gameObject.GetComponent<RectTransform>();
+                                    // Reset scale to 1
+                                    rect.localScale = new Vector2(1.0f, 1.0f);
+                                }
 
                                 rightSelectedCard = results[i].gameObject;
                                 RectTransform cardRect = rightSelectedCard.GetComponent<RectTransform>();
@@ -91,19 +95,23 @@ public class DigitalCardHandler : MonoBehaviour
                     // Spawn selected character
                     if (results.Count == 0)
                     {
-                        if (touch.position.x < Screen.width/2)
+                        if (touch.position.x < Screen.width/2 && leftSelectedCard)
                         {
                             Debug.Log("Touching left side");
                             int index = leftCards.FindIndex(x => x.Item1 == leftSelectedCard);
 
                             //spawner.spawnMonster(leftCards[index].Item2, leftCards[index].Item1.transform.position);
 
-                            
+                            ReplaceCard(ref leftCards, index);
                         }
-                        else
+                        else if(touch.position.x > Screen.width / 2 && rightSelectedCard)
                         {
                             Debug.Log("Touching right side");
+                            int index = rightCards.FindIndex(x => x.Item1 == rightSelectedCard);
+
                             //spawner.spawnMonster()
+
+                            ReplaceCard(ref rightCards, index);
                         }
                     }
                     break;
@@ -136,8 +144,22 @@ public class DigitalCardHandler : MonoBehaviour
         }
     }
 
-    void ReplaceCard(List<(GameObject, int)> cards, int index)
+    void ReplaceCard(ref List<(GameObject, int)> cardList, int index)
     {
         // Will run when a card of index has been placed from cards list. Card is then replaced and positioned in the correct position
+
+        GameObject oldCard = cardList[index].Item1;
+
+        // Creates a new card in the same position and rotation as the one being replaced
+        GameObject newCard = Instantiate(CardPrefab, new Vector3(0, 0, 0), Quaternion.Euler(0, 0, 90)) as GameObject;
+        newCard.transform.SetParent(canvas.transform);
+        newCard.transform.localPosition = oldCard.transform.localPosition;
+        newCard.transform.localRotation = oldCard.transform.localRotation;
+        int id = spawner.AssignRandomToDigitalCard(ref newCard);
+
+        // Destroys the old card and replaces it with the new one in the list
+        Destroy(oldCard);
+        cardList[index] = (newCard, id);
+
     }
 }
