@@ -11,6 +11,7 @@ public class SpawnRune : MonoBehaviour
     private string Type;
 	private Vector3 minimapPosRight;
 	private Vector3 minimapPosLeft;
+	private string TeamSide;
 
 
 	public TMP_Dropdown DropdownOption;
@@ -42,6 +43,14 @@ public class SpawnRune : MonoBehaviour
 		minimapPosRight = Vector3.zero;
 		minimapPosLeft = Vector3.zero;
 	}
+	public void setTeamRight()
+	{
+		TeamSide = "Right";
+	}
+	public void setTeamLeft()
+	{
+		TeamSide = "Left";
+	}
     public void setPositionLeft(Vector3 pos)
     {       
          minimapPosLeft = pos;         
@@ -61,12 +70,12 @@ public class SpawnRune : MonoBehaviour
     public void SpawnSpellRight()
     {
 		SpellCaster temp = GameObject.FindObjectOfType(typeof(SpellCaster)) as SpellCaster;
-        temp.SpellPlacer("Wind",minimapPosRight, "Right");
+        temp.SpellPlacer("Wind",minimapPosRight, TeamSide);
 	}
-	public void SpawnSpellLeft()
+	public void SpawnSpellLeft(string spell, string Team)
 	{
 		SpellCaster temp = GameObject.FindObjectOfType(typeof(SpellCaster)) as SpellCaster;
-		temp.SpellPlacer("Lightning", minimapPosLeft, "Left");
+		temp.SpellPlacer(spell, minimapPosLeft, Team);
 	}
 	public void Click()
     {

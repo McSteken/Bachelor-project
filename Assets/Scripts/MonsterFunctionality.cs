@@ -19,11 +19,23 @@ public class MonsterFunctionality : MonoBehaviour
 
 	private CameraFeed cameraFeed;
 
+	private string Team;
+	SpawnRune temp;
+	
+
 	public GameObject[] monsterList;
+	public void setTeamRight()
+	{
+		Team = "Right";
+	}
+	public void setTeamLeft()
+	{
+		Team = "Left";
+	}
 
 	public void spawnMonster()
 	{
-
+		temp.SpawnSpellLeft("Wind", Team);
 		// Generate random id for testing
 		int id = (int)UnityEngine.Random.Range(0.0f, 2.0f);
 
@@ -47,7 +59,7 @@ public class MonsterFunctionality : MonoBehaviour
 		// Set attributes for monster from id
 		// [mana]
 		monsterAI.name = cardFetcher.newCardList.Card[id].name;
-		//monsterAI.GetComponent<AI_combat>().team = cardFetcher.newCardList.Card[id].team;
+		monsterAI.GetComponent<AI_combat>().team = Team;
 		monsterAI.GetComponent<AI_combat>().elementType = cardFetcher.newCardList.Card[id].type;
 		monsterAI.GetComponent<AI_combat>().health = cardFetcher.newCardList.Card[id].health;
 		monsterAI.GetComponent<AI_combat>().baseDamage = cardFetcher.newCardList.Card[id].baseDamage;
@@ -63,8 +75,11 @@ public class MonsterFunctionality : MonoBehaviour
 
 	// Start is called before the first frame update
 	void Start()
-	{
-
+	{	/* Kallar på spawnSpell. TODO: Gör att denna endast kallas då det är en spell 
+	 	 * och inte ett monster samt bestäm team och kalla på rätt spawn funktion (left/right).
+		temp = GameObject.FindObjectOfType(typeof(SpawnRune)) as SpawnRune;
+		*/
+		Team = "";
 		// Locate where in the hierarchy to spawn the monster
 		prefabLocation = GameObject.Find("Funktionalitet - spelplan");
 
