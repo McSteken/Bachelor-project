@@ -34,7 +34,7 @@ Material:
     - _RimThreshold: 0.1
     m_Colors:
     - _AmbientColor: {r: 0.4, g: 0.4, b: 0.4, a: 1}
-    - _Color: {r: 0.383, g: 0.25594187, b: 0.19225098, a: 1}
+    - _Color: {r: 0.1509434, g: 0.13148214, b: 0.13148214, a: 1}
     - _RimColor: {r: 1, g: 1, b: 1, a: 1}
     - _SpecularColor: {r: 0.9, g: 0.9, b: 0.9, a: 1}
   m_BuildTextureStacks: []

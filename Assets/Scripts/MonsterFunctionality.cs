@@ -37,7 +37,17 @@ public class MonsterFunctionality : MonoBehaviour
 	{
 		/* Kallar på spawnSpell. TODO: Gör att denna endast kallas då det är en spell 
 	 	 * och inte ett monster samt bestäm team och kalla på rätt spawn funktion (left/right).*/
-		temp.SpawnSpellLeft("Grass", Team);
+		if(Team == "Right")
+		{
+			Debug.Log("Right");
+			temp.SpawnSpellRight("Lightning", Team);
+		}
+		else if(Team == "Left")
+		{
+			Debug.Log("Left");
+			temp.SpawnSpellLeft("Grass", Team);
+		}
+		
 		// Generate random id for testing
 		int id = (int)UnityEngine.Random.Range(0.0f, 2.0f);
 

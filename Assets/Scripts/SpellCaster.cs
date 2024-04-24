@@ -9,11 +9,25 @@ public class SpellCaster : MonoBehaviour
     public GameObject WindSpell;
     public GameObject RightCursor;
     public GameObject LeftCursor;
+    private int counterRight;
+    private int counterLeft;
     // Start is called before the first frame update
     void Start()
     {
-        
+        counterRight = 0;
+        counterLeft = 0;    
     }
+    public void GrassSpellActive()
+    {
+        for(int i = 0; i < 5; i++)
+        {
+
+
+
+
+        }
+		
+	}
 
     public void PositionAdjuster(ref Vector3 pos, string Side)
     {
@@ -52,20 +66,21 @@ public class SpellCaster : MonoBehaviour
         GameObject clone;
         switch (Spell) {
             case "Grass":
-                
                 GrassSpell.transform.position = pos;
-                clone = Instantiate(GrassSpell);
+				//StartCoroutine(GrassSpellActive());
+                
+				clone = Instantiate(GrassSpell);
                 Destroy(clone, 5);
 			    break;
             case "Lightning":
                 LightningSpell.transform.position = pos;
                 clone = Instantiate(LightningSpell);
-                Destroy (clone, 5);
+                Destroy (clone, 3);
 			    break;
             case "Wind":
 				WindSpell.transform.position = pos;
 				clone = Instantiate(WindSpell);
-				Destroy(clone, 5);
+				Destroy(clone, 6);
 				break;
 		}
             

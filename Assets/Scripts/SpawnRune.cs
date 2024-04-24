@@ -67,10 +67,10 @@ public class SpawnRune : MonoBehaviour
         Team = !Team;
     }
 
-    public void SpawnSpellRight()
+    public void SpawnSpellRight(string spell, string Team)
     {
 		SpellCaster temp = GameObject.FindObjectOfType(typeof(SpellCaster)) as SpellCaster;
-        temp.SpellPlacer("Wind",minimapPosRight, TeamSide);
+        temp.SpellPlacer(spell,minimapPosRight, Team);
 	}
 	public void SpawnSpellLeft(string spell, string Team)
 	{
