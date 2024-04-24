@@ -7,6 +7,7 @@ using OpenCvSharp;
 using OpenCvSharp.Demo;
 using System;
 using UnityEngine.UI;
+using TMPro;
 
 public class MonsterFunctionality : MonoBehaviour
 {
@@ -32,6 +33,8 @@ public class MonsterFunctionality : MonoBehaviour
 	{
 		Team = "Left";
 	}
+    public void spawnMonster(int inputId, Vector2 position)
+    {
 
 	public void spawnMonster()
 	{
@@ -83,6 +86,28 @@ public class MonsterFunctionality : MonoBehaviour
 
 		Debug.Log("Monster Spawned with id: " + id);
 
+    public int AssignRandomToDigitalCard(ref GameObject digitalCard)
+    {
+        int id = (int)UnityEngine.Random.Range(0.0f, 18.0f);
+
+        TextMeshProUGUI nameText = digitalCard.transform.Find("NameText").gameObject.GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI typeText = digitalCard.transform.Find("TypeText").gameObject.GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI healthText = digitalCard.transform.Find("HealthText").gameObject.GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI damageText = digitalCard.transform.Find("DamageText").gameObject.GetComponent<TextMeshProUGUI>();
+        TextMeshProUGUI manaText = digitalCard.transform.Find("ManaText").gameObject.GetComponent<TextMeshProUGUI>();
+
+        nameText.text = cardFetcher.newCardList.Card[id].name;
+        typeText.text = cardFetcher.newCardList.Card[id].type;
+        healthText.text = "Health: " + cardFetcher.newCardList.Card[id].health.ToString();
+        damageText.text = "Damage: " + cardFetcher.newCardList.Card[id].baseDamage.ToString();
+        manaText.text = "Mana cost: " + cardFetcher.newCardList.Card[id].mana.ToString();
+
+        return id;
+    }
+
+    // Start is called before the first frame update
+    void Start()
+    {
 	}
 
 	// Start is called before the first frame update
