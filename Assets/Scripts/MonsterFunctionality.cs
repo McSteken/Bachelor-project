@@ -35,8 +35,8 @@ public class MonsterFunctionality : MonoBehaviour
 
 	public void spawnMonster()
 	{
-		/* Kallar på spawnSpell. TODO: Gör att denna endast kallas då det är en spell 
-	 	 * och inte ett monster samt bestäm team och kalla på rätt spawn funktion (left/right).*/
+		/* Kallar pï¿½ spawnSpell. TODO: Gï¿½r att denna endast kallas dï¿½ det ï¿½r en spell 
+	 	 * och inte ett monster samt bestï¿½m team och kalla pï¿½ rï¿½tt spawn funktion (left/right).*/
 		if(Team == "Right")
 		{
 			Debug.Log("Right");
@@ -94,7 +94,7 @@ public class MonsterFunctionality : MonoBehaviour
 		// Locate where in the hierarchy to spawn the monster
 		prefabLocation = GameObject.Find("Funktionalitet - spelplan");
 
-		//cardFetcher och cameraFeed blir tillgängliga
+		//cardFetcher och cameraFeed blir tillgï¿½ngliga
 		cardFetcher = FindObjectOfType<reader>();
 		Debug.Log(cardFetcher.newCardList.Card[0].name);
 		cameraFeed = FindObjectOfType<CameraFeed>();
@@ -107,9 +107,11 @@ public class MonsterFunctionality : MonoBehaviour
 		int[] ids = cameraFeed.getIds();
 		Point2f[][] corners = cameraFeed.getCorners();
 		var position = calculatePosition(corners, ids);
+		Point2f relativePosition = cameraFeed.getRelativePosition(); // Kan ta bort calculatePosition, rÃ¤knas ut i ArUcoreder
 	}
 
-	Point2f calculatePosition(Point2f[][] corners, int[] ids)
+	// Kan ta bort denna, rÃ¤knas ut i ArUcoreder
+	Point2f calculatePosition(Point2f[][] corners, int[] ids) 
 	{
 		Point2f position = new Point2f();
 

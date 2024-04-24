@@ -9,6 +9,8 @@ namespace OpenCvSharp.Demo
     using OpenCvSharp;
     using Aruco;
     using TMPro;
+    using System;
+
 
     public class CameraFeed : WebCamera
     {
@@ -35,16 +37,37 @@ namespace OpenCvSharp.Demo
         public int[] idsBlue;
         public int[] idsRed;
         Point2f[][] rejectedImgPoints;
+        Point2f relativePosition;
 
-        public int[] getIdsBlue()
+
+        int[] rectangleMarkerIds = { 200, 201, 202 };
+
+        // Define a dictionary to store the positions of the rectangle markers
+        Dictionary<int, Point2f> rectangleMarkerPositions = new Dictionary<int, Point2f>();
+
+        // Define a variable to store the position of the rectangle
+        Point2f rectanglePosition = new Point2f();
+        // Add this field to your class
+        private Dictionary<int, Point2f> savedMarkerPositions;
+
+        private bool shouldUseSavedPositions = false;
+
+        public void SaveMarkerPositions()
         {
-            return idsBlue;
+            savedMarkerPositions = new Dictionary<int, Point2f>(rectangleMarkerPositions);
+            shouldUseSavedPositions = true; // Set the flag when the button is clicked
+            Debug.Log("Saved marker positions");
+
+        }
+        public void resetSavedMarkerPositions()
+        {
+            savedMarkerPositions = new Dictionary<int, Point2f>();
+            shouldUseSavedPositions = false; // Set the flag when the button is clicked
+            Debug.Log("Reset marker positions");
+
         }
 
-        public int[] getIdsRed()
-        {
-            return idsRed;
-        }
+
 
         public int[] getIds()
         {
@@ -55,12 +78,30 @@ namespace OpenCvSharp.Demo
         {
             return corners;
         }
+
+        public Point2f getRelativePosition()
+        {
+            return relativePosition;
+        }
+
+       
        
 
         protected override bool ProcessTexture(WebCamTexture input, ref Texture2D output)
         {
+            
+        if (Input.GetKeyDown("p"))
+        {
+            SaveMarkerPositions();
+        }
+        if (Input.GetKeyDown("o")){
+            resetSavedMarkerPositions();
+        }
 
             image = OpenCvSharp.Unity.TextureToMat(input);
+
+            OpenCvSharp.Rect rectangle = new OpenCvSharp.Rect();
+
 
              // Detect and draw markers
             CvAruco.DetectMarkers(image, dictionary, out corners, out ids, detectorParameters, out rejectedImgPoints);
@@ -75,63 +116,83 @@ namespace OpenCvSharp.Demo
                     (corners[i][0].Y + corners[i][1].Y + corners[i][2].Y + corners[i][3].Y) / 4
                 );
 
-                // Decide which parent to use
-                Transform parent = position.X < image.Width / 2 ? positionTextParentBlue : positionTextParentRed;
+                if (rectangleMarkerIds.Contains(ids[i]) && !shouldUseSavedPositions)
+                    {
+                        rectangleMarkerPositions[ids[i]] = position;
+                        Debug.Log("Found rectangle marker " + ids[i] + " at position " + position);
+
+                    }
+
+            }
 
 
-                // Instantiate a TextMeshPro object for this ID if it doesn't exist
-                if (i >= positionTexts.Count)
+            // Draw the rectangle marker positions
+            // If all three rectangle markers have been found
+            if (rectangleMarkerPositions.ContainsKey(200) && rectangleMarkerPositions.ContainsKey(201) && rectangleMarkerPositions.ContainsKey(202))
+            {
+                if (shouldUseSavedPositions)
                 {
-                    TextMeshProUGUI positionText = Instantiate(positionTextPrefab, parent);
-                    
-                    // Set the text to the ID and position of the marker
-                    positionText.text = $"ID: {ids[i]} Position: {position}";
-
-                    positionTexts.Add(positionText);
+                    // Use the saved marker positions to define the rectangle
+                    rectangle = new OpenCvSharp.Rect(
+                        Convert.ToInt32(Math.Round(savedMarkerPositions[202].X)), // left
+                        Convert.ToInt32(Math.Round(savedMarkerPositions[200].Y)), // top
+                        Convert.ToInt32(Math.Round(savedMarkerPositions[201].X - savedMarkerPositions[200].X)), // width
+                        Convert.ToInt32(Math.Round(savedMarkerPositions[202].Y - savedMarkerPositions[200].Y))  // height
+                    );
                 }
                 else{
-                    // If the TextMeshPro object already exists, change its parent if necessary
-                    if (positionTexts[i].transform.parent != parent)
-                    {
-                        positionTexts[i].transform.SetParent(parent, false);
-                    }
+                    // Define the rectangle using the positions of the rectangle markers
+                    rectangle = new OpenCvSharp.Rect(
+                        Convert.ToInt32(Math.Round(rectangleMarkerPositions[202].X)), // left
+                        Convert.ToInt32(Math.Round(rectangleMarkerPositions[200].Y)), // top
+                        Convert.ToInt32(Math.Round(rectangleMarkerPositions[201].X - rectangleMarkerPositions[200].X)), // width
+                        Convert.ToInt32(Math.Round(rectangleMarkerPositions[202].Y - rectangleMarkerPositions[200].Y))  // height
+                    );
                 }
 
-                // Check if the position is on the left or right side of the image
-                if (position.X < image.Width / 2)
+
+                // Draw the rectangle
+                Cv2.Rectangle(image, rectangle, Scalar.Red, 2);
+
+                // Define the coordinate system within the rectangle
+                for (int i = 0; i < ids.Length; i++)
                 {
-                    // If the position is on the left side, set the text color to blue
-                    positionTexts[i].color = Color.blue;
-                    CvAruco.DetectMarkers(image, dictionary, out corners, out idsBlue, detectorParameters, out rejectedImgPoints);
-                    Debug.Log("IDBlue: " + idsBlue[i] + ", Position: " + position);
+                    // Calculate the position of the marker as the average of the corner coordinates
+                    Point2f position = new Point2f(
+                        (corners[i][0].X + corners[i][1].X + corners[i][2].X + corners[i][3].X) / 4,
+                        (corners[i][0].Y + corners[i][1].Y + corners[i][2].Y + corners[i][3].Y) / 4
+                    );
 
+                    // Calculate the relative position of the marker to the rectangle
+                    relativePosition = new Point2f(
+                        (position.X - rectangle.X) / rectangle.Width,
+                        (position.Y - rectangle.Y) / rectangle.Height
+                    );
+
+                    // Display the position of the marker
+                    Cv2.PutText(
+                        image,
+                        $"Marker {ids[i]}: ({relativePosition.X}, {relativePosition.Y})",
+                        position,
+                        HersheyFonts.HersheySimplex,
+                        1,
+                        Scalar.White,
+                        2
+                    );
                 }
-                else
-                {
-                    // If the position is on the right side, set the text color to red
-                    positionTexts[i].color = Color.red;
-                    CvAruco.DetectMarkers(image, dictionary, out corners, out idsRed, detectorParameters, out rejectedImgPoints);
-                    Debug.Log("IDRed: " + idsRed[i] + ", Position: " + position);
-                }
 
-                // Display the position
-                positionTexts[i].text = "ID: " + ids[i];
 
-                // Display the position
-                
+
+                Debug.Log("Rectangle: " + rectangle);  
+
 
             }
 
 
-            // Destroy excess TextMeshPro objects if there are more objects than markers
-            if (positionTexts.Count > ids.Length)
-            {
-                for (int i = ids.Length; i < positionTexts.Count; i++)
-                {
-                    Destroy(positionTexts[i].gameObject);
-                }
-                positionTexts.RemoveRange(ids.Length, positionTexts.Count - ids.Length);
-            }
+
+
+
+
 
             if (output == null)
             {
