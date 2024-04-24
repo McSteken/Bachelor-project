@@ -22,7 +22,7 @@ public class MonsterFunctionality : MonoBehaviour
 
     public GameObject[] monsterList;
 
-    public void spawnMonster()
+    public void spawnMonster(int inputId, Vector2 position)
     {
 
         // Generate random id for testing

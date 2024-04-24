@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using static reader;
 
 public class DigitalCardHandler : MonoBehaviour
 {
@@ -14,6 +15,9 @@ public class DigitalCardHandler : MonoBehaviour
     // Tuple som innehåller kort GameObject och sitt id
     private List<(GameObject, int)> leftCards = new List<(GameObject, int)>();
     private List<(GameObject, int)> rightCards = new List<(GameObject, int)>();
+
+    private GameObject leftSelectedCard;
+    private GameObject rightSelectedCard;
 
     public GameObject CardPrefab;
     public GameObject canvas;
@@ -31,6 +35,8 @@ public class DigitalCardHandler : MonoBehaviour
 
         // Creates the initial cards for both teams
         CreateInitialCards();
+        leftSelectedCard = leftCards[0].Item1;
+        rightSelectedCard = rightCards[0].Item1;
     }
 
     // Update is called once per frame
@@ -41,18 +47,14 @@ public class DigitalCardHandler : MonoBehaviour
 
     void HandleTouch()
     {
-        int touchCounter = 0;
-
         // Loops through all touch inputs and checks by raycasting if the touch interacts with any UI elements
         foreach (Touch touch in Input.touches)
         {
             PointerEventData eventDataCurrentPosition = new PointerEventData(EventSystem.current);
-            eventDataCurrentPosition.position = new Vector2(Input.GetTouch(touchCounter).position.x, Input.GetTouch(touchCounter).position.y);
+            eventDataCurrentPosition.position = new Vector2(touch.position.x, touch.position.y);
 
             List<RaycastResult> results = new List<RaycastResult>();
             EventSystem.current.RaycastAll(eventDataCurrentPosition, results);
-
-            touchCounter++;
 
             // Handle different touch-phases
             switch (touch.phase)
@@ -62,8 +64,46 @@ public class DigitalCardHandler : MonoBehaviour
                     {
                         if (results[i].gameObject.CompareTag("Digital Card"))
                         {
-                            RectTransform cardRect = results[i].gameObject.GetComponent<RectTransform>();
-                            cardRect.localScale = new Vector2(1.2f, 1.2f);
+                            // If left card is being touched
+                            if (results[i].gameObject.transform.localPosition.x < 0 )
+                            {
+                                RectTransform rect = leftSelectedCard.gameObject.GetComponent<RectTransform>();
+                                // Reset scale to 1
+                                rect.localScale = new Vector2(1.0f, 1.0f);
+
+                                leftSelectedCard = results[i].gameObject;
+                                RectTransform cardRect = leftSelectedCard.GetComponent<RectTransform>();
+                                cardRect.localScale = new Vector2(1.2f, 1.2f);
+                            }
+                            // If right card is being touched
+                            else
+                            {
+                                RectTransform rect = rightSelectedCard.gameObject.GetComponent<RectTransform>();
+                                // Reset scale to 1
+                                rect.localScale = new Vector2(1.0f, 1.0f);
+
+                                rightSelectedCard = results[i].gameObject;
+                                RectTransform cardRect = rightSelectedCard.GetComponent<RectTransform>();
+                                cardRect.localScale = new Vector2(1.2f, 1.2f);
+                            }
+                        }
+                    }
+                    // Spawn selected character
+                    if (results.Count == 0)
+                    {
+                        if (touch.position.x < Screen.width/2)
+                        {
+                            Debug.Log("Touching left side");
+                            int index = leftCards.FindIndex(x => x.Item1 == leftSelectedCard);
+
+                            //spawner.spawnMonster(leftCards[index].Item2, leftCards[index].Item1.transform.position);
+
+                            
+                        }
+                        else
+                        {
+                            Debug.Log("Touching right side");
+                            //spawner.spawnMonster()
                         }
                     }
                     break;
