@@ -11,89 +11,91 @@ using UnityEngine.UI;
 public class MonsterFunctionality : MonoBehaviour
 {
 
-    public GameObject monster;
+	public GameObject monster;
 
-    public GameObject prefabLocation;
+	public GameObject prefabLocation;
 
-    public reader cardFetcher;
+	public reader cardFetcher;
 
-    private CameraFeed cameraFeed;
+	private CameraFeed cameraFeed;
 
-    public GameObject[] monsterList;
+	public GameObject[] monsterList;
 
-    public void spawnMonster()
-    {
+	public void spawnMonster()
+	{
 
-        // Generate random id for testing
-        int id = (int)UnityEngine.Random.Range(0.0f, 2.0f);
+		// Generate random id for testing
+		int id = (int)UnityEngine.Random.Range(0.0f, 2.0f);
 
-        // Temp vector for spawnlocation. Will be replaced by position from Aruco.
-        Vector3 spawnPosition = new Vector3(0, 40, 0);
+		// Temp vector for spawnlocation. Will be replaced by position from Aruco.
+		Vector3 spawnPosition = new Vector3(0, 40, 0);
 
-        // Temp quaternion for spawnrotation. Will be replaced so that the monster faces towards the enemy depending on which team the monster is spawned in.
-        Quaternion spawnRotation = new Quaternion(0, 0, 0, 0);
+		// Temp quaternion for spawnrotation. Will be replaced so that the monster faces towards the enemy depending on which team the monster is spawned in.
+		Quaternion spawnRotation = new Quaternion(0, 0, 0, 0);
 
-        // Spawns defined monster at "spawnLocation" with rotation set to "spawnRotation". 
-        GameObject monsterAI = Instantiate(monsterList[id], spawnPosition, spawnRotation);
+		// Spawns defined monster at "spawnLocation" with rotation set to "spawnRotation". 
+		GameObject monsterAI = Instantiate(monsterList[id], spawnPosition, spawnRotation);
 
-        // Makes the monster a child of "Funktionalitet - spelplan"
-        monsterAI.transform.parent = prefabLocation.transform;
+		// Makes the monster a child of "Funktionalitet - spelplan"
+		monsterAI.transform.parent = prefabLocation.transform;
 
-        // Resets scale to 1, since it for some reason was around 0.1 by default
-        //monsterAI.transform.localScale = Vector3.one;
+		// Resets scale to 1, since it for some reason was around 0.1 by default
+		//monsterAI.transform.localScale = Vector3.one;
 
-        
 
-        // Set attributes for monster from id
-        // [mana]
-        monsterAI.name = cardFetcher.newCardList.Card[id].name;
-        //monsterAI.GetComponent<AI_combat>().team = cardFetcher.newCardList.Card[id].team;
-        monsterAI.GetComponent<AI_combat>().elementType = cardFetcher.newCardList.Card[id].type;
-        monsterAI.GetComponent<AI_combat>().health = cardFetcher.newCardList.Card[id].health;
-        monsterAI.GetComponent<AI_combat>().baseDamage = cardFetcher.newCardList.Card[id].baseDamage;
-        monsterAI.GetComponent<AIlocomotion>().attackRange = cardFetcher.newCardList.Card[id].attackRange;
-        // [attackSpeed]
-        monsterAI.GetComponent<AIlocomotion>().detectRange = cardFetcher.newCardList.Card[id].detectRange;
-        // [personality]
-        monsterAI.GetComponent<NavMeshAgent>().speed = cardFetcher.newCardList.Card[id].movementspeed;
 
-        Debug.Log("Monster Spawned with id: " + id);
+		// Set attributes for monster from id
+		// [mana]
+		monsterAI.name = cardFetcher.newCardList.Card[id].name;
+		//monsterAI.GetComponent<AI_combat>().team = cardFetcher.newCardList.Card[id].team;
+		monsterAI.GetComponent<AI_combat>().elementType = cardFetcher.newCardList.Card[id].type;
+		monsterAI.GetComponent<AI_combat>().health = cardFetcher.newCardList.Card[id].health;
+		monsterAI.GetComponent<AI_combat>().baseDamage = cardFetcher.newCardList.Card[id].baseDamage;
+		monsterAI.GetComponent<AIlocomotion>().attackRange = cardFetcher.newCardList.Card[id].attackRange;
+		// [attackSpeed]
+		monsterAI.GetComponent<AIlocomotion>().detectRange = cardFetcher.newCardList.Card[id].detectRange;
+		// [personality]
+		monsterAI.GetComponent<NavMeshAgent>().speed = cardFetcher.newCardList.Card[id].movementspeed;
 
-    }
+		Debug.Log("Monster Spawned with id: " + id);
 
-    // Start is called before the first frame update
-    void Start()
-    {
+	}
 
-        // Locate where in the hierarchy to spawn the monster
-        prefabLocation = GameObject.Find("Funktionalitet - spelplan");
+	// Start is called before the first frame update
+	void Start()
+	{
 
-        //cardFetcher och cameraFeed blir tillgängliga
-        cardFetcher = FindObjectOfType<reader>();
-        Debug.Log(cardFetcher.newCardList.Card[0].name);  
-        cameraFeed = FindObjectOfType<CameraFeed>();
+		// Locate where in the hierarchy to spawn the monster
+		prefabLocation = GameObject.Find("Funktionalitet - spelplan");
 
-    }
+		//cardFetcher och cameraFeed blir tillgängliga
+		cardFetcher = FindObjectOfType<reader>();
+		Debug.Log(cardFetcher.newCardList.Card[0].name);
+		cameraFeed = FindObjectOfType<CameraFeed>();
 
-    // Update is called once per frame
-    void Update()
-    {
-        int[] ids = cameraFeed.getIds();
-        Point2f[][] corners = cameraFeed.getCorners();
-        var position = calculatePosition(corners, ids);
-    }
+	}
 
-    Point2f calculatePosition(Point2f[][] corners, int[] ids){
-        Point2f position = new Point2f();
+	// Update is called once per frame
+	void Update()
+	{
+		int[] ids = cameraFeed.getIds();
+		Point2f[][] corners = cameraFeed.getCorners();
+		var position = calculatePosition(corners, ids);
+	}
 
-        // Calculate the position of the blue marker as the average of the corner coordinates
-        for (int i = 0; i < ids.Length; i++) {
-            position = new Point2f(
-                (corners[i][0].X + corners[i][1].X + corners[i][2].X + corners[i][3].X) / 4,
-                (corners[i][0].Y + corners[i][1].Y + corners[i][2].Y + corners[i][3].Y) / 4
-            );
-        }
+	Point2f calculatePosition(Point2f[][] corners, int[] ids)
+	{
+		Point2f position = new Point2f();
 
-        return position;
-    }
+		// Calculate the position of the blue marker as the average of the corner coordinates
+		for (int i = 0; i < ids.Length; i++)
+		{
+			position = new Point2f(
+				(corners[i][0].X + corners[i][1].X + corners[i][2].X + corners[i][3].X) / 4,
+				(corners[i][0].Y + corners[i][1].Y + corners[i][2].Y + corners[i][3].Y) / 4
+			);
+		}
+
+		return position;
+	}
 }

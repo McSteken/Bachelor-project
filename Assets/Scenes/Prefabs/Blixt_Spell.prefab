@@ -287,7 +287,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 1
+      scalar: 0.1
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -1366,8 +1366,8 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 0.2588235, g: 0.9320812, b: 1, a: 1}
-        key1: {r: 0.2783019, g: 1, b: 0.756551, a: 1}
+        key0: {r: 0.77347654, g: 1, b: 0.2588235, a: 1}
+        key1: {r: 1, g: 0.76078624, b: 0.27843142, a: 1}
         key2: {r: 0, g: 0, b: 0, a: 1}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -4129,7 +4129,7 @@ ParticleSystem:
     widthOverTrail:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 1
+      scalar: 30
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -4916,7 +4916,7 @@ Transform:
   m_GameObject: {fileID: 1652497712994924587}
   serializedVersion: 2
   m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
-  m_LocalPosition: {x: -63.783047, y: 40.9, z: 52.285004}
+  m_LocalPosition: {x: -5.9300194, y: 34, z: -60.938766}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -11088,8 +11088,8 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 0.2588235, g: 0.9320812, b: 1, a: 1}
-        key1: {r: 0.2783019, g: 1, b: 0.756551, a: 1}
+        key0: {r: 0.77347654, g: 1, b: 0.2588235, a: 1}
+        key1: {r: 1, g: 0.76078624, b: 0.27843142, a: 1}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}
@@ -15919,8 +15919,8 @@ ParticleSystem:
       maxColor: {r: 1, g: 1, b: 1, a: 1}
       maxGradient:
         serializedVersion: 2
-        key0: {r: 0.2588235, g: 0.9320812, b: 1, a: 1}
-        key1: {r: 0.2783019, g: 1, b: 0.756551, a: 1}
+        key0: {r: 0.77347654, g: 1, b: 0.2588235, a: 1}
+        key1: {r: 1, g: 0.76078624, b: 0.27843142, a: 1}
         key2: {r: 0, g: 0, b: 0, a: 0}
         key3: {r: 0, g: 0, b: 0, a: 0}
         key4: {r: 0, g: 0, b: 0, a: 0}

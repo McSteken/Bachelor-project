@@ -1,7 +1,5 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 
@@ -15,6 +13,14 @@ public class LookForPress : MonoBehaviour
 	public Camera Camera;
 	private Vector3 minimapPosRight;
 	private Vector3 minimapPosLeft;
+	private RuneMaker RuneMakerReader;
+	private GameObject cloneLeft;
+	private GameObject cloneRight;
+	public GameObject SpellPlacerLeft;
+	public GameObject SpellPlacerRight;
+	private List<GameObject> SpellPlacerList;
+	private List<int> SpellListID;
+
 
 
 	void Start()
@@ -24,6 +30,12 @@ public class LookForPress : MonoBehaviour
 		passed = false;
 		minimapPosRight = Vector3.zero;
 		minimapPosLeft = Vector3.zero;
+		RuneMakerReader = GameObject.FindObjectOfType(typeof(RuneMaker)) as RuneMaker;
+		SpellPlacerLeft.SetActive(true);
+		SpellPlacerRight.SetActive(true);
+		SpellPlacerList = new List<GameObject>();
+		SpellListID = new List<int>();
+
 	}
 	public double DistanceCalc(Vector3 x, Vector3 y)
 	{
@@ -38,7 +50,6 @@ public class LookForPress : MonoBehaviour
 
 		if ((DistanceCalc(Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, 40)), Camera.main.ScreenToWorldPoint(new Vector3(500, 500, 40))) ) < 2 )
 			{
-				Debug.Log("Hej");
 				passed = true;
 			}
 		
@@ -63,17 +74,82 @@ public class LookForPress : MonoBehaviour
 	}
 	public Vector3 GetMiniMapPos(Touch touchPos)
 	{
-		if ((-29.2 > touchPos.position.x && touchPos.position.x > -34.61) && (-6.2 < touchPos.position.y && touchPos.position.y < -2.9))
+		int xRightMin = 1640;
+		int xRightMax = 1880;
+		int yRightMin = 670;
+		int yRightMax = 820;
+		int xLeftMin = 43;
+		int xLeftMax = 275;
+		int yLeftMin = 264;
+		int yLeftMax = 414;
+		for (int i = 0; i < TouchOrder.Count; i++)
 		{
-			//GameObject cloneLeft;
 
-			return new Vector3(-12.2f + 7.8f * (touchPos.position.y + 6.2f), 763, -28 + 8.2f * (touchPos.position.x + 29.2f));
-		}
-		if ((-71 < touchPos.position.x && touchPos.position.x < -65.6) && (3 < touchPos.position.y && touchPos.position.y < 6.5))
-		{
+			if (TouchOrder[i] == touchPos.fingerId)
+			{
+				//Höger karta
+				if ((xRightMax > touchPos.position.x && touchPos.position.x > xRightMin) && (yRightMin < touchPos.position.y && touchPos.position.y < yRightMax))
+				{
+					//GameObject cloneLeft;
+					if (cloneRight == null)
+					{
+						cloneRight = Instantiate(SpellPlacerRight);
+						SpellPlacerList.Add(cloneRight);
+						SpellListID.Add(touchPos.fingerId);
+					}
 			
+					cloneRight.transform.position = new Vector3(-12.2f + 0.175f * (touchPos.position.y - yRightMin), 763, -28 - 0.19f * (touchPos.position.x - xRightMin));
+
+					return new Vector3(-12.2f + 0.175f * (touchPos.position.y - yRightMin), 763, -28 - 0.19f * (touchPos.position.x - xRightMin));
+				}
+				else if(touchPos.position.x > 965) { 
+					for(int t = 0; t<SpellListID.Count;t++){
+						if (SpellListID[t] == touchPos.fingerId)
+						{
+							Destroy(SpellPlacerList[t]);
+							SpellListID.RemoveAt(t);
+							SpellPlacerList.RemoveAt(t);
+
+						}
+					
+					
+					}
+					
+				}
+				//Vänster karta
+				else if ((xLeftMax > touchPos.position.x && touchPos.position.x > xLeftMin) && (yLeftMin < touchPos.position.y && touchPos.position.y < yLeftMax))
+				{
+
+					if (cloneLeft == null)
+					{
+
+						cloneLeft = Instantiate(SpellPlacerLeft);
+						SpellPlacerList.Add(cloneLeft);
+						SpellListID.Add(touchPos.fingerId);
+					}
+
+					cloneLeft.transform.position = new Vector3(-12.2f + 0.175f * (touchPos.position.y - yLeftMin), 763, -28 - 0.19f * (touchPos.position.x - xLeftMin));
+
+					return new Vector3(-12.2f + 0.175f * (touchPos.position.y - yLeftMin), 763, -28 - 0.19f * (touchPos.position.x - xLeftMin));
+				}
+				else if(touchPos.position.x < 965)
+				{
+
+					for (int t = 0; t < SpellListID.Count; t++)
+					{
+						if (SpellListID[t] == touchPos.fingerId)
+						{
+							Destroy(SpellPlacerList[t]);
+							SpellListID.RemoveAt(t);
+							SpellPlacerList.RemoveAt(t);
+						}
+
+					}
+				}
+				
+
+			}
 			
-			return new Vector3(8 * (touchPos.position.y - 4.675f), 763, -28 + 8.2f * (touchPos.position.x + 65.6f));
 		}
 		return new Vector3(0, 0, 0);
 
@@ -93,7 +169,7 @@ public class LookForPress : MonoBehaviour
 				case TouchPhase.Began:
 					
 					spawnObject.transform.position = Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, -Camera.main.transform.position.z));
-					spawnObject.transform.position = Camera.main.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, -Camera.main.transform.position.z));
+					//spawnObject.transform.position = Camera.main.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, -Camera.main.transform.position.z));
 					GameObject clone;
 					clone = Instantiate(spawnObject);
 					
@@ -104,17 +180,27 @@ public class LookForPress : MonoBehaviour
 
 				case TouchPhase.Moved:
 					MoveObject(touch);
-					minimapPosRight = GetMiniMapPos(touch);
-					minimapPosLeft = GetMiniMapPos(touch);
-					if(minimapPosLeft != Vector3.zero)
+					if(touch.position.x < 965)
 					{
-						temp.setPositions(minimapPosLeft);
+						minimapPosLeft = GetMiniMapPos(touch);
 					}
-					if (minimapPosLeft != Vector3.zero)
+					else if(touch.position.x > 965)
 					{
-						temp.setPositions(minimapPosRight);
+						minimapPosRight = GetMiniMapPos(touch);
 					}
 					
+					
+					if(minimapPosLeft != Vector3.zero)
+					{
+						temp.setPositionLeft(minimapPosLeft);
+					}
+					if (minimapPosRight != Vector3.zero)
+					{
+						temp.setPositionRight(minimapPosRight);
+					}
+					RuneMakerReader.UpdateRune(ref RuneMakerReader.FullRuneRight, ref RuneMakerReader.RuneStateRight, ref RuneMakerReader.numberOfTruePointsRight, ref RuneMakerReader.RightTeamRuneActive, spawnObject.transform.position = Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, -Camera.main.transform.position.z)));
+					RuneMakerReader.UpdateRune(ref RuneMakerReader.FullRuneLeft, ref RuneMakerReader.RuneStateLeft, ref RuneMakerReader.numberOfTruePointsLeft, ref RuneMakerReader.LeftTeamRuneActive, spawnObject.transform.position = Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, -Camera.main.transform.position.z)));
+					RuneMakerReader.miniMapFunc(touch.position);
 					ObjectTargetCheck(touch);
 					break;
 				
@@ -130,6 +216,16 @@ public class LookForPress : MonoBehaviour
 
 						else if (touch.fingerId == TouchOrder[i])
 						{
+							for (int t = 0; t < SpellListID.Count; t++)
+							{
+								if (SpellListID[t] == touch.fingerId)
+								{
+									Destroy(SpellPlacerList[t]);
+									SpellListID.RemoveAt(t);
+									SpellPlacerList.RemoveAt(t);
+								}
+
+							}
 							Destroy(Effects[i], 2);
 							Effects.RemoveAt(i);
 							TouchOrder.RemoveAt(i);

@@ -63,6 +63,6 @@ public class DigitalCardHandler : MonoBehaviour
             
         }
         
-        Debug.Log(Input.touchCount);
+
     }
 }

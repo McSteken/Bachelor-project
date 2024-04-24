@@ -12,17 +12,17 @@ public class RuneMaker : MonoBehaviour
 	public GameObject SpellPlacerLeft;
 	public GameObject SpellPlacerRight;
 	//private List<List<GameObject>> FullRune;
-	private List<GameObject> FullRuneRight;
-	private List<GameObject> FullRuneLeft;
-	private List<bool> RuneStateRight;
-	private List<bool> RuneStateLeft;
+	public List<GameObject> FullRuneRight;
+	public List<GameObject> FullRuneLeft;
+	public List<bool> RuneStateRight;
+	public List<bool> RuneStateLeft;
     private GameObject clone;
 	private GameObject cloneLeft;
 	private GameObject cloneRight;
-	private int numberOfTruePointsRight;
-	private int numberOfTruePointsLeft;
-	private bool LeftTeamRuneActive;
-	private bool RightTeamRuneActive;
+	public int numberOfTruePointsRight;
+	public int numberOfTruePointsLeft;
+	public bool LeftTeamRuneActive;
+	public bool RightTeamRuneActive;
 
 
 
@@ -47,10 +47,10 @@ public class RuneMaker : MonoBehaviour
 	void Update()
     {           
 		//Hämtar Kamerans position.
-		clone.transform.position = Camera.main.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, -Camera.main.transform.position.z));
+		//clone.transform.position = Camera.main.ScreenToWorldPoint(new Vector3(Input.mousePosition.x, Input.mousePosition.y, -Camera.main.transform.position.z));
 		UpdateRune(ref FullRuneLeft,ref  RuneStateLeft,ref numberOfTruePointsLeft,ref LeftTeamRuneActive, clone.transform.position);
 		UpdateRune(ref FullRuneRight,ref  RuneStateRight,ref numberOfTruePointsRight,ref RightTeamRuneActive,clone.transform.position);
-		miniMapFunc(clone.transform.position);
+		//miniMapFunc(clone.transform.position);
 	}
 
 	//Skapar Runorna och sätter vissa globala variabler. Inargumenten är Vänster- eller Höger-RunListan, Vänster- eller Höger-RunStateListan
@@ -128,7 +128,7 @@ public class RuneMaker : MonoBehaviour
 			{
 				//Om avståndet mellan mus/touch och runornas "points" är mindre än i detta fall 1 och den runpositionens state != true så sätter vi
 				//den till true och plussar antalet truePoints för runan med 1.
-				if (Vector3.Distance(TouchPos, RuneList[i].transform.position) < 1.5 && !RuneState[i])
+				if (Vector3.Distance(TouchPos, RuneList[i].transform.position) < 2 && !RuneState[i])
 				{
 					numOfTruePoints++;
 					RuneState[i] = true;
@@ -164,6 +164,7 @@ public class RuneMaker : MonoBehaviour
 
 	public void miniMapFunc(Vector3 touchPos)
 	{
+
 		if ((-29.2 > touchPos.z && touchPos.z > -34.61) && (-6.2 < touchPos.x && touchPos.x < -2.9))
 		{
 			//GameObject cloneLeft;
@@ -172,6 +173,7 @@ public class RuneMaker : MonoBehaviour
 			}
 			cloneLeft.transform.position = new Vector3(-12.2f + 7.8f * (touchPos.x + 6.2f), 763, -28 + 8.2f * (touchPos.z + 29.2f));
 		}
+
 		else
 		{
 			Destroy(cloneLeft);

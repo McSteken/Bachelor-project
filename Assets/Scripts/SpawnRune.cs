@@ -42,32 +42,33 @@ public class SpawnRune : MonoBehaviour
 		minimapPosRight = Vector3.zero;
 		minimapPosLeft = Vector3.zero;
 	}
-    public void setPositions(Vector3 pos)
-    {
-        if(pos.z > -50)
-        {
-            minimapPosLeft = pos;
-        }
-        else
-        {
-            minimapPosRight = pos;
-        }
-        
+    public void setPositionLeft(Vector3 pos)
+    {       
+         minimapPosLeft = pos;         
     }
+	public void setPositionRight(Vector3 pos)
+	{
+		minimapPosRight = pos;
+	}
 
-   
 
-    public void TeamToggle()
+
+	public void TeamToggle()
     {
         Team = !Team;
     }
 
-    public void SpawnSpell()
+    public void SpawnSpellRight()
     {
 		SpellCaster temp = GameObject.FindObjectOfType(typeof(SpellCaster)) as SpellCaster;
-        temp.SpellPlacer("Grass",minimapPosLeft,minimapPosRight);
+        temp.SpellPlacer("Wind",minimapPosRight, "Right");
 	}
-    public void Click()
+	public void SpawnSpellLeft()
+	{
+		SpellCaster temp = GameObject.FindObjectOfType(typeof(SpellCaster)) as SpellCaster;
+		temp.SpellPlacer("Lightning", minimapPosLeft, "Left");
+	}
+	public void Click()
     {
 		RuneMaker temp = GameObject.FindObjectOfType(typeof(RuneMaker)) as RuneMaker;
 		temp.RuneCreation(Team,Type);
