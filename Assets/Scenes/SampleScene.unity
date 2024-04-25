@@ -17793,6 +17793,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2052835458}
   - component: {fileID: 2052835460}
+  - component: {fileID: 2052835461}
   m_Layer: 0
   m_Name: Monster
   m_TagString: Untagged
@@ -17831,6 +17832,21 @@ MonoBehaviour:
   prefabLocation: {fileID: 2013192609540856705, guid: 2a43bd52a4ebfbf41b2669daed6c94e4, type: 3}
   cardFetcher: {fileID: 0}
   monsterList: []
+--- !u!114 &2052835461
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2052835457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b44ea2e466ba2d498da24f015a7c645, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  db: {fileID: 4900000, guid: f8ae71e6b6f9d1c459e701b5590aac87, type: 3}
+  newCardList:
+    Card: []
 --- !u!1 &2080641141
 GameObject:
   m_ObjectHideFlags: 0

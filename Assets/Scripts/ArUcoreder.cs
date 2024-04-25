@@ -33,9 +33,6 @@ namespace OpenCvSharp.Demo
         // Variables to hold results
         Point2f[][] corners;
         public int[] ids;
-
-        public int[] idsBlue;
-        public int[] idsRed;
         Point2f[][] rejectedImgPoints;
         Point2f relativePosition;
 

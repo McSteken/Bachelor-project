@@ -125,24 +125,6 @@ public class MonsterFunctionality : MonoBehaviour
 	{
 		int[] ids = cameraFeed.getIds();
 		Point2f[][] corners = cameraFeed.getCorners();
-		var position = calculatePosition(corners, ids);
-		Point2f relativePosition = cameraFeed.getRelativePosition(); // Kan ta bort calculatePosition, räknas ut i ArUcoreder
-	}
-
-	// Kan ta bort denna, räknas ut i ArUcoreder
-	Point2f calculatePosition(Point2f[][] corners, int[] ids) 
-	{
-		Point2f position = new Point2f();
-
-		// Calculate the position of the blue marker as the average of the corner coordinates
-		for (int i = 0; i < ids.Length; i++)
-		{
-			position = new Point2f(
-				(corners[i][0].X + corners[i][1].X + corners[i][2].X + corners[i][3].X) / 4,
-				(corners[i][0].Y + corners[i][1].Y + corners[i][2].Y + corners[i][3].Y) / 4
-			);
-		}
-
-		return position;
+		Point2f relativePosition = cameraFeed.getRelativePosition(); // Kan ta bort calculatePosition, räknas ut i ArUcoreder får positionen i skalan 0,0 till 1,1
 	}
 }
