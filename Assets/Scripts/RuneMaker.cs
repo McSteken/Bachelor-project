@@ -100,15 +100,12 @@ public class RuneMaker : MonoBehaviour
 		{
 			RuneInitializing(FullRuneLeft, RuneStateLeft, Team, Type);
 			LeftTeamRuneActive = true;
-			Debug.Log("Vänster");
 		}
 		else if(!Team) 
 		{
 			RuneInitializing(FullRuneRight, RuneStateRight, Team, Type);
 			RightTeamRuneActive = true;
-			Debug.Log("Höger");
-		}
-		Debug.Log(Type);	
+		}	
 	}
 
 
@@ -141,7 +138,6 @@ public class RuneMaker : MonoBehaviour
 			//och därmed true. if satsen i slutet är nog onödig nu men användes tidigare. TODO: testa. 
 			if (numOfTruePoints == RuneList.Count)
 			{
-				Debug.Log("Alla Runor är True!");
 				for (int i = 0; i < RuneList.Count; i++)
 				{
 					Destroy(RuneList[i]);
@@ -184,7 +180,6 @@ public class RuneMaker : MonoBehaviour
 			{
 				cloneRight = Instantiate(SpellPlacerRight);
 			}
-			Debug.Log(touchPos.z);
 			cloneRight.transform.position = new Vector3(8*(touchPos.x - 4.675f),763,- 28 + 8.2f*(touchPos.z+65.6f) );
 		}
 		else

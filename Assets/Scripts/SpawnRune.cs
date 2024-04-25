@@ -16,21 +16,19 @@ public class SpawnRune : MonoBehaviour
 
 	public TMP_Dropdown DropdownOption;
 
+	//Functionen är onödig och används endast i debug behov.
     public void DropdownSample(int index)
     {
         
         switch (DropdownOption.captionText.text)
         {
-            case "Rock":
-				Debug.Log(DropdownOption.captionText.text);
+            case "Rock":				
 				Type = "Rock";
                 break;
-            case "Fire":
-				Debug.Log(DropdownOption.captionText.text);
+            case "Fire":				
 				Type = "Fire";
 				break;
-            case "Grass":
-				Debug.Log(DropdownOption.captionText.text);
+            case "Grass":				
 				Type = "Grass";
 				break;
         }

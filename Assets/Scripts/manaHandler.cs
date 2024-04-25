@@ -25,16 +25,18 @@ public class ManaSystem : MonoBehaviour
         currentManaP2 = startingMana;
         UpdateManaUI();
         cardFetcher = FindObjectOfType<reader>();
-    }
+		InvokeRepeating("RegenerateMana", 0f, 1f);
+	}
 
     // Update is called once per frame
     void Update()
     {
-        RegenerateMana();
+        
         
     }
 
     public void RegenerateMana() {
+        
         if (currentManaP1 < maxMana) {
 
             currentManaP1 += passiveManaRegen;
@@ -55,13 +57,10 @@ public class ManaSystem : MonoBehaviour
             
         }
         if (manaText2D_P1 != null) {
-            manaText2D_P1.text = Mathf.Floor(currentManaP1).ToString() + " / " + maxMana;
-            
-            Debug.Log("Mana Updated P1");
+            manaText2D_P1.text = Mathf.Floor(currentManaP1).ToString() + " / " + maxMana;                        
         }
         if(manaText2D_P2 != null) {
             manaText2D_P2.text = Mathf.Floor(currentManaP2).ToString() + " / " + maxMana;
-            Debug.Log("Mana Updated P2");
         }
     }
 public bool cardAffordable(float cardCost, float currentMana) {

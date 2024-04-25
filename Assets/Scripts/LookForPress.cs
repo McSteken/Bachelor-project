@@ -202,9 +202,7 @@ public class LookForPress : MonoBehaviour
 					RuneMakerReader.UpdateRune(ref RuneMakerReader.FullRuneLeft, ref RuneMakerReader.RuneStateLeft, ref RuneMakerReader.numberOfTruePointsLeft, ref RuneMakerReader.LeftTeamRuneActive, spawnObject.transform.position = Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, -Camera.main.transform.position.z)));
 					RuneMakerReader.miniMapFunc(touch.position);
 					ObjectTargetCheck(touch);
-					break;
-				
-				
+					break;				
 				case TouchPhase.Ended:
 					for (int i = 0; i < TouchOrder.Count; i++)
 					{
@@ -232,54 +230,7 @@ public class LookForPress : MonoBehaviour
 						}
 					}
 					break;
-			}/*
-			if ((touch.phase == TouchPhase.Began))
-				{
-				
-				spawnObject.transform.position = Camera.main.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, -Camera.main.transform.position.z));
-				GameObject clone;
-				clone = Instantiate(spawnObject);
-			
-				Effects.Add(clone);
-				TouchOrder.Add(touch.fingerId);
-				//Debug.Log(touch.fingerId);
-
-				}
-				
-
-
-
-			else if (touch.phase == TouchPhase.Ended) {
-				for(int i = 0; i < TouchOrder.Count ; i++)
-				{
-					
-					if (TouchOrder.Count == 0)
-					{
-						break;
-					}
-
-					else if (touch.fingerId == TouchOrder[i])
-					{
-						Destroy(Effects[i],2);
-						Effects.RemoveAt(i);
-						TouchOrder.RemoveAt(i);
-					}
-				}
 			}
-			else if (touch.phase == TouchPhase.Moved)
-				{
-					MoveObject(touch);
-					ObjectTargetCheck(touch);
-				}
-
-
-				//Debug.Log(touch.fingerId);
-				//Debug.Log(Input.touches.Length);
-			}
-			*/
-
-		}
-
-		
+		}		
 	}
 }

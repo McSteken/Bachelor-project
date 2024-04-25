@@ -37,7 +37,7 @@ namespace OpenCvSharp.Demo
         public int[] idsBlue;
         public int[] idsRed;
         Point2f[][] rejectedImgPoints;
-        Point2f relativePosition;
+        Point2f[] relativePosition;
 
 
         int[] rectangleMarkerIds = { 200, 201, 202 };
@@ -79,7 +79,7 @@ namespace OpenCvSharp.Demo
             return corners;
         }
 
-        public Point2f getRelativePosition()
+        public Point2f[] getRelativePosition()
         {
             return relativePosition;
         }
@@ -164,7 +164,7 @@ namespace OpenCvSharp.Demo
                     );
 
                     // Calculate the relative position of the marker to the rectangle
-                    relativePosition = new Point2f(
+                    relativePosition[i] = new Point2f(
                         (position.X - rectangle.X) / rectangle.Width,
                         (position.Y - rectangle.Y) / rectangle.Height
                     );
@@ -172,7 +172,7 @@ namespace OpenCvSharp.Demo
                     // Display the position of the marker
                     Cv2.PutText(
                         image,
-                        $"Marker {ids[i]}: ({relativePosition.X}, {relativePosition.Y})",
+                        $"Marker {ids[i]}: ({relativePosition[i].X}, {relativePosition[i].Y})",
                         position,
                         HersheyFonts.HersheySimplex,
                         1,
