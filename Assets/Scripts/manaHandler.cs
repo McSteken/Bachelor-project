@@ -73,7 +73,7 @@ public bool cardAffordable(float cardCost, float currentMana) {
 
 
         currentMana -= cardCost;
-        currentMana = Mathf.Clamp(currentMana,0f,maxMana);
+        currentMana = Mathf.Clamp(currentMana, 0f, maxMana);
         UpdateManaUI();
     }
 }
