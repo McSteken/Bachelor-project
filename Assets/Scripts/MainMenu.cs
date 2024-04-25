@@ -2,11 +2,39 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
+    [SerializeField] GameObject OptionsPanel;
+    [SerializeField] GameObject MainMenuPanel;
+
     public void PlayGame()
     {
         SceneManager.LoadSceneAsync(1);
+    }
+
+    public void OpenOptions()
+    {
+        MainMenuPanel.SetActive(false);
+        OptionsPanel.SetActive(true);
+    }
+
+    public void CloseOptions()
+    {
+        OptionsPanel.SetActive(false);
+        MainMenuPanel.SetActive(true);
+    }
+
+    public void OnDigitalCardCheck(GameObject checkbox)
+    {
+        if (checkbox.GetComponent<Toggle>().isOn)
+        {
+            PlayerPrefs.SetInt("digitalCards", 1);
+        }
+        else
+        {
+            PlayerPrefs.SetInt("digitalCards", 0);
+        }
     }
 }

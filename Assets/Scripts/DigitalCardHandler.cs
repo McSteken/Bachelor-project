@@ -33,14 +33,21 @@ public class DigitalCardHandler : MonoBehaviour
         LeftNumberOfCards = MaxNumberOfCards;
         RightNumberOfCards = MaxNumberOfCards;
 
-        // Creates the initial cards for both teams
-        CreateInitialCards();
+        // Creates the initial cards for both teams if enabled
+        if (PlayerPrefs.GetInt("digitalCards") == 1)
+        {
+            CreateInitialCards();
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
-        HandleTouch();
+        // Touch is handled only if digital Cards are enabled
+        if (PlayerPrefs.GetInt("digitalCards") == 1)
+        {
+            HandleTouch();
+        }
     }
 
     void HandleTouch()
