@@ -113,15 +113,19 @@ public class MonsterFunctionality : MonoBehaviour
 		// Locate where in the hierarchy to spawn the monster
 		prefabLocation = GameObject.Find("Funktionalitet - spelplan");
 
-		//cardFetcher och cameraFeed blir tillg�ngliga
-		cardFetcher = FindObjectOfType<reader>();
-		Debug.Log(cardFetcher.newCardList.Card[0].name);
+		//cameraFeed blir tillg�ngliga
 		cameraFeed = FindObjectOfType<CameraFeed>();
 
 	}
 
-	// Update is called once per frame
-	void Update()
+	// CardFetcher has to be assigned asap so that other scripts can call the spawner
+    private void Awake()
+    {
+        cardFetcher = FindObjectOfType<reader>();
+    }
+
+    // Update is called once per frame
+    void Update()
 	{
 		int[] ids = cameraFeed.getIds();
 		Point2f[][] corners = cameraFeed.getCorners();
