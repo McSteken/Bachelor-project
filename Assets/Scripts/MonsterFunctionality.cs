@@ -12,7 +12,8 @@ using TMPro;
 public class MonsterFunctionality : MonoBehaviour
 {
 
-	public GameObject monster;
+
+    public GameObject monster;
 
 	public GameObject prefabLocation;
 
@@ -22,6 +23,9 @@ public class MonsterFunctionality : MonoBehaviour
 
 	private string Team;
 	SpawnRune temp;
+
+    MeshRenderer renderer;
+    Vector3 size;
 	
 
 	public GameObject[] monsterList;
@@ -34,11 +38,11 @@ public class MonsterFunctionality : MonoBehaviour
 		Team = "Left";
 	}
 
-	public void spawnMonster()
+	public void spawnMonster(Point2f position, int id)
 	{
 
         // Generate random id for testing
-        int id = (int)UnityEngine.Random.Range(0.0f, 2.0f);
+        //int id = (int)UnityEngine.Random.Range(0.0f, 2.0f);
 
 		// Check if the played card is a spell or a monster
 		if(cardFetcher.newCardList.Card[id].spell == true ) // Spell
@@ -60,18 +64,24 @@ public class MonsterFunctionality : MonoBehaviour
         }
 		else // Monster
 		{
-
+            Debug.Log(position.X);
             // Temp vector for spawnlocation. Will be replaced by position from Aruco.
-            Vector3 spawnPosition = new Vector3(0, 40, 0);
+
+            float positionX = position.X * size.x*100;
+            float positionY = position.Y * size.y*100;
+
+            Vector3 spawnPosition = new Vector3(positionY, 40, positionX);
+
 
             // Temp quaternion for spawnrotation. Will be replaced so that the monster faces towards the enemy depending on which team the monster is spawned in.
             Quaternion spawnRotation = new Quaternion(0, 0, 0, 0);
 
             // Spawns defined monster at "spawnLocation" with rotation set to "spawnRotation". 
             GameObject monsterAI = Instantiate(monsterList[id], spawnPosition, spawnRotation);
+            Debug.Log(monster.transform.position);
 
             // Makes the monster a child of "Funktionalitet - spelplan"
-            monsterAI.transform.parent = prefabLocation.transform;
+            //monsterAI.transform.parent = prefabLocation.transform;
 
             // Resets scale to 1, since it for some reason was around 0.1 by default
             //monsterAI.transform.localScale = Vector3.one;
@@ -129,7 +139,10 @@ public class MonsterFunctionality : MonoBehaviour
 		//cameraFeed blir tillg�ngliga
 		cameraFeed = FindObjectOfType<CameraFeed>();
 
-	}
+        renderer = GetComponent<MeshRenderer>();
+        size = renderer.bounds.size;
+
+    }
 
 	// CardFetcher has to be assigned asap so that other scripts can call the spawner
     private void Awake()
@@ -140,8 +153,11 @@ public class MonsterFunctionality : MonoBehaviour
     // Update is called once per frame
     void Update()
 	{
-		int[] ids = cameraFeed.getIds();
-		Point2f[][] corners = cameraFeed.getCorners();
-		Point2f relativePosition = cameraFeed.getRelativePosition(); // Kan ta bort calculatePosition, räknas ut i ArUcoreder får positionen i skalan 0,0 till 1,1
+        List<(Point2f, int)> arucoMarkers = cameraFeed.getArucoMarkers();
+
+        for (int i = 0; i < arucoMarkers.Count; i++)
+        {
+            spawnMonster(arucoMarkers[i].Item1, arucoMarkers[i].Item2);
+        }
 	}
 }

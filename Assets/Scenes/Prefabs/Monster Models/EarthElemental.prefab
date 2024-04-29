@@ -506,7 +506,7 @@ MonoBehaviour:
   baseDamage: 1
   elementType: 
   team: Left
-  locomotion: {fileID: 0}
+  locomotion: {fileID: 9099686776609875802}
 --- !u!1 &2083868450246539349
 GameObject:
   m_ObjectHideFlags: 0

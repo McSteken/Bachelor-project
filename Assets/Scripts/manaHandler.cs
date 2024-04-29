@@ -8,7 +8,7 @@ public class ManaSystem : MonoBehaviour
         public reader cardFetcher;    
         public float maxMana = 10;
         public float startingMana = 5;
-        public float passiveManaRegen = 0.01f;
+        public float passiveManaRegen = 0.001f;
 
         public Slider manaBarP1;
         public Slider manaBarP2;
@@ -57,11 +57,9 @@ public class ManaSystem : MonoBehaviour
         if (manaText2D_P1 != null) {
             manaText2D_P1.text = Mathf.Floor(currentManaP1).ToString() + " / " + maxMana;
             
-            Debug.Log("Mana Updated P1");
         }
         if(manaText2D_P2 != null) {
             manaText2D_P2.text = Mathf.Floor(currentManaP2).ToString() + " / " + maxMana;
-            Debug.Log("Mana Updated P2");
         }
     }
 public bool cardAffordable(float cardCost, float currentMana) {

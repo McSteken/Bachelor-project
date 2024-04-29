@@ -34,8 +34,9 @@ namespace OpenCvSharp.Demo
         Point2f[][] corners;
         public int[] ids;
         Point2f[][] rejectedImgPoints;
-        Point2f relativePosition;
+        Point2f[] relativePosition;
 
+        private List<(Point2f, int)> arucoMarkers = new List<(Point2f, int)>();
 
         int[] rectangleMarkerIds = { 200, 201, 202 };
 
@@ -66,19 +67,10 @@ namespace OpenCvSharp.Demo
 
 
 
-        public int[] getIds()
+        
+        public List<(Point2f, int)> getArucoMarkers()
         {
-            return ids;
-        }
-
-        public Point2f[][] getCorners()
-        {
-            return corners;
-        }
-
-        public Point2f getRelativePosition()
-        {
-            return relativePosition;
+            return arucoMarkers;
         }
 
        
@@ -146,11 +138,12 @@ namespace OpenCvSharp.Demo
                         Convert.ToInt32(Math.Round(rectangleMarkerPositions[202].Y - rectangleMarkerPositions[200].Y))  // height
                     );
                 }
+                
 
 
                 // Draw the rectangle
                 Cv2.Rectangle(image, rectangle, Scalar.Red, 2);
-
+                arucoMarkers.Clear();
                 // Define the coordinate system within the rectangle
                 for (int i = 0; i < ids.Length; i++)
                 {
@@ -161,15 +154,19 @@ namespace OpenCvSharp.Demo
                     );
 
                     // Calculate the relative position of the marker to the rectangle
-                    relativePosition = new Point2f(
+                    /*relativePosition[i] = new Point2f(
                         (position.X - rectangle.X) / rectangle.Width,
                         (position.Y - rectangle.Y) / rectangle.Height
-                    );
-
+                    );*/
+                    arucoMarkers.Add( (new Point2f(
+                        (position.X - rectangle.X) / rectangle.Width,
+                        (position.Y - rectangle.Y) / rectangle.Height
+                    ), ids[i]));
+                    Debug.Log("ffff");
                     // Display the position of the marker
                     Cv2.PutText(
                         image,
-                        $"Marker {ids[i]}: ({relativePosition.X}, {relativePosition.Y})",
+                        $"Marker {ids[i]}: ({arucoMarkers[i].Item1.X}, {arucoMarkers[i].Item1.Y})",
                         position,
                         HersheyFonts.HersheySimplex,
                         1,
@@ -179,7 +176,7 @@ namespace OpenCvSharp.Demo
                 }
 
 
-
+                
                 Debug.Log("Rectangle: " + rectangle);  
 
 
