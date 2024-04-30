@@ -16,7 +16,7 @@ namespace OpenCvSharp.Demo
     {
         public Mat image;
 
-        public GameObject prefab;
+        public CalibrationSquare CalibrationStorer;
 
         public TextMeshProUGUI positionTextPrefab;
         public Transform positionTextParentBlue; // Parent object for the TextMeshPro objects
@@ -48,20 +48,18 @@ namespace OpenCvSharp.Demo
         // Define a variable to store the position of the rectangle
         Point2f rectanglePosition = new Point2f();
         // Add this field to your class
-        private Dictionary<int, Point2f> savedMarkerPositions;
 
-        private bool shouldUseSavedPositions = false;
-
+        public bool shouldUseSavedPositions = false;
         public void SaveMarkerPositions()
         {
-            savedMarkerPositions = new Dictionary<int, Point2f>(rectangleMarkerPositions);
+            CalibrationStorer.savedMarkerPositions = new Dictionary<int, Point2f>(rectangleMarkerPositions);
             shouldUseSavedPositions = true; // Set the flag when the button is clicked
             Debug.Log("Saved marker positions");
 
         }
         public void resetSavedMarkerPositions()
         {
-            savedMarkerPositions = new Dictionary<int, Point2f>();
+            CalibrationStorer.savedMarkerPositions = new Dictionary<int, Point2f>();
             shouldUseSavedPositions = false; // Set the flag when the button is clicked
             Debug.Log("Reset marker positions");
 
@@ -125,10 +123,10 @@ namespace OpenCvSharp.Demo
                 {
                     // Use the saved marker positions to define the rectangle
                     rectangle = new OpenCvSharp.Rect(
-                        Convert.ToInt32(Math.Round(savedMarkerPositions[202].X)), // left
-                        Convert.ToInt32(Math.Round(savedMarkerPositions[200].Y)), // top
-                        Convert.ToInt32(Math.Round(savedMarkerPositions[201].X - savedMarkerPositions[200].X)), // width
-                        Convert.ToInt32(Math.Round(savedMarkerPositions[202].Y - savedMarkerPositions[200].Y))  // height
+                        Convert.ToInt32(Math.Round(CalibrationStorer.savedMarkerPositions[202].X)), // left
+                        Convert.ToInt32(Math.Round(CalibrationStorer.savedMarkerPositions[200].Y)), // top
+                        Convert.ToInt32(Math.Round(CalibrationStorer.savedMarkerPositions[201].X - CalibrationStorer.savedMarkerPositions[200].X)), // width
+                        Convert.ToInt32(Math.Round(CalibrationStorer.savedMarkerPositions[202].Y - CalibrationStorer.savedMarkerPositions[200].Y))  // height
                     );
                 }
                 else{
@@ -210,7 +208,7 @@ namespace OpenCvSharp.Demo
 
         private void Start()
         {
-            DontDestroyOnLoad(prefab);
+            CalibrationStorer = FindObjectOfType<CalibrationSquare>();
         }
 
     }

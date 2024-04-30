@@ -123,6 +123,50 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &36006357
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 36006359}
+  - component: {fileID: 36006358}
+  m_Layer: 0
+  m_Name: CalibrationStorer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &36006358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 36006357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5fc91686d6de2b94e88ae02df891f931, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &36006359
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 36006357}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 128.69278, y: 51.226334, z: 222.423}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &44215352
 GameObject:
   m_ObjectHideFlags: 0
@@ -2080,11 +2124,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Surface: {fileID: 1356938333}
-  prefab: {fileID: 1443928472}
+  CalibrationStorer: {fileID: 0}
   positionTextPrefab: {fileID: 8119588487955063273, guid: d220ca6927b8db34eb61b8a6b04cbaac, type: 3}
   positionTextParentBlue: {fileID: 1443928471}
   positionTextParentRed: {fileID: 1443928470}
   ids: 
+  shouldUseSavedPositions: 0
 --- !u!1 &1563887189
 GameObject:
   m_ObjectHideFlags: 0
@@ -2771,3 +2816,4 @@ SceneRoots:
   - {fileID: 176045331}
   - {fileID: 316762029}
   - {fileID: 1443928469}
+  - {fileID: 36006359}

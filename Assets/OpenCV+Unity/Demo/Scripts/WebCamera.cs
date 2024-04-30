@@ -4,14 +4,15 @@ namespace OpenCvSharp.Demo
 	using UnityEngine;
 	using UnityEngine.UI;
 	using OpenCvSharp;
+    using UnityEngine.SceneManagement;
 
-	// Many ideas are taken from http://answers.unity3d.com/questions/773464/webcamtexture-correct-resolution-and-ratio.html#answer-1155328
+    // Many ideas are taken from http://answers.unity3d.com/questions/773464/webcamtexture-correct-resolution-and-ratio.html#answer-1155328
 
-	/// <summary>
-	/// Base WebCamera class that takes care about video capturing.
-	/// Is intended to be sub-classed and partially overridden to get
-	/// desired behavior in the user Unity script
-	/// </summary>
+    /// <summary>
+    /// Base WebCamera class that takes care about video capturing.
+    /// Is intended to be sub-classed and partially overridden to get
+    /// desired behavior in the user Unity script
+    /// </summary>
 	public abstract class WebCamera: MonoBehaviour
 	{
 		/// <summary>
@@ -113,9 +114,9 @@ namespace OpenCvSharp.Demo
 		{
 			if (WebCamTexture.devices.Length > 0)
 				DeviceName = WebCamTexture.devices[WebCamTexture.devices.Length - 1].name;
-		}
+        }
 
-		void OnDestroy() 
+        void OnDestroy() 
 		{
 			if (webCamTexture != null)
 			{
@@ -137,13 +138,14 @@ namespace OpenCvSharp.Demo
 		/// </summary>
 		private void Update ()
 		{
+			
 			if (webCamTexture != null && webCamTexture.didUpdateThisFrame)
 			{
 				// this must be called continuously
 				ReadTextureConversionParameters();
 
-				// process texture with whatever method sub-class might have in mind
-				if (ProcessTexture(webCamTexture, ref renderedTexture))
+                // process texture with whatever method sub-class might have in mind
+                if (ProcessTexture(webCamTexture, ref renderedTexture))
 				{
 					RenderFrame();
 				}

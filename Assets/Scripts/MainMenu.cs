@@ -13,7 +13,7 @@ public class MainMenu : MonoBehaviour
 
     public void PlayGame()
     {
-        ArucoCanvas.SetActive(false);
+       // ArucoCanvas.SetActive(false);
         MainCanvas.SetActive(true);
         SceneManager.LoadSceneAsync(1);
     }
