@@ -1,3 +1,4 @@
+using OpenCvSharp.Demo;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -76,6 +77,7 @@ public class WinScreen : MonoBehaviour
     public void GoToMainMenu()
     {
         Time.timeScale = 1f;
+
         SceneManager.LoadSceneAsync(0);
     }
 
