@@ -24,7 +24,7 @@ public class MonsterFunctionality : MonoBehaviour
 	private string Team;
 	SpawnRune temp;
 
-    MeshRenderer renderer;
+    public MeshRenderer spelplanRenderer;
     Vector3 size;
 	
 
@@ -139,8 +139,7 @@ public class MonsterFunctionality : MonoBehaviour
 		//cameraFeed blir tillg�ngliga
 		cameraFeed = FindObjectOfType<CameraFeed>();
 
-        renderer = GetComponent<MeshRenderer>();
-        size = renderer.bounds.size;
+        size = spelplanRenderer.bounds.size;
 
     }
 
@@ -153,6 +152,7 @@ public class MonsterFunctionality : MonoBehaviour
     // Update is called once per frame
     void Update()
 	{
+        
         List<(Point2f, int)> arucoMarkers = cameraFeed.getArucoMarkers();
 
         for (int i = 0; i < arucoMarkers.Count; i++)

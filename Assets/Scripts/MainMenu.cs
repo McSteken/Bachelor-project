@@ -8,6 +8,8 @@ public class MainMenu : MonoBehaviour
 {
     [SerializeField] GameObject OptionsPanel;
     [SerializeField] GameObject MainMenuPanel;
+    [SerializeField] GameObject ArucoCanvas;
+    [SerializeField] GameObject MainCanvas;
 
     public void PlayGame()
     {
@@ -24,6 +26,13 @@ public class MainMenu : MonoBehaviour
     {
         OptionsPanel.SetActive(false);
         MainMenuPanel.SetActive(true);
+    }
+
+    public void Calibrate()
+    {
+        ArucoCanvas.SetActive(true);
+        MainCanvas.SetActive(false);
+
     }
 
     public void OnDigitalCardCheck(GameObject checkbox)

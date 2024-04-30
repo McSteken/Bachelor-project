@@ -16,6 +16,8 @@ namespace OpenCvSharp.Demo
     {
         public Mat image;
 
+        public GameObject prefab;
+
         public TextMeshProUGUI positionTextPrefab;
         public Transform positionTextParentBlue; // Parent object for the TextMeshPro objects
         public Transform positionTextParentRed; // Parent object for the TextMeshPro objects
@@ -205,8 +207,11 @@ namespace OpenCvSharp.Demo
 
 
         }
-        
-       
+
+        private void Start()
+        {
+            DontDestroyOnLoad(prefab);
+        }
 
     }
 }
