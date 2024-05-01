@@ -13,7 +13,7 @@ public class MainMenu : MonoBehaviour
 
     public void PlayGame()
     {
-       // ArucoCanvas.SetActive(false);
+        Destroy(ArucoCanvas); // Om man inte explicit destroyar objektet hinner inte webbkameran stängas av och låter inte den användas i nästa scen.
         MainCanvas.SetActive(true);
         SceneManager.LoadSceneAsync(1);
     }

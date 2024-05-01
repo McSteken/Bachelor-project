@@ -154,11 +154,11 @@ public class MonsterFunctionality : MonoBehaviour
 	{
         
         List<(Point2f, int)> arucoMarkers = cameraFeed.getArucoMarkers();
-        //Debug.Log(arucoMarkers.Count);
+
         for (int i = 0; i < arucoMarkers.Count; i++)
         {
-            
-            spawnMonster(arucoMarkers[i].Item1, arucoMarkers[i].Item2);
+            Debug.Log(arucoMarkers[0].Item1);
+            //spawnMonster(arucoMarkers[i].Item1, arucoMarkers[i].Item2);
         }
 	}
 }

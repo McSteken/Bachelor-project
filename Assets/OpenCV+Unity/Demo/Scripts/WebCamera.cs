@@ -141,6 +141,7 @@ namespace OpenCvSharp.Demo
 			
 			if (webCamTexture != null && webCamTexture.didUpdateThisFrame)
 			{
+
 				// this must be called continuously
 				ReadTextureConversionParameters();
 
