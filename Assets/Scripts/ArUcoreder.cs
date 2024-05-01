@@ -15,8 +15,7 @@ namespace OpenCvSharp.Demo
     public class CameraFeed : WebCamera
     {
         public Mat image;
-
-        public GameObject prefab;
+        public CalibrationSquare CalibrationStorer;
 
         public TextMeshProUGUI positionTextPrefab;
         public Transform positionTextParentBlue; // Parent object for the TextMeshPro objects
@@ -48,51 +47,46 @@ namespace OpenCvSharp.Demo
         // Define a variable to store the position of the rectangle
         Point2f rectanglePosition = new Point2f();
         // Add this field to your class
-        private Dictionary<int, Point2f> savedMarkerPositions;
 
-        private bool shouldUseSavedPositions = false;
+        public bool shouldUseSavedPositions = false;
 
         public void SaveMarkerPositions()
         {
-            savedMarkerPositions = new Dictionary<int, Point2f>(rectangleMarkerPositions);
+            CalibrationStorer.savedMarkerPositions = new Dictionary<int, Point2f>(rectangleMarkerPositions);
             shouldUseSavedPositions = true; // Set the flag when the button is clicked
             Debug.Log("Saved marker positions");
 
         }
+
         public void resetSavedMarkerPositions()
         {
-            savedMarkerPositions = new Dictionary<int, Point2f>();
+            CalibrationStorer.savedMarkerPositions = new Dictionary<int, Point2f>();
             shouldUseSavedPositions = false; // Set the flag when the button is clicked
             Debug.Log("Reset marker positions");
 
         }
 
-
-
-        
         public List<(Point2f, int)> getArucoMarkers()
         {
             return arucoMarkers;
         }
-
-       
-       
 
         protected override bool ProcessTexture(WebCamTexture input, ref Texture2D output)
         {
             
         if (Input.GetKeyDown("p"))
         {
+                Debug.Log("pressed");
             SaveMarkerPositions();
         }
-        if (Input.GetKeyDown("o")){
+        if (Input.GetKeyDown("o"))
+        {
             resetSavedMarkerPositions();
         }
 
             image = OpenCvSharp.Unity.TextureToMat(input);
 
             OpenCvSharp.Rect rectangle = new OpenCvSharp.Rect();
-
 
              // Detect and draw markers
             CvAruco.DetectMarkers(image, dictionary, out corners, out ids, detectorParameters, out rejectedImgPoints);
@@ -108,30 +102,18 @@ namespace OpenCvSharp.Demo
                 );
 
                 if (rectangleMarkerIds.Contains(ids[i]) && !shouldUseSavedPositions)
-                    {
+                {
                         rectangleMarkerPositions[ids[i]] = position;
                         Debug.Log("Found rectangle marker " + ids[i] + " at position " + position);
-
-                    }
+                }
 
             }
-
 
             // Draw the rectangle marker positions
             // If all three rectangle markers have been found
             if (rectangleMarkerPositions.ContainsKey(200) && rectangleMarkerPositions.ContainsKey(201) && rectangleMarkerPositions.ContainsKey(202))
             {
-                if (shouldUseSavedPositions)
-                {
-                    // Use the saved marker positions to define the rectangle
-                    rectangle = new OpenCvSharp.Rect(
-                        Convert.ToInt32(Math.Round(savedMarkerPositions[202].X)), // left
-                        Convert.ToInt32(Math.Round(savedMarkerPositions[200].Y)), // top
-                        Convert.ToInt32(Math.Round(savedMarkerPositions[201].X - savedMarkerPositions[200].X)), // width
-                        Convert.ToInt32(Math.Round(savedMarkerPositions[202].Y - savedMarkerPositions[200].Y))  // height
-                    );
-                }
-                else{
+                
                     // Define the rectangle using the positions of the rectangle markers
                     rectangle = new OpenCvSharp.Rect(
                         Convert.ToInt32(Math.Round(rectangleMarkerPositions[202].X)), // left
@@ -139,12 +121,23 @@ namespace OpenCvSharp.Demo
                         Convert.ToInt32(Math.Round(rectangleMarkerPositions[201].X - rectangleMarkerPositions[200].X)), // width
                         Convert.ToInt32(Math.Round(rectangleMarkerPositions[202].Y - rectangleMarkerPositions[200].Y))  // height
                     );
-                }
-                
-
 
                 // Draw the rectangle
                 Cv2.Rectangle(image, rectangle, Scalar.Red, 2);
+            }
+            else if (shouldUseSavedPositions && CalibrationStorer.savedMarkerPositions.Count == 3) // Added the second condition to make sure that rectangle is not drawn when not 3 points are saved
+            {
+                // Use the saved marker positions to define the rectangle
+                rectangle = new OpenCvSharp.Rect(
+                    Convert.ToInt32(Math.Round(CalibrationStorer.savedMarkerPositions[202].X)), // left
+                    Convert.ToInt32(Math.Round(CalibrationStorer.savedMarkerPositions[200].Y)), // top
+                    Convert.ToInt32(Math.Round(CalibrationStorer.savedMarkerPositions[201].X - CalibrationStorer.savedMarkerPositions[200].X)), // width
+                    Convert.ToInt32(Math.Round(CalibrationStorer.savedMarkerPositions[202].Y - CalibrationStorer.savedMarkerPositions[200].Y))  // height
+                );
+
+                // Draw the rectangle
+                Cv2.Rectangle(image, rectangle, Scalar.Red, 2);
+
                 arucoMarkers.Clear();
                 // Define the coordinate system within the rectangle
                 for (int i = 0; i < ids.Length; i++)
@@ -160,11 +153,11 @@ namespace OpenCvSharp.Demo
                         (position.X - rectangle.X) / rectangle.Width,
                         (position.Y - rectangle.Y) / rectangle.Height
                     );*/
-                    arucoMarkers.Add( (new Point2f(
+                    arucoMarkers.Add((new Point2f(
                         (position.X - rectangle.X) / rectangle.Width,
                         (position.Y - rectangle.Y) / rectangle.Height
                     ), ids[i]));
-                    Debug.Log("ffff");
+
                     // Display the position of the marker
                     Cv2.PutText(
                         image,
@@ -176,19 +169,7 @@ namespace OpenCvSharp.Demo
                         2
                     );
                 }
-
-
-                
-                Debug.Log("Rectangle: " + rectangle);  
-
-
             }
-
-
-
-
-
-
 
             if (output == null)
             {
@@ -203,14 +184,11 @@ namespace OpenCvSharp.Demo
             //Debug.Log("index: " + cameraIndex);
 
             return true;
-            
-
-
         }
 
         private void Start()
         {
-            DontDestroyOnLoad(prefab);
+            CalibrationStorer = FindObjectOfType<CalibrationSquare>();
         }
 
     }

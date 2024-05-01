@@ -77,7 +77,7 @@ public class WinScreen : MonoBehaviour
     public void GoToMainMenu()
     {
         Time.timeScale = 1f;
-
+        
         SceneManager.LoadSceneAsync(0);
     }
 
