@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.18123008, g: 0.2268303, b: 0.3073443, a: 1}
+  m_IndirectSpecularColor: {r: 0.18122213, g: 0.22682074, b: 0.30734202, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -659,9 +659,6 @@ PrefabInstance:
       addedObject: {fileID: 704467095}
     - targetCorrespondingSourceObject: {fileID: 9036251461147202376, guid: 0f9c4a841285d0341804d60b07a7348d, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 2028532410}
-    - targetCorrespondingSourceObject: {fileID: 9036251461147202376, guid: 0f9c4a841285d0341804d60b07a7348d, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1135376007}
     - targetCorrespondingSourceObject: {fileID: 9036251461147202376, guid: 0f9c4a841285d0341804d60b07a7348d, type: 3}
       insertIndex: -1
@@ -901,11 +898,6 @@ MonoBehaviour:
   db: {fileID: 4900000, guid: f8ae71e6b6f9d1c459e701b5590aac87, type: 3}
   newCardList:
     Card: []
---- !u!1 &160347138 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 32edd82fecf955d41b6de92b6dbdaaf7, type: 3}
-  m_PrefabInstance: {fileID: 1949417642}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &166372003
 GameObject:
   m_ObjectHideFlags: 0
@@ -11016,9 +11008,6 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 5803634138480520693, guid: 2a43bd52a4ebfbf41b2669daed6c94e4, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1630182401}
-    - targetCorrespondingSourceObject: {fileID: 5803634138480520693, guid: 2a43bd52a4ebfbf41b2669daed6c94e4, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1386495101}
     - targetCorrespondingSourceObject: {fileID: 5803634138480520693, guid: 2a43bd52a4ebfbf41b2669daed6c94e4, type: 3}
       insertIndex: -1
@@ -11543,11 +11532,11 @@ Transform:
   m_GameObject: {fileID: 1630182400}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5, y: 0.5, z: -0.5, w: 0.5}
-  m_LocalPosition: {x: 0, y: 91.1, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 0, y: 814.00653, z: -50.178}
+  m_LocalScale: {x: 9.2868, y: 9.2868, z: 9.2868}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1406183497}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 90, z: 0}
 --- !u!81 &1630182402
 AudioListener:
@@ -17351,31 +17340,31 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 49655235}
+    m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 32edd82fecf955d41b6de92b6dbdaaf7, type: 3}
       propertyPath: m_LocalScale.x
-      value: 50.252716
+      value: 466.68695
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32edd82fecf955d41b6de92b6dbdaaf7, type: 3}
       propertyPath: m_LocalScale.y
-      value: 50.25272
+      value: 466.68692
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32edd82fecf955d41b6de92b6dbdaaf7, type: 3}
       propertyPath: m_LocalScale.z
-      value: 50.25272
+      value: 466.68692
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32edd82fecf955d41b6de92b6dbdaaf7, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.10767971
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32edd82fecf955d41b6de92b6dbdaaf7, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 6.032325
+      value: 24
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32edd82fecf955d41b6de92b6dbdaaf7, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -13.23599
+      value: -52
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 32edd82fecf955d41b6de92b6dbdaaf7, type: 3}
       propertyPath: m_LocalRotation.w
@@ -17418,11 +17407,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 32edd82fecf955d41b6de92b6dbdaaf7, type: 3}
---- !u!23 &1949417643 stripped
-MeshRenderer:
-  m_CorrespondingSourceObject: {fileID: -7511558181221131132, guid: 32edd82fecf955d41b6de92b6dbdaaf7, type: 3}
-  m_PrefabInstance: {fileID: 1949417642}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1951002629
 GameObject:
   m_ObjectHideFlags: 0
@@ -17509,11 +17493,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04669f41430b85d459a47a815878041e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!4 &2028532410 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 32edd82fecf955d41b6de92b6dbdaaf7, type: 3}
-  m_PrefabInstance: {fileID: 1949417642}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2052835457
 GameObject:
   m_ObjectHideFlags: 0
@@ -17559,11 +17538,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 323da9ac027303b47a56303e2e8ba073, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  spelplan: {fileID: 160347138}
   monster: {fileID: 7599640583960634527, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
   prefabLocation: {fileID: 2013192609540856705, guid: 2a43bd52a4ebfbf41b2669daed6c94e4, type: 3}
   cardFetcher: {fileID: 0}
-  spelplanRenderer: {fileID: 1949417643}
   monsterList:
   - {fileID: 1465869981279360605, guid: 370730dcd780d444a80bc365521b4109, type: 3}
   - {fileID: 3959186381131971198, guid: e99a659558eae2b4997555e0da97edf4, type: 3}
@@ -18051,6 +18028,8 @@ PrefabInstance:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 1630182401}
+  - {fileID: 1949417642}
   - {fileID: 705507995}
   - {fileID: 49655234}
   - {fileID: 1406183496}
