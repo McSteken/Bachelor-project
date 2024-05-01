@@ -8,10 +8,11 @@ using OpenCvSharp.Demo;
 using System;
 using UnityEngine.UI;
 using TMPro;
+using System.Drawing;
 
 public class MonsterFunctionality : MonoBehaviour
 {
-
+    private Camera cam;
 
     public GameObject monster;
 
@@ -23,10 +24,6 @@ public class MonsterFunctionality : MonoBehaviour
 
 	private string Team;
 	SpawnRune temp;
-
-    public MeshRenderer spelplanRenderer;
-    Vector3 size;
-	
 
 	public GameObject[] monsterList;
 	public void setTeamRight()
@@ -67,10 +64,8 @@ public class MonsterFunctionality : MonoBehaviour
             Debug.Log(position.X);
             // Temp vector for spawnlocation. Will be replaced by position from Aruco.
 
-            float positionX = position.X * size.x*100;
-            float positionY = position.Y * size.y*100;
 
-            Vector3 spawnPosition = new Vector3(positionY, 40, positionX);
+            Vector3 spawnPosition = new Vector3(0, 40, 0);
 
 
             // Temp quaternion for spawnrotation. Will be replaced so that the monster faces towards the enemy depending on which team the monster is spawned in.
@@ -139,7 +134,7 @@ public class MonsterFunctionality : MonoBehaviour
 		//cameraFeed blir tillg�ngliga
 		cameraFeed = FindObjectOfType<CameraFeed>();
 
-        size = spelplanRenderer.bounds.size;
+        cam = Camera.main;
 
     }
 
@@ -154,6 +149,15 @@ public class MonsterFunctionality : MonoBehaviour
 	{
         
         List<(Point2f, int)> arucoMarkers = cameraFeed.getArucoMarkers();
+
+        Vector3 worldPostion = new Vector3();
+
+        // Calculates the worldposition from the screenspace
+        worldPostion = cam.ScreenToWorldPoint(new Vector3(Screen.width*0.5f, Screen.height*0.5f, 814.0065f));
+        worldPostion.y = 40;
+
+        Debug.Log(worldPostion);
+        
 
         for (int i = 0; i < arucoMarkers.Count; i++)
         {

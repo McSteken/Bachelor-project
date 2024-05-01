@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.18122213, g: 0.22682074, b: 0.30734202, a: 1}
+  m_IndirectSpecularColor: {r: 0.18123008, g: 0.2268303, b: 0.3073443, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -901,6 +901,11 @@ MonoBehaviour:
   db: {fileID: 4900000, guid: f8ae71e6b6f9d1c459e701b5590aac87, type: 3}
   newCardList:
     Card: []
+--- !u!1 &160347138 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 32edd82fecf955d41b6de92b6dbdaaf7, type: 3}
+  m_PrefabInstance: {fileID: 1949417642}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &166372003
 GameObject:
   m_ObjectHideFlags: 0
@@ -17554,6 +17559,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 323da9ac027303b47a56303e2e8ba073, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  spelplan: {fileID: 160347138}
   monster: {fileID: 7599640583960634527, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
   prefabLocation: {fileID: 2013192609540856705, guid: 2a43bd52a4ebfbf41b2669daed6c94e4, type: 3}
   cardFetcher: {fileID: 0}
