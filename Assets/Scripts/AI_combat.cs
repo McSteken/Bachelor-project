@@ -11,12 +11,14 @@ public class AI_combat : MonoBehaviour
     public float baseDamage;
     public string elementType;
     public string team;
+    public HealthBar healthBar;
 
     [SerializeField] AIlocomotion locomotion;
 
     // Start is called before the first frame update
     void Start()
     {
+        healthBar.SetMaxHealth(maxHealth);
     }
 
     // Update is called once per frame
@@ -42,6 +44,7 @@ public class AI_combat : MonoBehaviour
     {
         AI_combat enemyCombat = locomotion.enemy.GetComponent<AI_combat>(); //Get enemy
         enemyCombat.health -= baseDamage; //Deal base damage to enemy
+        enemyCombat.healthBar.SetHealth(enemyCombat.health);
 
         // Deal enemy damage depending on element type of both
         switch (elementType)
