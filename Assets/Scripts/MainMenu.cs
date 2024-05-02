@@ -48,4 +48,9 @@ public class MainMenu : MonoBehaviour
             PlayerPrefs.SetInt("digitalCards", 0);
         }
     }
+
+    private void Start()
+    {
+        PlayerPrefs.SetInt("digitalCards", 0);
+    }
 }

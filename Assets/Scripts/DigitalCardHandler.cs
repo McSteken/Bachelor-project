@@ -25,6 +25,7 @@ public class DigitalCardHandler : MonoBehaviour
     private RectTransform rect;
     private float width;
     MonsterFunctionality spawner;
+    private Camera cam;
 
     // Start is called before the first frame update
     void Start()
@@ -32,6 +33,7 @@ public class DigitalCardHandler : MonoBehaviour
         spawner = FindObjectOfType<MonsterFunctionality>();
         LeftNumberOfCards = MaxNumberOfCards;
         RightNumberOfCards = MaxNumberOfCards;
+        cam = Camera.main;
 
         // Creates the initial cards for both teams if enabled
         if (PlayerPrefs.GetInt("digitalCards") == 1)
@@ -107,6 +109,13 @@ public class DigitalCardHandler : MonoBehaviour
                             Debug.Log("Touching left side");
                             int index = leftCards.FindIndex(x => x.Item1 == leftSelectedCard);
 
+                            Vector3 worldPostion = new Vector3();
+                            // Calculates the worldposition from the screenspace
+                            worldPostion = cam.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, 814.0065f));
+                            worldPostion.y = 40;
+
+                            spawner.setTeamLeft();
+                            spawner.spawnMonster(worldPostion, leftCards[index].Item2);
                             //spawner.spawnMonster(leftCards[index].Item2, leftCards[index].Item1.transform.position);
 
                             ReplaceCard(ref leftCards, index);
@@ -116,7 +125,13 @@ public class DigitalCardHandler : MonoBehaviour
                             Debug.Log("Touching right side");
                             int index = rightCards.FindIndex(x => x.Item1 == rightSelectedCard);
 
-                            //spawner.spawnMonster()
+                            Vector3 worldPostion = new Vector3();
+                            // Calculates the worldposition from the screenspace
+                            worldPostion = cam.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, 814.0065f));
+                            worldPostion.y = 40;
+
+                            spawner.setTeamRight();
+                            spawner.spawnMonster(worldPostion, rightCards[index].Item2);
 
                             ReplaceCard(ref rightCards, index);
                         }

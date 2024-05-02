@@ -105,7 +105,7 @@ public class MonsterFunctionality : MonoBehaviour
 
     public int AssignRandomToDigitalCard(ref GameObject digitalCard)
     {
-        int id = (int)UnityEngine.Random.Range(0.0f, 18.0f);
+        int id = (int)UnityEngine.Random.Range(0.0f, monsterList.Length-1);
 
         TextMeshProUGUI nameText = digitalCard.transform.Find("NameText").gameObject.GetComponent<TextMeshProUGUI>();
         TextMeshProUGUI typeText = digitalCard.transform.Find("TypeText").gameObject.GetComponent<TextMeshProUGUI>();
@@ -144,14 +144,21 @@ public class MonsterFunctionality : MonoBehaviour
         cardFetcher = FindObjectOfType<reader>();
     }
 
-    // Update is called once per frame
-    void Update()
-	{
-        
+    public void SpawnButton(string team)
+    {
+        if (team == "Left")
+        {
+            setTeamLeft();
+        }
+        else if (team == "Rigth")
+        {
+            setTeamRight();
+        }
+
         List<(Point2f, int)> arucoMarkers = cameraFeed.getArucoMarkers();
 
         Vector3 worldPostion = new Vector3();
-        
+
         for (int i = 0; i < arucoMarkers.Count; i++)
         {
             // Calculates the worldposition from the screenspace
@@ -160,5 +167,11 @@ public class MonsterFunctionality : MonoBehaviour
 
             spawnMonster(worldPostion, arucoMarkers[i].Item2);
         }
+    }
+
+    // Update is called once per frame
+    void Update()
+	{
+        
 	}
 }
