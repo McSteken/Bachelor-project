@@ -9,6 +9,14 @@ public class HealthBar : MonoBehaviour
     public Gradient gradient;
     public Image fill;
 
+    [SerializeField] private AI_combat combat;
+
+    void Update()
+    {
+        transform.rotation = Quaternion.Euler(90, 0, 0);
+    }
+
+    
     public void SetHealth(float health)
     {
         slider.value = health;
