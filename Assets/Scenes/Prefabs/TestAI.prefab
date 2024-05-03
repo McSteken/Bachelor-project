@@ -15,6 +15,8 @@ GameObject:
   - component: {fileID: 2852886808264687965}
   - component: {fileID: 5670622027300911884}
   - component: {fileID: 1283258876082855053}
+  - component: {fileID: 4832837371963813237}
+  - component: {fileID: 3875853343207077121}
   m_Layer: 0
   m_Name: TestAI
   m_TagString: Agent
@@ -167,7 +169,43 @@ MonoBehaviour:
   elementType: 
   team: 
   healthBar: {fileID: 2539047397775337911}
+  animator: {fileID: 0}
   locomotion: {fileID: 5670622027300911884}
+--- !u!95 &4832837371963813237
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7599640583960634527}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: f4d80bb98dae4c9449ad032627fd9c1b, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &3875853343207077121
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7599640583960634527}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9104b13925de4e4c984995d7d706785, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  locomotion: {fileID: 5670622027300911884}
+  combat: {fileID: 1283258876082855053}
 --- !u!1001 &477319751863965616
 PrefabInstance:
   m_ObjectHideFlags: 0
