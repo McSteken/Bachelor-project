@@ -363,7 +363,7 @@
       "spell": true
     },
     {
-      "index": 18,
+      "index": 23,
       "name": "Earth Spell",
       "health": null,
       "mana": 3,
