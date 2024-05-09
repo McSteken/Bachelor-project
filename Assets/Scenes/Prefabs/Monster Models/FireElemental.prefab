@@ -935,7 +935,7 @@ GameObject:
   - component: {fileID: 8399664460691293000}
   m_Layer: 0
   m_Name: FireElemental
-  m_TagString: Untagged
+  m_TagString: Agent
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1031,6 +1031,7 @@ MonoBehaviour:
   baseDamage: 1
   elementType: 
   team: Left
+  healthBar: {fileID: 0}
   locomotion: {fileID: 6218306560477807563}
 --- !u!1 &4130733587035956361
 GameObject:

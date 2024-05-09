@@ -99,8 +99,6 @@ public class MonsterFunctionality : MonoBehaviour
             Debug.Log("Monster Spawned with id: " + id);
 
         }
-
-			Debug.Log("Monster Spawned with id: " + id);
 	}
 
     public int AssignRandomToDigitalCard(ref GameObject digitalCard)
