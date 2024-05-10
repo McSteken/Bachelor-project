@@ -10,6 +10,7 @@ public class WinScreen : MonoBehaviour
 {
     public GameObject WinScreenCanvas;
     public TextMeshProUGUI WinText;
+    [SerializeField] GameObject ArucoCanvas;
 
     private GameObject[] towers;
     private int LeftTowers;
@@ -101,6 +102,7 @@ public class WinScreen : MonoBehaviour
 
     public void PlayAgain()
     {
+        Destroy(ArucoCanvas); // Om man inte explicit destroyar objektet hinner inte webbkameran stängas av och låter inte den användas i nästa scen.
         Time.timeScale = 1f;
         SceneManager.LoadSceneAsync(1);
     }

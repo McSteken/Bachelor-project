@@ -5434,6 +5434,11 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8929200288781814953, guid: 38879f1ccd158724ba2203010cc914cf, type: 3}
   m_PrefabInstance: {fileID: 1127908938}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1127908942 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 833792822952117447, guid: 38879f1ccd158724ba2203010cc914cf, type: 3}
+  m_PrefabInstance: {fileID: 1127908938}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1135376006
 GameObject:
   m_ObjectHideFlags: 0
@@ -5648,6 +5653,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WinScreenCanvas: {fileID: 312115595}
   WinText: {fileID: 556928461}
+  ArucoCanvas: {fileID: 1127908942}
 --- !u!114 &1190374360
 MonoBehaviour:
   m_ObjectHideFlags: 0
