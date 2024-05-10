@@ -109,6 +109,8 @@ public class WinScreen : MonoBehaviour
 
     public void GoToMainMenu()
     {
+        Destroy(ArucoCanvas);
+
         Time.timeScale = 1f;
         
         SceneManager.LoadSceneAsync(0);
