@@ -84,7 +84,7 @@ MonoBehaviour:
   m_FallbackScreenDPI: 96
   m_DefaultSpriteDPI: 96
   m_DynamicPixelsPerUnit: 1
-  m_PresetInfoIsWorld: 0
+  m_PresetInfoIsWorld: 1
 --- !u!114 &972685909612078489
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -236,7 +236,6 @@ MonoBehaviour:
     m_NumColorKeys: 4
     m_NumAlphaKeys: 2
   fill: {fileID: 1112652166473994344}
-  camera: {fileID: 0}
   combat: {fileID: 0}
 --- !u!1 &881196435740313081
 GameObject:

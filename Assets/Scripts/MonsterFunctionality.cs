@@ -162,8 +162,9 @@ public class MonsterFunctionality : MonoBehaviour
             // Calculates the worldposition from the screenspace
             worldPostion = cam.ScreenToWorldPoint(new Vector3(Screen.width * arucoMarkers[i].Item1.X, Screen.height * arucoMarkers[i].Item1.Y, 814.0065f));
             worldPostion.y = 40;
+            worldPostion.x *= -1;
 
-            spawnMonster(worldPostion, arucoMarkers[i].Item2);
+			spawnMonster(worldPostion, arucoMarkers[i].Item2);
         }
     }
 

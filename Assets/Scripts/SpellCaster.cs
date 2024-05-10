@@ -65,19 +65,19 @@ public class SpellCaster : MonoBehaviour
         PositionAdjuster(ref pos, Side);
         GameObject clone;
         switch (Spell) {
-            case "Grass":
+            case "Nature Spell":
                 GrassSpell.transform.position = pos;
 				//StartCoroutine(GrassSpellActive());
                 
 				clone = Instantiate(GrassSpell);
                 Destroy(clone, 5);
 			    break;
-            case "Lightning":
+            case "Electric Spell":
                 LightningSpell.transform.position = pos;
                 clone = Instantiate(LightningSpell);
                 Destroy (clone, 3);
 			    break;
-            case "Wind":
+            case "Wind Spell":
 				WindSpell.transform.position = pos;
 				clone = Instantiate(WindSpell);
 				Destroy(clone, 6);
