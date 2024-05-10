@@ -1,4 +1,5 @@
 using OpenCvSharp.Demo;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -14,6 +15,9 @@ public class WinScreen : MonoBehaviour
     private int LeftTowers;
     private int RightTowers;
 
+    int seconds = 0;
+    float timeLeft = 100.0f;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -24,6 +28,9 @@ public class WinScreen : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        timeLeft -= Time.deltaTime;
+        seconds = (int)timeLeft;
+
         CheckTowersLeft();
 
         ActivateWinScreen();
@@ -65,6 +72,30 @@ public class WinScreen : MonoBehaviour
                 WinText.text = "Left player has won!";
                 Time.timeScale = 0f;
             }
+
+            else if (timeLeft <= 0)
+            {
+                if (LeftTowers < RightTowers)
+                {
+                    WinScreenCanvas.SetActive(true);
+                    WinText.text = "Right player has won!";
+                    Time.timeScale = 0f;
+                }
+                else if (RightTowers < LeftTowers)
+                {
+                    WinScreenCanvas.SetActive(true);
+                    WinText.text = "Left player has won!";
+                    Time.timeScale = 0f;
+                }
+                else if (RightTowers == LeftTowers)
+                {
+                    WinScreenCanvas.SetActive(true);
+                    WinText.text = "It is a tie!";
+                    Time.timeScale = 0f;
+                }
+            }
+
+
         }
     }
 
