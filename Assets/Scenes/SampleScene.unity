@@ -6426,13 +6426,17 @@ PrefabInstance:
       propertyPath: m_Name
       value: TestAI (1)
       objectReference: {fileID: 0}
-    - target: {fileID: 8020229579166600148, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
-      propertyPath: m_AnchorMax.x
+    - target: {fileID: 7599640583960634527, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8020229579166600148, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8020229579166600148, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8618958274745536183, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7503,16 +7507,20 @@ PrefabInstance:
       value: TestAI
       objectReference: {fileID: 0}
     - target: {fileID: 7599640583960634527, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7599640583960634527, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
       propertyPath: m_TagString
       value: Agent
       objectReference: {fileID: 0}
     - target: {fileID: 8020229579166600148, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8020229579166600148, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8618958274745536183, guid: e978f9cee621a2b438f61162d260d3ff, type: 3}
       propertyPath: m_LocalPosition.x
