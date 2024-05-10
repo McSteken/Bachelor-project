@@ -69,7 +69,17 @@ public class MonsterFunctionality : MonoBehaviour
 
 
             // Temp quaternion for spawnrotation. Will be replaced so that the monster faces towards the enemy depending on which team the monster is spawned in.
-            Quaternion spawnRotation = new Quaternion(0, 0, 0, 0);
+            Quaternion spawnRotation = new Quaternion(0, 90, 0, 0);
+
+            if (Team == "Left")
+            {
+                spawnRotation.y = 90;
+            }
+            else
+            {
+                spawnRotation.y = 0;
+            }
+            
 
             // Spawns defined monster at "spawnLocation" with rotation set to "spawnRotation". 
             GameObject monsterAI = Instantiate(monsterList[id], spawnPosition, spawnRotation);
