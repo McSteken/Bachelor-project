@@ -6,11 +6,19 @@ using UnityEngine;
 
 public class SpellCaster : MonoBehaviour
 {
-    public GameObject GrassSpellRight;
-    public GameObject GrassSpellLeft;
-    public GameObject LightningSpell;
-    public GameObject WindSpell;
-    public GameObject RightCursor;
+    public GameObject NatureSpellRight;
+    public GameObject NatureSpellLeft;
+    public GameObject LightningSpellRight;
+	public GameObject LightningSpellLeft;
+	public GameObject WindSpellRight;
+	public GameObject WindSpellLeft;
+	public GameObject WaterSpellRight;
+	public GameObject WaterSpellLeft;
+	public GameObject FireSpellRight;
+	public GameObject FireSpellLeft;
+	public GameObject RockSpellRight;
+	public GameObject RockSpellLeft;
+	public GameObject RightCursor;
     public GameObject LeftCursor;
     private int counterRight;
     private int counterLeft;
@@ -19,14 +27,14 @@ public class SpellCaster : MonoBehaviour
 	// Start is called before the first frame update
 	void Start()
     {
-		GrassSpellRight.transform.position = Vector3.zero;
+		
         counterRight = 0;
         counterLeft = 0;
 		towers = GameObject.FindGameObjectsWithTag("Tower");
 		agents = GameObject.FindGameObjectsWithTag("Agent");
 	}
 
-    public void NatureSpellLeft()
+    public void NatureSpellLeftActive()
     {
         
         counterLeft++;
@@ -43,15 +51,8 @@ public class SpellCaster : MonoBehaviour
 
 		// Calculates the eucledian distance from the agent to all other hostiles
 		for (int i = 0; i < allHostiles.Length; i++)
-		{
-			if (transform.position != allHostiles[i].transform.position) // dont include agent itself
-			{
-				allHostilesDistances[i] = (allHostiles[i], Vector3.Distance(GrassSpellLeft.transform.position, allHostiles[i].transform.position));
-			}
-			else
-			{
-				allHostilesDistances[i] = (allHostiles[i], 2e21f); // ser till så att avståndet till sig själv inte ställer till problem
-			}
+		{			
+				allHostilesDistances[i] = (allHostiles[i], Vector3.Distance(NatureSpellLeft.transform.position, allHostiles[i].transform.position));			
 		}
 		for (int i = 0; i < allHostilesDistances.Length; i++)
 		{
@@ -64,10 +65,10 @@ public class SpellCaster : MonoBehaviour
 
 		Debug.Log("Left");
     }
-    public void NatureSpellRight()
+    public void NatureSpellRightActive()
     {
         counterRight++;
-        if(counterRight > 5)
+        if(counterRight > 4)
         {
             CancelInvoke("NatureSpellRight");
         }
@@ -81,43 +82,70 @@ public class SpellCaster : MonoBehaviour
 		// Calculates the eucledian distance from the agent to all other hostiles
 		for (int i = 0; i < allHostiles.Length; i++)
 		{
-			if (transform.position != allHostiles[i].transform.position) // dont include agent itself
-			{
-				allHostilesDistances[i] = (allHostiles[i], Vector3.Distance(GrassSpellLeft.transform.position, allHostiles[i].transform.position));
-			}
-			else
-			{
-				allHostilesDistances[i] = (allHostiles[i], 2e21f); // ser till så att avståndet till sig själv inte ställer till problem
-			}
+				allHostilesDistances[i] = (allHostiles[i], Vector3.Distance(NatureSpellRight.transform.position, allHostiles[i].transform.position));
+
 		}
 		for (int i = 0; i < allHostilesDistances.Length; i++)
 		{
 			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
 			if (allHostilesDistances[i].Item2 < 5f && ai_combat.maxHealth > ai_combat.health && ai_combat.team == "Right")
 			{
-				ai_combat.health += 3;
+				ai_combat.health += 1f;
 			}
 		}
 		Debug.Log("Right");
     }
-    public void GrassSpellActive(string Team)
-    {
-        Debug.Log("Hej");
-        switch (Team)
-        {
-            case "Right":
-                InvokeRepeating("NatureSpellRight",0,1f);
-                break;
-            case "Left":
-				InvokeRepeating("NatureSpellLeft", 0, 1f);
-				break;
+	public void LightningSpellRightActive()
+	{
+		towers = GameObject.FindGameObjectsWithTag("Tower");
+		agents = GameObject.FindGameObjectsWithTag("Agent");
 
+		GameObject[] allHostiles = towers.Concat(agents).ToArray();
 
-        }
-		
+		(GameObject, float)[] allHostilesDistances = new (GameObject, float)[allHostiles.Length]; // A tuple
+
+		// Calculates the eucledian distance from the agent to all other hostiles
+		for (int i = 0; i < allHostiles.Length; i++)
+		{
+			allHostilesDistances[i] = (allHostiles[i], Vector3.Distance(LightningSpellRight.transform.position, allHostiles[i].transform.position));
+
+		}
+		for (int i = 0; i < allHostilesDistances.Length; i++)
+		{
+			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
+			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team != "Right")
+			{
+				ai_combat.health -= 7f;
+			}
+		}
+	}
+	public void LightningSpellLeftActive()
+	{
+		towers = GameObject.FindGameObjectsWithTag("Tower");
+		agents = GameObject.FindGameObjectsWithTag("Agent");
+
+		GameObject[] allHostiles = towers.Concat(agents).ToArray();
+
+		(GameObject, float)[] allHostilesDistances = new (GameObject, float)[allHostiles.Length]; // A tuple
+
+		// Calculates the eucledian distance from the agent to all other hostiles
+		for (int i = 0; i < allHostiles.Length; i++)
+		{
+			allHostilesDistances[i] = (allHostiles[i], Vector3.Distance(LightningSpellLeft.transform.position, allHostiles[i].transform.position));
+
+		}
+		for (int i = 0; i < allHostilesDistances.Length; i++)
+		{
+			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
+			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team != "Left")
+			{
+				ai_combat.health -= 7f;
+			}
+		}
 	}
 
-    public void PositionAdjuster(ref Vector3 pos, string Side)
+
+	public void PositionAdjuster(ref Vector3 pos, string Side)
     {
 		if (Side == "Left")
         {
@@ -148,38 +176,91 @@ public class SpellCaster : MonoBehaviour
 
          
     }
-    public void SpellPlacer(string Spell, Vector3 pos, string Side)
+    public void SpellPlacer(string Spell, Vector3 pos, string Team)
     {
-        PositionAdjuster(ref pos, Side);
+        PositionAdjuster(ref pos, Team);
         GameObject clone;
-        switch (Spell) {
-            case "Nature Spell":
-                if(Side == "Right")
-                {
-					GrassSpellRight.transform.position = pos;
-					clone = Instantiate(GrassSpellRight);
+		if(Team == "Right")
+		{
+			switch (Spell)
+			{
+				case "Nature Spell": //Healar teamet over time
+					
+					NatureSpellRight.transform.position = pos;
+					clone = Instantiate(NatureSpellRight);
 					Destroy(clone, 5);
-				}
-				else if(Side == "Left")
-                {
-					GrassSpellLeft.transform.position = pos;
-					clone = Instantiate(GrassSpellLeft);
-					Destroy(clone, 5);
-				}                
-				GrassSpellActive(Side);               				
-                
-			    break;
-            case "Electric Spell":
-                LightningSpell.transform.position = pos;
-                clone = Instantiate(LightningSpell);
-                Destroy (clone, 3);
-			    break;
-            case "Wind Spell":
-				WindSpell.transform.position = pos;
-				clone = Instantiate(WindSpell);
-				Destroy(clone, 6);
-				break;
+					InvokeRepeating("NatureSpellRightActive", 1, 0.33f);
+
+					break;
+				case "Electric Spell":  //Instant damage
+					LightningSpellRight.transform.position = pos;
+					clone = Instantiate(LightningSpellRight);
+					Destroy(clone, 3);
+					LightningSpellRightActive();
+					break;
+				case "Wind Spell":  //
+					WindSpellRight.transform.position = pos;
+					clone = Instantiate(WindSpellRight);
+					Destroy(clone, 6);
+					break;
+				case "Water Spell":  //
+					WaterSpellRight.transform.position = pos;
+					clone = Instantiate(WaterSpellRight);
+					Destroy(clone, 6);
+					break;
+				case "Fire Spell":  //
+					FireSpellRight.transform.position = pos;
+					clone = Instantiate(FireSpellRight);
+					Destroy(clone, 6);
+					break;
+				case "Rock Spell":  //
+					RockSpellRight.transform.position = pos;
+					clone = Instantiate(RockSpellRight);
+					Destroy(clone, 6);
+					break;
+			}
 		}
+		else if(Team == "Left")
+		{
+			switch (Spell)
+			{
+				case "Nature Spell": //Healar teamet over time
+					
+					NatureSpellLeft.transform.position = pos;
+					clone = Instantiate(NatureSpellLeft);
+					Destroy(clone, 5);
+					InvokeRepeating("NatureSpellLeftActive", 1f, 0.33f);
+
+					break;
+				case "Electric Spell":  //Instant damage
+					LightningSpellRight.transform.position = pos;
+					clone = Instantiate(LightningSpellRight);
+					Destroy(clone, 3);
+					LightningSpellLeftActive();
+					break;
+				case "Wind Spell":  //
+					WindSpellRight.transform.position = pos;
+					clone = Instantiate(WindSpellRight);
+					Destroy(clone, 6);
+					break;
+				case "Water Spell":  //
+					WaterSpellRight.transform.position = pos;
+					clone = Instantiate(WaterSpellRight);
+					Destroy(clone, 6);
+					break;
+				case "Fire Spell":  //
+					FireSpellRight.transform.position = pos;
+					clone = Instantiate(FireSpellRight);
+					Destroy(clone, 6);
+					break;
+				case "Rock Spell":  //
+					RockSpellRight.transform.position = pos;
+					clone = Instantiate(RockSpellRight);
+					Destroy(clone, 6);
+					break;
+			}
+		}
+        
             
         
     }
