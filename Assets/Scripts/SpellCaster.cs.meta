@@ -3,7 +3,13 @@ guid: 4932695c82828a149b0c52d065ccebb8
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - GrassSpellRight: {fileID: 4421717327271451986, guid: a69fe11236e016f45b14902c5c4e3dbb, type: 3}
+  - GrassSpellLeft: {fileID: 4421717327271451986, guid: a69fe11236e016f45b14902c5c4e3dbb, type: 3}
+  - LightningSpell: {instanceID: 0}
+  - WindSpell: {instanceID: 0}
+  - RightCursor: {instanceID: 0}
+  - LeftCursor: {instanceID: 0}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 
