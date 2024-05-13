@@ -10,6 +10,8 @@ public class ManaSystem : MonoBehaviour
         public float startingMana = 5;
         public float passiveManaRegen = 0.001f;
 
+        public float manaCost;
+
         public Slider manaBarP1;
         public Slider manaBarP2;
         public Text manaText2D_P1;

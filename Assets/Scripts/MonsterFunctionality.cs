@@ -82,26 +82,27 @@ public class MonsterFunctionality : MonoBehaviour
                 spawnRotation.y = 0;
             }
 
-            monsterAI.GetComponent<AI_combat>().mana = cardFetcher.newCardList.Card[id].mana;
+            
 
-            if(manaSystem.cardAffordable(monsterAI.GetComponent<AI_combat>().mana, manaSystem.currentManaLeft) && Team == "Left")
+            // Spawns defined monster at "spawnLocation" with rotation set to "spawnRotation". 
+            GameObject monsterAI = Instantiate(monsterList[id], spawnPosition, spawnRotation);
+            Debug.Log(monster.transform.position);
+
+            monsterAI.GetComponent<ManaSystem>().manaCost = cardFetcher.newCardList.Card[id].mana;
+
+            if(manaSystem.cardAffordable(monsterAI.GetComponent<ManaSystem>().manaCost, manaSystem.currentManaLeft) && Team == "Left")
             {
-                manaSystem.UseCard(monsterAI.GetComponent<AI_combat>().mana, manaSystem.currentManaLeft);
+                manaSystem.UseCard(monsterAI.GetComponent<ManaSystem>().manaCost, manaSystem.currentManaLeft);
             }
-            else if (manaSystem.cardAffordable(monsterAI.GetComponent<AI_combat>().mana, manaSystem.currentManaRight) && Team == "Right")
+            else if (manaSystem.cardAffordable(monsterAI.GetComponent<ManaSystem>().manaCost, manaSystem.currentManaRight) && Team == "Right")
             {
-                manaSystem.UseCard(monsterAI.GetComponent<AI_combat>().mana, manaSystem.currentManaRight);
+                manaSystem.UseCard(monsterAI.GetComponent<ManaSystem>().manaCost, manaSystem.currentManaRight);
             }
             else
             {
                 Debug.Log("Not enough mana");
                 return;
             }
-            
-
-            // Spawns defined monster at "spawnLocation" with rotation set to "spawnRotation". 
-            GameObject monsterAI = Instantiate(monsterList[id], spawnPosition, spawnRotation);
-            Debug.Log(monster.transform.position);
 
             // Makes the monster a child of "Funktionalitet - spelplan"
             //monsterAI.transform.parent = prefabLocation.transform;
