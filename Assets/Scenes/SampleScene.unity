@@ -1124,9 +1124,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4932695c82828a149b0c52d065ccebb8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  GrassSpell: {fileID: 4421717327271451986, guid: a69fe11236e016f45b14902c5c4e3dbb, type: 3}
-  LightningSpell: {fileID: 1652497712994924587, guid: 9d7580bdf7ba1ce42b89599a02171144, type: 3}
-  WindSpell: {fileID: 5953101486186703057, guid: 189b9430ec262784fb1f68ba88c1cfcc, type: 3}
+  NatureSpellRight: {fileID: 4421717327271451986, guid: a69fe11236e016f45b14902c5c4e3dbb, type: 3}
+  NatureSpellLeft: {fileID: 4421717327271451986, guid: a69fe11236e016f45b14902c5c4e3dbb, type: 3}
+  LightningSpellRight: {fileID: 1652497712994924587, guid: 9d7580bdf7ba1ce42b89599a02171144, type: 3}
+  LightningSpellLeft: {fileID: 1652497712994924587, guid: 9d7580bdf7ba1ce42b89599a02171144, type: 3}
+  WindSpellRight: {fileID: 5953101486186703057, guid: 189b9430ec262784fb1f68ba88c1cfcc, type: 3}
+  WindSpellLeft: {fileID: 5953101486186703057, guid: 189b9430ec262784fb1f68ba88c1cfcc, type: 3}
+  WaterSpellRight: {fileID: 8996420793697280439, guid: 81fe8df4ed9b4f44a8ddbfa357a7dbc4, type: 3}
+  WaterSpellLeft: {fileID: 8996420793697280439, guid: 81fe8df4ed9b4f44a8ddbfa357a7dbc4, type: 3}
+  FireSpellRight: {fileID: 3972540511429797114, guid: 2b7650859ed51b44bb5458f03d92456a, type: 3}
+  FireSpellLeft: {fileID: 6866221993009111178, guid: 618ad15ed073a2f40af23f025c53cb8f, type: 3}
+  RockSpellRight: {fileID: 8996420793697280439, guid: 81fe8df4ed9b4f44a8ddbfa357a7dbc4, type: 3}
+  RockSpellLeft: {fileID: 8996420793697280439, guid: 81fe8df4ed9b4f44a8ddbfa357a7dbc4, type: 3}
   RightCursor: {fileID: 7367546166540577006, guid: 76dab07237a26a34ea3af80c22593cb7, type: 3}
   LeftCursor: {fileID: 6311760923491523092, guid: 248d3a48e87bd8c44bb3d5a890e4ff68, type: 3}
 --- !u!1001 &188447448
@@ -5287,6 +5296,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ArUcoReader
       objectReference: {fileID: 0}
+    - target: {fileID: 4747692353350676164, guid: 38879f1ccd158724ba2203010cc914cf, type: 3}
+      propertyPath: m_Color.a
+      value: 0.24705882
+      objectReference: {fileID: 0}
     - target: {fileID: 4765633644548334361, guid: 38879f1ccd158724ba2203010cc914cf, type: 3}
       propertyPath: m_SizeDelta.x
       value: 1920
@@ -5297,7 +5310,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4765633644548334361, guid: 38879f1ccd158724ba2203010cc914cf, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -2015
+      value: -10
       objectReference: {fileID: 0}
     - target: {fileID: 4765633644548334361, guid: 38879f1ccd158724ba2203010cc914cf, type: 3}
       propertyPath: m_AnchoredPosition.y
@@ -7288,7 +7301,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1643640167
 RectTransform:
   m_ObjectHideFlags: 0

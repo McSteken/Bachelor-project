@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.UIElements;
+using UnityEditor.Experimental.GraphView;
 
 public class SpawnRune : MonoBehaviour
 {
@@ -79,7 +80,9 @@ public class SpawnRune : MonoBehaviour
 	}
 	public void Click()
     {
-		RuneMaker temp = GameObject.FindObjectOfType(typeof(RuneMaker)) as RuneMaker;
-		temp.RuneCreation(Team,Type);
+		string spell = "Nature Spell";
+		string Team = "Right";
+		SpellCaster temp = GameObject.FindObjectOfType(typeof(SpellCaster)) as SpellCaster;
+		temp.SpellPlacer(spell, minimapPosRight, Team);
 	}
 }
