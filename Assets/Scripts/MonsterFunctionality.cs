@@ -40,7 +40,7 @@ public class MonsterFunctionality : MonoBehaviour
 
         // Generate random id for testing
         //int id = (int)UnityEngine.Random.Range(0.0f, 2.0f);
-
+        Debug.Log(cardFetcher.newCardList.Card.Length);
 		// Check if the played card is a spell or a monster
 		if(cardFetcher.newCardList.Card[id].spell == true ) // Spell
 		{
@@ -99,6 +99,7 @@ public class MonsterFunctionality : MonoBehaviour
             monsterAI.GetComponent<AI_combat>().team = Team;
             monsterAI.GetComponent<AI_combat>().elementType = cardFetcher.newCardList.Card[id].type;
             monsterAI.GetComponent<AI_combat>().health = cardFetcher.newCardList.Card[id].health;
+            monsterAI.GetComponent<AI_combat>().maxHealth = cardFetcher.newCardList.Card[id].health;
             monsterAI.GetComponent<AI_combat>().baseDamage = cardFetcher.newCardList.Card[id].baseDamage;
 
             // Sätter base attackrange till 30, om dem har en högre i databasen får dem den. Detta är för att monster intersectar varandra och torn med attack range < 30
@@ -165,8 +166,9 @@ public class MonsterFunctionality : MonoBehaviour
         {
             setTeamLeft();
         }
-        else if (team == "Rigth")
+        else if (team == "Right")
         {
+
             setTeamRight();
         }
 

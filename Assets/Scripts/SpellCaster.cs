@@ -88,7 +88,7 @@ public class SpellCaster : MonoBehaviour
 		for (int i = 0; i < allHostilesDistances.Length; i++)
 		{
 			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
-			if (allHostilesDistances[i].Item2 < 5f && ai_combat.maxHealth > ai_combat.health && ai_combat.team == "Right")
+			if (allHostilesDistances[i].Item2 < 200f && ai_combat.maxHealth > ai_combat.health && ai_combat.team == "Right")
 			{
 				ai_combat.health += 1f;
 			}

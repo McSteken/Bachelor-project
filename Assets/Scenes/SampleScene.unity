@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.18122235, g: 0.22682112, b: 0.30734268, a: 1}
+  m_IndirectSpecularColor: {r: 0.18122213, g: 0.22682074, b: 0.30734202, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -5295,6 +5295,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ArUcoReader
       objectReference: {fileID: 0}
+    - target: {fileID: 4747692353350676164, guid: 38879f1ccd158724ba2203010cc914cf, type: 3}
+      propertyPath: m_Color.a
+      value: 0.24705882
+      objectReference: {fileID: 0}
     - target: {fileID: 4765633644548334361, guid: 38879f1ccd158724ba2203010cc914cf, type: 3}
       propertyPath: m_SizeDelta.x
       value: 1920
@@ -5305,7 +5309,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4765633644548334361, guid: 38879f1ccd158724ba2203010cc914cf, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -2015
+      value: -10
       objectReference: {fileID: 0}
     - target: {fileID: 4765633644548334361, guid: 38879f1ccd158724ba2203010cc914cf, type: 3}
       propertyPath: m_AnchoredPosition.y
