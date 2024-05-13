@@ -15,14 +15,14 @@ public class ManaSystem : MonoBehaviour
         public Text manaText2D_P1;
         public Text manaText2D_P2;
 
-        public float currentManaP1;
-        public float currentManaP2;
+        public float currentManaLeft;
+        public float currentManaRight;
 
     // Start is called before the first frame update
     void Start()
     {
-        currentManaP1 = startingMana;
-        currentManaP2 = startingMana;
+        currentManaLeft = startingMana;
+        currentManaRight = startingMana;
         UpdateManaUI();
         cardFetcher = FindObjectOfType<reader>();
     }
@@ -35,31 +35,31 @@ public class ManaSystem : MonoBehaviour
     }
 
     public void RegenerateMana() {
-        if (currentManaP1 < maxMana) {
+        if (currentManaLeft < maxMana) {
 
-            currentManaP1 += passiveManaRegen;
-            currentManaP1 = Mathf.Clamp(currentManaP1, 0f, maxMana);
+            currentManaLeft += passiveManaRegen;
+            currentManaLeft = Mathf.Clamp(currentManaLeft, 0f, maxMana);
             UpdateManaUI();
         }
-        if(currentManaP2 < maxMana) {
-            currentManaP2 += passiveManaRegen;
-            currentManaP2 = Mathf.Clamp(currentManaP2, 0f, maxMana);
+        if(currentManaRight < maxMana) {
+            currentManaRight += passiveManaRegen;
+            currentManaRight = Mathf.Clamp(currentManaRight, 0f, maxMana);
             UpdateManaUI();
         }
     }
 
     public void UpdateManaUI() {
         if (manaBarP1.value != null && manaBarP2.value != null) {
-            manaBarP1.value = currentManaP1/maxMana;
-            manaBarP2.value = currentManaP2/maxMana;
+            manaBarP1.value = currentManaLeft/maxMana;
+            manaBarP2.value = currentManaRight/maxMana;
             
         }
         if (manaText2D_P1 != null) {
-            manaText2D_P1.text = Mathf.Floor(currentManaP1).ToString() + " / " + maxMana;
+            manaText2D_P1.text = Mathf.Floor(currentManaLeft).ToString() + " / " + maxMana;
             
         }
         if(manaText2D_P2 != null) {
-            manaText2D_P2.text = Mathf.Floor(currentManaP2).ToString() + " / " + maxMana;
+            manaText2D_P2.text = Mathf.Floor(currentManaRight).ToString() + " / " + maxMana;
         }
     }
 public bool cardAffordable(float cardCost, float currentMana) {

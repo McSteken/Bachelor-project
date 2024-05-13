@@ -22,6 +22,8 @@ public class MonsterFunctionality : MonoBehaviour
 
 	private CameraFeed cameraFeed;
 
+    public ManaSystem manaSystem;
+
 	private string Team;
 	SpawnRune temp;
 
@@ -79,6 +81,22 @@ public class MonsterFunctionality : MonoBehaviour
             {
                 spawnRotation.y = 0;
             }
+
+            monsterAI.GetComponent<AI_combat>().mana = cardFetcher.newCardList.Card[id].mana;
+
+            if(manaSystem.cardAffordable(monsterAI.GetComponent<AI_combat>().mana, manaSystem.currentManaLeft) && Team == "Left")
+            {
+                manaSystem.UseCard(monsterAI.GetComponent<AI_combat>().mana, manaSystem.currentManaLeft);
+            }
+            else if (manaSystem.cardAffordable(monsterAI.GetComponent<AI_combat>().mana, manaSystem.currentManaRight) && Team == "Right")
+            {
+                manaSystem.UseCard(monsterAI.GetComponent<AI_combat>().mana, manaSystem.currentManaRight);
+            }
+            else
+            {
+                Debug.Log("Not enough mana");
+                return;
+            }
             
 
             // Spawns defined monster at "spawnLocation" with rotation set to "spawnRotation". 
@@ -100,6 +118,7 @@ public class MonsterFunctionality : MonoBehaviour
             monsterAI.GetComponent<AI_combat>().elementType = cardFetcher.newCardList.Card[id].type;
             monsterAI.GetComponent<AI_combat>().health = cardFetcher.newCardList.Card[id].health;
             monsterAI.GetComponent<AI_combat>().baseDamage = cardFetcher.newCardList.Card[id].baseDamage;
+            
 
             // Sätter base attackrange till 30, om dem har en högre i databasen får dem den. Detta är för att monster intersectar varandra och torn med attack range < 30
             monsterAI.GetComponent<AIlocomotion>().attackRange = 30;
