@@ -12,7 +12,7 @@ public class AI_combat : MonoBehaviour
     public string elementType;
     public string team;
     public HealthBar healthBar;
-
+    public float manaCost;
     [SerializeField] AIlocomotion locomotion;
 
     // Start is called before the first frame update

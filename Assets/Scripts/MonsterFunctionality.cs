@@ -88,19 +88,20 @@ public class MonsterFunctionality : MonoBehaviour
             GameObject monsterAI = Instantiate(monsterList[id], spawnPosition, spawnRotation);
             Debug.Log(monster.transform.position);
 
-            monsterAI.GetComponent<ManaSystem>().manaCost = cardFetcher.newCardList.Card[id].mana;
+            monsterAI.GetComponent<AI_combat>().manaCost = cardFetcher.newCardList.Card[id].mana;
 
-            if(manaSystem.cardAffordable(monsterAI.GetComponent<ManaSystem>().manaCost, manaSystem.currentManaLeft) && Team == "Left")
+            if(manaSystem.cardAffordable(monsterAI.GetComponent<AI_combat>().manaCost, manaSystem.currentManaLeft) && Team != "Left")
             {
-                manaSystem.UseCard(monsterAI.GetComponent<ManaSystem>().manaCost, manaSystem.currentManaLeft);
+                manaSystem.UseCard(monsterAI.GetComponent<AI_combat>().manaCost,ref manaSystem.currentManaLeft);
             }
-            else if (manaSystem.cardAffordable(monsterAI.GetComponent<ManaSystem>().manaCost, manaSystem.currentManaRight) && Team == "Right")
+            else if (manaSystem.cardAffordable(monsterAI.GetComponent<AI_combat>().manaCost, manaSystem.currentManaRight) && Team != "Right")
             {
-                manaSystem.UseCard(monsterAI.GetComponent<ManaSystem>().manaCost, manaSystem.currentManaRight);
+                manaSystem.UseCard(monsterAI.GetComponent<AI_combat>().manaCost,ref manaSystem.currentManaRight);
             }
             else
             {
                 Debug.Log("Not enough mana");
+                Destroy(monsterAI);
                 return;
             }
 
@@ -162,8 +163,8 @@ public class MonsterFunctionality : MonoBehaviour
 	void Start()
 	{	
 		temp = GameObject.FindObjectOfType(typeof(SpawnRune)) as SpawnRune;
-		
-		Team = "";
+		manaSystem = GameObject.FindObjectOfType(typeof(ManaSystem)) as ManaSystem;
+        Team = "";
 		// Locate where in the hierarchy to spawn the monster
 		prefabLocation = GameObject.Find("Funktionalitet - spelplan");
 

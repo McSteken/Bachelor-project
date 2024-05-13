@@ -69,7 +69,7 @@ public bool cardAffordable(float cardCost, float currentMana) {
     }
 
 
-    public void UseCard (float cardCost, float currentMana) {
+    public void UseCard (float cardCost,ref float currentMana) {
 
 
         currentMana -= cardCost;
