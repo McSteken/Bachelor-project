@@ -203,6 +203,7 @@ MonoBehaviour:
   elementType: 
   team: Right
   healthBar: {fileID: 3796203405867943456}
+  manaCost: 0
   locomotion: {fileID: 4895794456634515835}
 --- !u!114 &4895794456634515835
 MonoBehaviour:
@@ -265,15 +266,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 208984203342518943, guid: da27204136cce014b9b941d923e49e12, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.083579995
+      value: 0.04073522
       objectReference: {fileID: 0}
     - target: {fileID: 208984203342518943, guid: da27204136cce014b9b941d923e49e12, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.08357999
+      value: 0.040735215
       objectReference: {fileID: 0}
     - target: {fileID: 208984203342518943, guid: da27204136cce014b9b941d923e49e12, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.13985999
+      value: 0.06816496
       objectReference: {fileID: 0}
     - target: {fileID: 208984203342518943, guid: da27204136cce014b9b941d923e49e12, type: 3}
       propertyPath: m_LocalPosition.x
