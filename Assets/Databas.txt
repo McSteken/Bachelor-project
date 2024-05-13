@@ -20,7 +20,7 @@
       "index": 1,
       "name": "Fire Wyvern",
       "health": 200,
-      "mana": 5,
+      "mana": 2,
       "baseDamage": 50,
       "attackRange": 30,
       "detectRange": 90,
