@@ -181,6 +181,8 @@ MonoBehaviour:
   baseDamage: 5
   elementType: 
   team: Left
+  healthBar: {fileID: 0}
+  manaCost: 0
   locomotion: {fileID: 222845840587839790}
 --- !u!95 &3881253282735846640
 Animator:
