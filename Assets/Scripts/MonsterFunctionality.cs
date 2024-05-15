@@ -14,10 +14,6 @@ public class MonsterFunctionality : MonoBehaviour
 {
     private Camera cam;
 
-    public GameObject spawnEffect;
-
-    public GameObject monster;
-
 	public GameObject prefabLocation;
 
 	public reader cardFetcher;
@@ -80,11 +76,6 @@ public class MonsterFunctionality : MonoBehaviour
 
             // Spawns defined monster at "spawnLocation" with rotation set to "spawnRotation". 
             GameObject monsterAI = Instantiate(monsterList[id], spawnPosition, spawnRotation);
-            GameObject clone;
-            spawnEffect.transform.position = monster.transform.position;
-            clone = Instantiate(spawnEffect);
-            Destroy(clone, 2);
-            Debug.Log(monster.transform.position);
 
             monsterAI.GetComponent<AI_combat>().manaCost = cardFetcher.newCardList.Card[id].mana;
 
