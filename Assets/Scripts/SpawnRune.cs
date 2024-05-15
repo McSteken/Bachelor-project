@@ -4,7 +4,9 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using UnityEngine.UIElements;
+#if UNITY_EDITOR
 using UnityEditor.Experimental.GraphView;
+#endif
 
 public class SpawnRune : MonoBehaviour
 {
