@@ -114,8 +114,7 @@ public class DigitalCardHandler : MonoBehaviour
                             worldPostion = cam.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, 814.0065f));
                             worldPostion.y = 40;
 
-                            spawner.setTeamLeft();
-                            spawner.spawnMonster(worldPostion, leftCards[index].Item2);
+                            spawner.spawnMonster(worldPostion, leftCards[index].Item2, "Left");
                             //spawner.spawnMonster(leftCards[index].Item2, leftCards[index].Item1.transform.position);
 
                             ReplaceCard(ref leftCards, index);
@@ -130,8 +129,7 @@ public class DigitalCardHandler : MonoBehaviour
                             worldPostion = cam.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, 814.0065f));
                             worldPostion.y = 40;
 
-                            spawner.setTeamRight();
-                            spawner.spawnMonster(worldPostion, rightCards[index].Item2);
+                            spawner.spawnMonster(worldPostion, rightCards[index].Item2, "Right");
 
                             ReplaceCard(ref rightCards, index);
                         }
