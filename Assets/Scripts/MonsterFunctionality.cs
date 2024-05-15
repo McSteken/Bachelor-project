@@ -14,6 +14,8 @@ public class MonsterFunctionality : MonoBehaviour
 {
     private Camera cam;
 
+    public GameObject spawnEffect;
+
     public GameObject monster;
 
 	public GameObject prefabLocation;
@@ -24,20 +26,12 @@ public class MonsterFunctionality : MonoBehaviour
 
     public ManaSystem manaSystem;
 
-	private string Team;
 	SpawnRune temp;
 
 	public GameObject[] monsterList;
-	public void setTeamRight()
-	{
-		Team = "Right";
-	}
-	public void setTeamLeft()
-	{
-		Team = "Left";
-	}
+	
 
-	public void spawnMonster(Vector3 position, int id)
+	public void spawnMonster(Vector3 position, int id, string Team)
 	{
 
         // Generate random id for testing
@@ -52,12 +46,12 @@ public class MonsterFunctionality : MonoBehaviour
             if (Team == "Right")
             {
                 Debug.Log("Right");
-                temp.SpawnSpellRight("Lightning", Team);
+                temp.SpawnSpellRight(cardFetcher.newCardList.Card[id].name, Team);
             }
             else if (Team == "Left")
             {
                 Debug.Log("Left");
-                temp.SpawnSpellLeft("Grass", Team);
+                temp.SpawnSpellLeft(cardFetcher.newCardList.Card[id].name, Team);
             }
 
         }
@@ -86,6 +80,10 @@ public class MonsterFunctionality : MonoBehaviour
 
             // Spawns defined monster at "spawnLocation" with rotation set to "spawnRotation". 
             GameObject monsterAI = Instantiate(monsterList[id], spawnPosition, spawnRotation);
+            GameObject clone;
+            spawnEffect.transform.position = monster.transform.position;
+            clone = Instantiate(spawnEffect);
+            Destroy(clone, 2);
             Debug.Log(monster.transform.position);
 
             monsterAI.GetComponent<AI_combat>().manaCost = cardFetcher.newCardList.Card[id].mana;
@@ -164,7 +162,6 @@ public class MonsterFunctionality : MonoBehaviour
 	{	
 		temp = GameObject.FindObjectOfType(typeof(SpawnRune)) as SpawnRune;
 		manaSystem = GameObject.FindObjectOfType(typeof(ManaSystem)) as ManaSystem;
-        Team = "";
 		// Locate where in the hierarchy to spawn the monster
 		prefabLocation = GameObject.Find("Funktionalitet - spelplan");
 
@@ -181,17 +178,9 @@ public class MonsterFunctionality : MonoBehaviour
         cardFetcher = FindObjectOfType<reader>();
     }
 
-    public void SpawnButton(string team)
+    public void SpawnButton(string Team)
     {
-        if (team == "Left")
-        {
-            setTeamLeft();
-        }
-        else if (team == "Right")
-        {
-
-            setTeamRight();
-        }
+        
 
         List<(Point2f, int)> arucoMarkers = cameraFeed.getArucoMarkers();
 
@@ -204,7 +193,7 @@ public class MonsterFunctionality : MonoBehaviour
             worldPostion.y = 40;
             worldPostion.x *= -1;
 
-			spawnMonster(worldPostion, arucoMarkers[i].Item2);
+			spawnMonster(worldPostion, arucoMarkers[i].Item2, Team);
         }
     }
 
