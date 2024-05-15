@@ -218,8 +218,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   enemy: {fileID: 0}
-  detectRange: 200
-  attackRange: 200
+  detectRange: 100
+  attackRange: 100
 --- !u!1001 &4502269853836648465
 PrefabInstance:
   m_ObjectHideFlags: 0

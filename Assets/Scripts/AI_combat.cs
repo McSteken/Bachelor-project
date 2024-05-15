@@ -35,204 +35,208 @@ public class AI_combat : MonoBehaviour
 
         if (health <= 0)
         {
-            locomotion.enemy.GetComponent<AIlocomotion>().enemy = null; // Stops the enemy from referencing destroyed object
+            //locomotion.enemy.GetComponent<AIlocomotion>().enemy = null; // Stops the enemy from referencing destroyed object
             Destroy(this.gameObject);
         }
     }
 
     void DealDamage()
     {
-        AI_combat enemyCombat = locomotion.enemy.GetComponent<AI_combat>(); //Get enemy
-        enemyCombat.health -= baseDamage; //Deal base damage to enemy
-        enemyCombat.healthBar.SetHealth(enemyCombat.health);
-
-        // Deal enemy damage depending on element type of both
-        switch (elementType)
+        AI_combat enemyCombat;
+        if (locomotion.enemy)
         {
-            case "fire":
-                switch (enemyCombat.elementType)
-                {
-                    case "fire":
-                        enemyCombat.health -= 0;
-                        break;
+            enemyCombat = locomotion.enemy.GetComponent<AI_combat>(); //Get enemy
+            enemyCombat.health -= baseDamage; //Deal base damage to enemy
+            enemyCombat.healthBar.SetHealth(enemyCombat.health);
 
-                    case "water":
-                        enemyCombat.health -= 0;
-                        break;
+            // Deal enemy damage depending on element type of both
+            switch (elementType)
+            {
+                case "fire":
+                    switch (enemyCombat.elementType)
+                    {
+                        case "fire":
+                            enemyCombat.health -= 0;
+                            break;
 
-                    case "earth":
-                        enemyCombat.health -= 0;
-                        break;
+                        case "water":
+                            enemyCombat.health -= 0;
+                            break;
 
-                    case "wind":
-                        enemyCombat.health -= 0;
-                        break;
-                    
-                    case "nature":
-                        enemyCombat.health -= 0;
-                        break;
-                    
-                    case "electric":
-                        enemyCombat.health -= 0;
-                        break;
-                }
+                        case "earth":
+                            enemyCombat.health -= 0;
+                            break;
 
-                break;
+                        case "wind":
+                            enemyCombat.health -= 0;
+                            break;
 
-            case "water":
+                        case "nature":
+                            enemyCombat.health -= 0;
+                            break;
 
-                switch (enemyCombat.elementType)
-                {
-                    case "fire":
-                        enemyCombat.health -= 0;
-                        break;
+                        case "electric":
+                            enemyCombat.health -= 0;
+                            break;
+                    }
 
-                    case "water":
-                        enemyCombat.health -= 0;
-                        break;
+                    break;
 
-                    case "earth":
-                        enemyCombat.health -= 0;
-                        break;
+                case "water":
 
-                    case "wind":
-                        enemyCombat.health -= 0;
-                        break;
+                    switch (enemyCombat.elementType)
+                    {
+                        case "fire":
+                            enemyCombat.health -= 0;
+                            break;
 
-                    case "nature":
-                        enemyCombat.health -= 0;
-                        break;
-                    
-                    case "electric":
-                        enemyCombat.health -= 0;
-                        break;
-                }
+                        case "water":
+                            enemyCombat.health -= 0;
+                            break;
 
-                break;
+                        case "earth":
+                            enemyCombat.health -= 0;
+                            break;
 
-            case "earth":
+                        case "wind":
+                            enemyCombat.health -= 0;
+                            break;
 
-                switch (enemyCombat.elementType)
-                {
-                    case "fire":
-                        enemyCombat.health -= 0;
-                        break;
+                        case "nature":
+                            enemyCombat.health -= 0;
+                            break;
 
-                    case "water":
-                        enemyCombat.health -= 0;
-                        break;
+                        case "electric":
+                            enemyCombat.health -= 0;
+                            break;
+                    }
 
-                    case "earth":
-                        enemyCombat.health -= 0;
-                        break;
+                    break;
 
-                    case "wind":
-                        enemyCombat.health -= 0;
-                        break;
+                case "earth":
 
-                    case "nature":
-                        enemyCombat.health -= 0;
-                        break;
-                    
-                    case "electric":
-                        enemyCombat.health -= 0;
-                        break;
-                }
+                    switch (enemyCombat.elementType)
+                    {
+                        case "fire":
+                            enemyCombat.health -= 0;
+                            break;
 
-                break;
+                        case "water":
+                            enemyCombat.health -= 0;
+                            break;
 
-            case "wind":
+                        case "earth":
+                            enemyCombat.health -= 0;
+                            break;
 
-                switch (enemyCombat.elementType)
-                {
-                    case "fire":
-                        enemyCombat.health -= 0;
-                        break;
+                        case "wind":
+                            enemyCombat.health -= 0;
+                            break;
 
-                    case "water":
-                        enemyCombat.health -= 0;
-                        break;
+                        case "nature":
+                            enemyCombat.health -= 0;
+                            break;
 
-                    case "earth":
-                        enemyCombat.health -= 0;
-                        break;
+                        case "electric":
+                            enemyCombat.health -= 0;
+                            break;
+                    }
 
-                    case "wind":
-                        enemyCombat.health -= 0;
-                        break;
+                    break;
 
-                    case "nature":
-                        enemyCombat.health -= 0;
-                        break;
-                    
-                    case "electric":    
-                        enemyCombat.health -= 0;
-                        break;
-                }
+                case "wind":
 
-                break;
+                    switch (enemyCombat.elementType)
+                    {
+                        case "fire":
+                            enemyCombat.health -= 0;
+                            break;
 
-            case "nature":
+                        case "water":
+                            enemyCombat.health -= 0;
+                            break;
 
-                switch (enemyCombat.elementType)
-                {
-                    case "fire":
-                        enemyCombat.health -= 0;
-                        break;
+                        case "earth":
+                            enemyCombat.health -= 0;
+                            break;
 
-                    case "water":
-                        enemyCombat.health -= 0;
-                        break;
+                        case "wind":
+                            enemyCombat.health -= 0;
+                            break;
 
-                    case "earth":
-                        enemyCombat.health -= 0;
-                        break;
+                        case "nature":
+                            enemyCombat.health -= 0;
+                            break;
 
-                    case "wind":
-                        enemyCombat.health -= 0;
-                        break;
+                        case "electric":
+                            enemyCombat.health -= 0;
+                            break;
+                    }
 
-                    case "nature":
-                        enemyCombat.health -= 0;
-                        break;
-                    
-                    case "electric":
-                        enemyCombat.health -= 0;
-                        break;
-                }
+                    break;
 
-                break;
-            
-            case "electric":
+                case "nature":
 
-                switch (enemyCombat.elementType)
-                {
-                    case "fire":
-                        enemyCombat.health -= 0;
-                        break;
+                    switch (enemyCombat.elementType)
+                    {
+                        case "fire":
+                            enemyCombat.health -= 0;
+                            break;
 
-                    case "water":
-                        enemyCombat.health -= 0;
-                        break;
+                        case "water":
+                            enemyCombat.health -= 0;
+                            break;
 
-                    case "earth":
-                        enemyCombat.health -= 0;
-                        break;
+                        case "earth":
+                            enemyCombat.health -= 0;
+                            break;
 
-                    case "wind":
-                        enemyCombat.health -= 0;
-                        break;
+                        case "wind":
+                            enemyCombat.health -= 0;
+                            break;
 
-                    case "nature":
-                        enemyCombat.health -= 0;
-                        break;
-                    
-                    case "electric":
-                        enemyCombat.health -= 0;
-                        break;
-                }
+                        case "nature":
+                            enemyCombat.health -= 0;
+                            break;
 
-                break;
+                        case "electric":
+                            enemyCombat.health -= 0;
+                            break;
+                    }
+
+                    break;
+
+                case "electric":
+
+                    switch (enemyCombat.elementType)
+                    {
+                        case "fire":
+                            enemyCombat.health -= 0;
+                            break;
+
+                        case "water":
+                            enemyCombat.health -= 0;
+                            break;
+
+                        case "earth":
+                            enemyCombat.health -= 0;
+                            break;
+
+                        case "wind":
+                            enemyCombat.health -= 0;
+                            break;
+
+                        case "nature":
+                            enemyCombat.health -= 0;
+                            break;
+
+                        case "electric":
+                            enemyCombat.health -= 0;
+                            break;
+                    }
+
+                    break;
+            }
         }
     }
 }
