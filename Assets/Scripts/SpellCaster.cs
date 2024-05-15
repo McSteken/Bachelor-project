@@ -59,7 +59,7 @@ public class SpellCaster : MonoBehaviour
 			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
 			if (allHostilesDistances[i].Item2 < 5f && ai_combat.maxHealth > ai_combat.health && ai_combat.team == "Left")
             {
-                ai_combat.health += 3;
+                ai_combat.health += 15f;
             }
 		}
 
@@ -90,7 +90,7 @@ public class SpellCaster : MonoBehaviour
 			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
 			if (allHostilesDistances[i].Item2 < 200f && ai_combat.maxHealth > ai_combat.health && ai_combat.team == "Right")
 			{
-				ai_combat.health += 1f;
+				ai_combat.health += 15f;
 			}
 		}
 		Debug.Log("Right");
@@ -115,7 +115,7 @@ public class SpellCaster : MonoBehaviour
 			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
 			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team != "Right")
 			{
-				ai_combat.health -= 7f;
+				ai_combat.health -= 175f;
 			}
 		}
 	}
@@ -139,11 +139,202 @@ public class SpellCaster : MonoBehaviour
 			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
 			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team != "Left")
 			{
-				ai_combat.health -= 7f;
+				ai_combat.health -= 175f;
 			}
 		}
 	}
+	public void WindSpellRightActive()
+	{
+		towers = GameObject.FindGameObjectsWithTag("Tower");
+		agents = GameObject.FindGameObjectsWithTag("Agent");
 
+		GameObject[] allHostiles = towers.Concat(agents).ToArray();
+
+		(GameObject, float)[] allHostilesDistances = new (GameObject, float)[allHostiles.Length]; // A tuple
+
+		// Calculates the eucledian distance from the agent to all other hostiles
+		for (int i = 0; i < allHostiles.Length; i++)
+		{
+			allHostilesDistances[i] = (allHostiles[i], Vector3.Distance(LightningSpellLeft.transform.position, allHostiles[i].transform.position));
+
+		}
+		for (int i = 0; i < allHostilesDistances.Length; i++)
+		{
+			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
+			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team == "Right")
+			{
+				ai_combat.baseDamage += 30f;
+			}
+		}
+	}
+	public void WindSpellLeftActive()
+	{
+		towers = GameObject.FindGameObjectsWithTag("Tower");
+		agents = GameObject.FindGameObjectsWithTag("Agent");
+
+		GameObject[] allHostiles = towers.Concat(agents).ToArray();
+
+		(GameObject, float)[] allHostilesDistances = new (GameObject, float)[allHostiles.Length]; // A tuple
+
+		// Calculates the eucledian distance from the agent to all other hostiles
+		for (int i = 0; i < allHostiles.Length; i++)
+		{
+			allHostilesDistances[i] = (allHostiles[i], Vector3.Distance(LightningSpellLeft.transform.position, allHostiles[i].transform.position));
+
+		}
+		for (int i = 0; i < allHostilesDistances.Length; i++)
+		{
+			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
+			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team == "Left")
+			{
+				ai_combat.baseDamage += 30f;
+			}
+		}
+	}
+	public void WaterSpellRightActive()
+	{
+		towers = GameObject.FindGameObjectsWithTag("Tower");
+		agents = GameObject.FindGameObjectsWithTag("Agent");
+
+		GameObject[] allHostiles = towers.Concat(agents).ToArray();
+
+		(GameObject, float)[] allHostilesDistances = new (GameObject, float)[allHostiles.Length]; // A tuple
+
+		// Calculates the eucledian distance from the agent to all other hostiles
+		for (int i = 0; i < allHostiles.Length; i++)
+		{
+			allHostilesDistances[i] = (allHostiles[i], Vector3.Distance(LightningSpellLeft.transform.position, allHostiles[i].transform.position));
+
+		}
+		for (int i = 0; i < allHostilesDistances.Length; i++)
+		{
+			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
+			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team == "Right")
+			{
+				ai_combat.health += 150f;
+			}
+		}
+	}
+	public void WaterSpellLeftActive()
+	{
+		towers = GameObject.FindGameObjectsWithTag("Tower");
+		agents = GameObject.FindGameObjectsWithTag("Agent");
+
+		GameObject[] allHostiles = towers.Concat(agents).ToArray();
+
+		(GameObject, float)[] allHostilesDistances = new (GameObject, float)[allHostiles.Length]; // A tuple
+
+		// Calculates the eucledian distance from the agent to all other hostiles
+		for (int i = 0; i < allHostiles.Length; i++)
+		{
+			allHostilesDistances[i] = (allHostiles[i], Vector3.Distance(LightningSpellLeft.transform.position, allHostiles[i].transform.position));
+
+		}
+		for (int i = 0; i < allHostilesDistances.Length; i++)
+		{
+			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
+			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team == "Left")
+			{
+				ai_combat.health += 150f;
+			}
+		}
+	}
+	public void FireSpellRightActive()
+	{
+		towers = GameObject.FindGameObjectsWithTag("Tower");
+		agents = GameObject.FindGameObjectsWithTag("Agent");
+
+		GameObject[] allHostiles = towers.Concat(agents).ToArray();
+
+		(GameObject, float)[] allHostilesDistances = new (GameObject, float)[allHostiles.Length]; // A tuple
+
+		// Calculates the eucledian distance from the agent to all other hostiles
+		for (int i = 0; i < allHostiles.Length; i++)
+		{
+			allHostilesDistances[i] = (allHostiles[i], Vector3.Distance(LightningSpellLeft.transform.position, allHostiles[i].transform.position));
+
+		}
+		for (int i = 0; i < allHostilesDistances.Length; i++)
+		{
+			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
+			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team != "Right")
+			{
+				ai_combat.health -= 18f;
+			}
+		}
+	}
+	public void FireSpellLeftActive()
+	{
+		towers = GameObject.FindGameObjectsWithTag("Tower");
+		agents = GameObject.FindGameObjectsWithTag("Agent");
+
+		GameObject[] allHostiles = towers.Concat(agents).ToArray();
+
+		(GameObject, float)[] allHostilesDistances = new (GameObject, float)[allHostiles.Length]; // A tuple
+
+		// Calculates the eucledian distance from the agent to all other hostiles
+		for (int i = 0; i < allHostiles.Length; i++)
+		{
+			allHostilesDistances[i] = (allHostiles[i], Vector3.Distance(LightningSpellLeft.transform.position, allHostiles[i].transform.position));
+
+		}
+		for (int i = 0; i < allHostilesDistances.Length; i++)
+		{
+			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
+			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team != "Left")
+			{
+				ai_combat.health -= 18f;
+			}
+		}
+	}
+	public void RockSpellRightActive()
+	{
+		towers = GameObject.FindGameObjectsWithTag("Tower");
+		agents = GameObject.FindGameObjectsWithTag("Agent");
+
+		GameObject[] allHostiles = towers.Concat(agents).ToArray();
+
+		(GameObject, float)[] allHostilesDistances = new (GameObject, float)[allHostiles.Length]; // A tuple
+
+		// Calculates the eucledian distance from the agent to all other hostiles
+		for (int i = 0; i < allHostiles.Length; i++)
+		{
+			allHostilesDistances[i] = (allHostiles[i], Vector3.Distance(LightningSpellLeft.transform.position, allHostiles[i].transform.position));
+
+		}
+		for (int i = 0; i < allHostilesDistances.Length; i++)
+		{
+			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
+			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team != "Right")
+			{
+				ai_combat.baseDamage -= 25f;
+			}
+		}
+	}
+	public void RockSpellLeftActive()
+	{
+		towers = GameObject.FindGameObjectsWithTag("Tower");
+		agents = GameObject.FindGameObjectsWithTag("Agent");
+
+		GameObject[] allHostiles = towers.Concat(agents).ToArray();
+
+		(GameObject, float)[] allHostilesDistances = new (GameObject, float)[allHostiles.Length]; // A tuple
+
+		// Calculates the eucledian distance from the agent to all other hostiles
+		for (int i = 0; i < allHostiles.Length; i++)
+		{
+			allHostilesDistances[i] = (allHostiles[i], Vector3.Distance(LightningSpellLeft.transform.position, allHostiles[i].transform.position));
+
+		}
+		for (int i = 0; i < allHostilesDistances.Length; i++)
+		{
+			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
+			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team != "Right")
+			{
+				ai_combat.baseDamage -= 25f;
+			}
+		}
+	}
 
 	public void PositionAdjuster(ref Vector3 pos, string Side)
     {
@@ -202,21 +393,25 @@ public class SpellCaster : MonoBehaviour
 					WindSpellRight.transform.position = pos;
 					clone = Instantiate(WindSpellRight);
 					Destroy(clone, 6);
+					WindSpellRightActive();
 					break;
 				case "Water Spell":  //
 					WaterSpellRight.transform.position = pos;
 					clone = Instantiate(WaterSpellRight);
 					Destroy(clone, 6);
+					WaterSpellRightActive();
 					break;
 				case "Fire Spell":  //
 					FireSpellRight.transform.position = pos;
 					clone = Instantiate(FireSpellRight);
 					Destroy(clone, 6);
+					InvokeRepeating("FireSpellRightActive", 1, 0.33f);
 					break;
 				case "Rock Spell":  //
 					RockSpellRight.transform.position = pos;
 					clone = Instantiate(RockSpellRight);
 					Destroy(clone, 6);
+					RockSpellRightActive();
 					break;
 			}
 		}
@@ -242,21 +437,25 @@ public class SpellCaster : MonoBehaviour
 					WindSpellRight.transform.position = pos;
 					clone = Instantiate(WindSpellRight);
 					Destroy(clone, 6);
+					WindSpellLeftActive();
 					break;
 				case "Water Spell":  //
 					WaterSpellRight.transform.position = pos;
 					clone = Instantiate(WaterSpellRight);
 					Destroy(clone, 6);
+					WaterSpellLeftActive();
 					break;
 				case "Fire Spell":  //
 					FireSpellRight.transform.position = pos;
 					clone = Instantiate(FireSpellRight);
 					Destroy(clone, 6);
+					InvokeRepeating("FireSpellLeftActive", 1, 0.33f);
 					break;
 				case "Rock Spell":  //
 					RockSpellRight.transform.position = pos;
 					clone = Instantiate(RockSpellRight);
 					Destroy(clone, 6);
+					RockSpellLeftActive();
 					break;
 			}
 		}
