@@ -10,6 +10,7 @@ public class WinScreen : MonoBehaviour
 {
     public GameObject WinScreenCanvas;
     public TextMeshProUGUI WinText;
+    public TextMeshProUGUI timeText;
     [SerializeField] GameObject ArucoCanvas;
 
     private GameObject[] towers;
@@ -31,6 +32,8 @@ public class WinScreen : MonoBehaviour
     {
         timeLeft -= Time.deltaTime;
         seconds = (int)timeLeft;
+
+        timeText.text = seconds.ToString();
 
         CheckTowersLeft();
 
