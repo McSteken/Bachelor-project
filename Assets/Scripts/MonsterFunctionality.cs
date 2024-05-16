@@ -138,7 +138,7 @@ public class MonsterFunctionality : MonoBehaviour
 
     public int AssignRandomToDigitalCard(ref GameObject digitalCard)
     {
-        int id = (int)UnityEngine.Random.Range(0.0f, monsterList.Length-1);
+        int id = (int)UnityEngine.Random.Range(0.0f, 29); // cardFetcher.newCardList.Card.Length-1
 
         TextMeshProUGUI nameText = digitalCard.transform.Find("NameText").gameObject.GetComponent<TextMeshProUGUI>();
         TextMeshProUGUI typeText = digitalCard.transform.Find("TypeText").gameObject.GetComponent<TextMeshProUGUI>();
