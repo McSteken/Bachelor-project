@@ -25,6 +25,8 @@ public class MonsterFunctionality : MonoBehaviour
 	SpawnRune temp;
 
 	public GameObject[] monsterList;
+
+    public GameObject spawnEffectObject;
 	
 
 	public void spawnMonster(Vector3 position, int id, string Team)
@@ -72,7 +74,9 @@ public class MonsterFunctionality : MonoBehaviour
                 spawnRotation.y = 0;
             }
 
-            
+
+            GameObject spawnEffect = Instantiate(spawnEffectObject, spawnPosition, spawnRotation);
+            Destroy(spawnEffect, 3);
 
             // Spawns defined monster at "spawnLocation" with rotation set to "spawnRotation". 
             GameObject monsterAI = Instantiate(monsterList[id], spawnPosition, spawnRotation);
