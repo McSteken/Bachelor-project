@@ -18,7 +18,7 @@ public class WinScreen : MonoBehaviour
     private int RightTowers;
 
     int seconds = 0;
-    float timeLeft = 100.0f;
+    float timeLeft = 300.0f;
 
     // Start is called before the first frame update
     void Start()

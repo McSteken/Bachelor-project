@@ -325,7 +325,7 @@ MonoBehaviour:
   team: 
   healthBar: {fileID: 1795733707890058340}
   manaCost: 0
-  locomotion: {fileID: 7687669926840374499, guid: 54555bf5bbc93fc4a85d02682883be6f, type: 3}
+  locomotion: {fileID: 9030824776020504173}
 --- !u!114 &9030824776020504173
 MonoBehaviour:
   m_ObjectHideFlags: 0

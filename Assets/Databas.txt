@@ -73,7 +73,7 @@
       "attackRange": 25,
       "detectRange": 100,
       "movementspeed": 20,
-      "attackSpeed": 0,5,
+      "attackSpeed": 0.5,
       "type": "fire",
       "personality": null,
       "team": null,

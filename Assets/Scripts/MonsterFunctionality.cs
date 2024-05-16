@@ -75,8 +75,7 @@ public class MonsterFunctionality : MonoBehaviour
             }
 
 
-            GameObject spawnEffect = Instantiate(spawnEffectObject, spawnPosition, spawnRotation);
-            Destroy(spawnEffect, 3);
+            
 
             // Spawns defined monster at "spawnLocation" with rotation set to "spawnRotation". 
             GameObject monsterAI = Instantiate(monsterList[id], spawnPosition, spawnRotation);
@@ -86,11 +85,15 @@ public class MonsterFunctionality : MonoBehaviour
             if(manaSystem.cardAffordable(monsterAI.GetComponent<AI_combat>().manaCost, manaSystem.currentManaLeft) && Team != "Left")
             {
                 manaSystem.UseCard(monsterAI.GetComponent<AI_combat>().manaCost,ref manaSystem.currentManaLeft);
-            }
+				GameObject spawnEffect = Instantiate(spawnEffectObject, spawnPosition, spawnRotation);
+				Destroy(spawnEffect, 3);
+			}
             else if (manaSystem.cardAffordable(monsterAI.GetComponent<AI_combat>().manaCost, manaSystem.currentManaRight) && Team != "Right")
             {
                 manaSystem.UseCard(monsterAI.GetComponent<AI_combat>().manaCost,ref manaSystem.currentManaRight);
-            }
+				GameObject spawnEffect = Instantiate(spawnEffectObject, spawnPosition, spawnRotation);
+				Destroy(spawnEffect, 3);
+			}
             else
             {
                 Debug.Log("Not enough mana");

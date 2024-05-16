@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.18122235, g: 0.22682112, b: 0.30734268, a: 1}
+  m_IndirectSpecularColor: {r: 0.18122213, g: 0.22682074, b: 0.30734202, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -1145,12 +1145,12 @@ MonoBehaviour:
   LightningSpellLeft: {fileID: 1652497712994924587, guid: 9d7580bdf7ba1ce42b89599a02171144, type: 3}
   WindSpellRight: {fileID: 5953101486186703057, guid: 189b9430ec262784fb1f68ba88c1cfcc, type: 3}
   WindSpellLeft: {fileID: 5953101486186703057, guid: 189b9430ec262784fb1f68ba88c1cfcc, type: 3}
-  WaterSpellRight: {fileID: 8996420793697280439, guid: 81fe8df4ed9b4f44a8ddbfa357a7dbc4, type: 3}
-  WaterSpellLeft: {fileID: 8996420793697280439, guid: 81fe8df4ed9b4f44a8ddbfa357a7dbc4, type: 3}
-  FireSpellRight: {fileID: 3972540511429797114, guid: 2b7650859ed51b44bb5458f03d92456a, type: 3}
-  FireSpellLeft: {fileID: 6866221993009111178, guid: 618ad15ed073a2f40af23f025c53cb8f, type: 3}
-  RockSpellRight: {fileID: 8996420793697280439, guid: 81fe8df4ed9b4f44a8ddbfa357a7dbc4, type: 3}
-  RockSpellLeft: {fileID: 8996420793697280439, guid: 81fe8df4ed9b4f44a8ddbfa357a7dbc4, type: 3}
+  WaterSpellRight: {fileID: 1763659786740209491, guid: af377ba896786864c82be9aa3015b953, type: 3}
+  WaterSpellLeft: {fileID: 1763659786740209491, guid: af377ba896786864c82be9aa3015b953, type: 3}
+  FireSpellRight: {fileID: 3002730693385550269, guid: f80d4d03a884f9d419c0b717dbc8ebf1, type: 3}
+  FireSpellLeft: {fileID: 3002730693385550269, guid: f80d4d03a884f9d419c0b717dbc8ebf1, type: 3}
+  RockSpellRight: {fileID: 4135250132858611295, guid: 76739b6e537638c48b3633da5020c89f, type: 3}
+  RockSpellLeft: {fileID: 4135250132858611295, guid: 76739b6e537638c48b3633da5020c89f, type: 3}
   RightCursor: {fileID: 7367546166540577006, guid: 76dab07237a26a34ea3af80c22593cb7, type: 3}
   LeftCursor: {fileID: 6311760923491523092, guid: 248d3a48e87bd8c44bb3d5a890e4ff68, type: 3}
 --- !u!1001 &188447448
@@ -13383,6 +13383,7 @@ MonoBehaviour:
   - {fileID: 6860904841775607420, guid: 70ce252e5d4a9e04688788de50a50038, type: 3}
   - {fileID: 8055398181606697551, guid: 7fdf018094a9f5e4284178b241577901, type: 3}
   - {fileID: 3920922156972071162, guid: a1b36a70144e8364d8cf87cffa9ccfc0, type: 3}
+  spawnEffectObject: {fileID: 3972540511429797114, guid: 2b7650859ed51b44bb5458f03d92456a, type: 3}
 --- !u!114 &2052835461
 MonoBehaviour:
   m_ObjectHideFlags: 0
