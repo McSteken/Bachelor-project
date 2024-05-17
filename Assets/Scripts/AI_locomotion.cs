@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
+
 #if UNITY_EDITOR
 using UnityEditor.UI;
 #endif
@@ -11,14 +13,12 @@ using UnityEngine.AI;
 public class AIlocomotion : MonoBehaviour
 {
     NavMeshAgent agent;
+    [SerializeField] AI_combat combat;
 
     private GameObject[] towers;
     private GameObject[] agents;
 
-    public GameObject enemy = null;
-
     public float detectRange;
-    public float attackRange;
 
     // Start is called before the first frame update
     void Start()
@@ -26,99 +26,80 @@ public class AIlocomotion : MonoBehaviour
         towers = GameObject.FindGameObjectsWithTag("Tower");
         agents = GameObject.FindGameObjectsWithTag("Agent");
 
-        if (this.gameObject.tag != "Tower")
+        agent = GetComponent<NavMeshAgent>();
+    }
+
+    // If no tower is found, returns itself
+    (GameObject, float) findClosestEnemy()
+    {
+        agents = GameObject.FindGameObjectsWithTag("Agent");
+
+        (GameObject, float) closestAgent = (this.gameObject, float.MaxValue);
+
+        for (int i = 0; i < agents.Length; i++)
         {
-            agent = GetComponent<NavMeshAgent>();
+            float dist = Vector3.Distance(transform.position, agents[i].transform.position);
+
+            AI_combat ai_combat = agents[i].GetComponent<AI_combat>();
+            AI_combat self = GetComponent<AI_combat>();
+
+            if (dist < closestAgent.Item2 && ai_combat.team != self.team)
+            {
+                closestAgent = (agents[i], dist);
+            }
         }
+
+        return closestAgent;
+    }
+
+    // If no tower is found, returns itself
+    (GameObject, float) findClosestTower()
+    {
+        towers = GameObject.FindGameObjectsWithTag("Tower");
+
+        (GameObject, float) closestTower = (this.gameObject, float.MaxValue);
+
+        for (int i = 0; i < towers.Length; i++)
+        {
+            float dist = Vector3.Distance(transform.position, towers[i].transform.position);
+
+            AI_combat ai_combat = towers[i].GetComponent<AI_combat>();
+            AI_combat self = GetComponent<AI_combat>();
+
+            if (dist < closestTower.Item2 && ai_combat.team != self.team)
+            {
+                closestTower = (towers[i], dist);
+            }
+        }
+
+        return closestTower;
     }
 
     // Update is called once per frame
-    // TODO: Add so that the destination is not updated every frame, unecessary computations
+
     void Update()
     {
-        towers = GameObject.FindGameObjectsWithTag("Tower");
-        agents = GameObject.FindGameObjectsWithTag("Agent");
-
-        GameObject[] allHostiles = towers.Concat(agents).ToArray();
-
-        (GameObject, float)[] allHostilesDistances = new (GameObject, float)[allHostiles.Length]; // A tuple
-
-        // Calculates the eucledian distance from the agent to all other hostiles
-        for (int i = 0; i < allHostiles.Length; i++)
+        if (!combat.inCombat)
         {
-            if (transform.position != allHostiles[i].transform.position) // dont include agent itself
+            agent.isStopped = false; // allows agent to path
+
+            (GameObject, float) closestEnemy = findClosestEnemy();
+
+            if (closestEnemy.Item2 <= detectRange) 
             {
-                allHostilesDistances[i] = (allHostiles[i], Vector3.Distance(transform.position, allHostiles[i].transform.position));
+                agent.destination = closestEnemy.Item1.transform.position;
             }
             else
             {
-                allHostilesDistances[i] = (allHostiles[i], 2e21f); // ser till så att avståndet till sig själv inte ställer till problem
+                (GameObject, float) closestTower = findClosestTower();
+                agent.destination = closestTower.Item1.transform.position;
             }
         }
-
-        // Sorts the hostiles in increasing order of distance
-        Array.Sort(allHostilesDistances, (x, y) => x.Item2.CompareTo(y.Item2));
-
-        int minIndexHostiles = 0;
-        int minIndexTowers = 0;
-
-        for (int i = 0; i < allHostilesDistances.Length; i++)
+        else
         {
-            AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
-            AI_combat self = GetComponent<AI_combat>();
-
-            // Finds closest hostile
-            if (ai_combat.team != self.team)
-            {
-                minIndexHostiles = i;
-                break;
-            }
-        }
-        
-        for (int i = 0; i < allHostilesDistances.Length; i++)
-        {
-            AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
-            AI_combat self = GetComponent<AI_combat>();
-
-            // Finds closest tower
-            if (ai_combat.team != self.team && allHostilesDistances[i].Item1.tag == "Tower")
-            {
-                minIndexTowers = i;
-                break;
-            }
+            agent.isStopped = true; // stops agent from pathing
+            agent.velocity = Vector3.zero; // Stops agent immediately
         }
 
-        // If enemy is within attack range
-        if (allHostilesDistances[minIndexHostiles].Item2 <= attackRange)
-        {
-            enemy = allHostilesDistances[minIndexHostiles].Item1;
-            if (this.gameObject.tag != "Tower")
-            {
-                agent.isStopped = true; // stops agent from pathing
-                agent.velocity = Vector3.zero; // Stops agent immediately
-            }
-        }
-
-        // If no enemy is targeted but one is in range
-        else if (!enemy && allHostilesDistances[minIndexHostiles].Item2 <= detectRange)
-        {
-            if (this.gameObject.tag != "Tower")
-            {
-                agent.destination = allHostilesDistances[minIndexHostiles].Item1.transform.position;
-            }
-        }
-
-        // No enemy is targeted
-        else if (!enemy)
-        {
-            if (this.gameObject.tag != "Tower")
-            {
-                // Agent sets destination to closest tower
-                agent.destination = allHostilesDistances[minIndexTowers].Item1.transform.position;
-
-                // allows the agent to walk again if it was in a fight
-                agent.isStopped = false;
-            }
-        } 
     }
 }

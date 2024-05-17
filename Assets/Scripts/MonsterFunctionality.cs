@@ -115,15 +115,14 @@ public class MonsterFunctionality : MonoBehaviour
             monsterAI.GetComponent<AI_combat>().team = Team;
             monsterAI.GetComponent<AI_combat>().elementType = cardFetcher.newCardList.Card[id].type;
             monsterAI.GetComponent<AI_combat>().health = cardFetcher.newCardList.Card[id].health;
-            monsterAI.GetComponent<AI_combat>().maxHealth = cardFetcher.newCardList.Card[id].health;
             monsterAI.GetComponent<AI_combat>().baseDamage = cardFetcher.newCardList.Card[id].baseDamage;
             
 
             // Sätter base attackrange till 30, om dem har en högre i databasen får dem den. Detta är för att monster intersectar varandra och torn med attack range < 30
-            monsterAI.GetComponent<AIlocomotion>().attackRange = 50;
+            monsterAI.GetComponent<AI_combat>().attackRange = 50;
             if (cardFetcher.newCardList.Card[id].attackRange > 50)
             {
-                monsterAI.GetComponent<AIlocomotion>().attackRange = cardFetcher.newCardList.Card[id].attackRange;
+                monsterAI.GetComponent<AI_combat>().attackRange = cardFetcher.newCardList.Card[id].attackRange;
             }
             
             // [attackSpeed]
