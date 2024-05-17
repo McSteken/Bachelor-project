@@ -35,14 +35,19 @@ public class AIlocomotion : MonoBehaviour
     {
         agents = GameObject.FindGameObjectsWithTag("Agent");
 
-        (GameObject, float) closestAgent = (this.gameObject, float.MaxValue);
-
+        (GameObject, float) closestAgent = (gameObject, float.MaxValue);
+        
         for (int i = 0; i < agents.Length; i++)
         {
             float dist = Vector3.Distance(transform.position, agents[i].transform.position);
 
             AI_combat ai_combat = agents[i].GetComponent<AI_combat>();
             AI_combat self = GetComponent<AI_combat>();
+
+            if (ai_combat == null) // Kan ske om ett monster förstörs medan denna loop körs, ignorera alltså förstörda monster
+            {
+                continue;
+            }
 
             if (dist < closestAgent.Item2 && ai_combat.team != self.team)
             {
@@ -58,7 +63,7 @@ public class AIlocomotion : MonoBehaviour
     {
         towers = GameObject.FindGameObjectsWithTag("Tower");
 
-        (GameObject, float) closestTower = (this.gameObject, float.MaxValue);
+        (GameObject, float) closestTower = (gameObject, float.MaxValue);
 
         for (int i = 0; i < towers.Length; i++)
         {

@@ -228,11 +228,13 @@ public class AI_combat : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        bool noEnemies = false;
+
         Collider[] hitColliders = Physics.OverlapSphere(transform.position, attackRange, LayerMask.GetMask("detectable"));
 
         foreach (var hitCollider in hitColliders)
         {
-            if (hitCollider.gameObject != gameObject) // Avoids itself
+            if (hitCollider.gameObject != gameObject && hitCollider.gameObject.GetComponent<AI_combat>().team != team) // Avoids itself
             {
                 inCombat = true;
 
@@ -243,16 +245,16 @@ public class AI_combat : MonoBehaviour
                 }
                 break;
             }
+            noEnemies = true; // If no enemies are found in loop
         }
 
-        if (hitColliders.Length == 1)
+        if (noEnemies)
         {
             inCombat = false;
         }
 
         if (health <= 0)
         {
-            //locomotion.enemy.GetComponent<AIlocomotion>().enemy = null; // Stops the enemy from referencing destroyed object
             Destroy(this.gameObject);
         }
     }

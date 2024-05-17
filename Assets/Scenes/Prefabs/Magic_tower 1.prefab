@@ -161,7 +161,7 @@ MonoBehaviour:
   healthBar: {fileID: 3796203405867943456}
   manaCost: 0
   inCombat: 0
-  attackRange: 0
+  attackRange: 100
   attackCooldown: 1
 --- !u!65 &2343415580352580209
 BoxCollider:
