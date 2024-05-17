@@ -182,6 +182,10 @@ PrefabInstance:
       value: WaterGolem
       objectReference: {fileID: 0}
     - target: {fileID: 100046, guid: 5b4f683135a567640ac836e07189673d, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 100046, guid: 5b4f683135a567640ac836e07189673d, type: 3}
       propertyPath: m_TagString
       value: Agent
       objectReference: {fileID: 0}
@@ -273,6 +277,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 100046, guid: 5b4f683135a567640ac836e07189673d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 9030824776020504173}
+    - targetCorrespondingSourceObject: {fileID: 100046, guid: 5b4f683135a567640ac836e07189673d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2566877292081629412}
   m_SourcePrefab: {fileID: 100100000, guid: 5b4f683135a567640ac836e07189673d, type: 3}
 --- !u!4 &8055398181606340143 stripped
 Transform:
@@ -325,7 +332,9 @@ MonoBehaviour:
   team: 
   healthBar: {fileID: 1795733707890058340}
   manaCost: 0
-  locomotion: {fileID: 9030824776020504173}
+  inCombat: 0
+  attackRange: 0
+  attackCooldown: 1
 --- !u!114 &9030824776020504173
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -338,6 +347,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04669f41430b85d459a47a815878041e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemy: {fileID: 0}
+  combat: {fileID: 0}
   detectRange: 0
-  attackRange: 0
+--- !u!136 &2566877292081629412
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8055398181606697551}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 1.4
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 2.25, z: 0}

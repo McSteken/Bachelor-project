@@ -26,6 +26,7 @@ public class AIlocomotion : MonoBehaviour
         towers = GameObject.FindGameObjectsWithTag("Tower");
         agents = GameObject.FindGameObjectsWithTag("Agent");
 
+        combat = GetComponent<AI_combat>();
         agent = GetComponent<NavMeshAgent>();
     }
 

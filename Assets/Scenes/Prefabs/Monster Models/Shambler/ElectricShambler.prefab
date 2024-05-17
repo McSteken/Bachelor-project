@@ -134,6 +134,10 @@ PrefabInstance:
       value: ElectricShambler
       objectReference: {fileID: 0}
     - target: {fileID: 100014, guid: 1db38da97b6ad094dbca967f13dd370f, type: 3}
+      propertyPath: m_Layer
+      value: 9
+      objectReference: {fileID: 0}
+    - target: {fileID: 100014, guid: 1db38da97b6ad094dbca967f13dd370f, type: 3}
       propertyPath: m_TagString
       value: Agent
       objectReference: {fileID: 0}
@@ -213,6 +217,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 100014, guid: 1db38da97b6ad094dbca967f13dd370f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7622211497855368676}
+    - targetCorrespondingSourceObject: {fileID: 100014, guid: 1db38da97b6ad094dbca967f13dd370f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -5375526521210537506}
   m_SourcePrefab: {fileID: 100100000, guid: 1db38da97b6ad094dbca967f13dd370f, type: 3}
 --- !u!1 &6860904841775607420 stripped
 GameObject:
@@ -260,7 +267,9 @@ MonoBehaviour:
   team: 
   healthBar: {fileID: 4926506552115239531}
   manaCost: 0
-  locomotion: {fileID: 7622211497855368676}
+  inCombat: 0
+  attackRange: 0
+  attackCooldown: 1
 --- !u!114 &7622211497855368676
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -273,9 +282,31 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04669f41430b85d459a47a815878041e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemy: {fileID: 0}
+  combat: {fileID: 0}
   detectRange: 0
-  attackRange: 0
+--- !u!136 &-5375526521210537506
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6860904841775607420}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.59
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.6, z: 0}
 --- !u!4 &6860904841775772252 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 400014, guid: 1db38da97b6ad094dbca967f13dd370f, type: 3}

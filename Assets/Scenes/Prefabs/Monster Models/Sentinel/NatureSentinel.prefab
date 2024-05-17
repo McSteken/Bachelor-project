@@ -810,7 +810,8 @@ GameObject:
   - component: {fileID: 8757010962867538369}
   - component: {fileID: 7687669926840374499}
   - component: {fileID: 268267910042312777}
-  m_Layer: 0
+  - component: {fileID: -4644644417566368281}
+  m_Layer: 9
   m_Name: NatureSentinel
   m_TagString: Agent
   m_Icon: {fileID: 0}
@@ -889,9 +890,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04669f41430b85d459a47a815878041e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemy: {fileID: 0}
+  combat: {fileID: 0}
   detectRange: 100
-  attackRange: 20
 --- !u!114 &268267910042312777
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -911,7 +911,32 @@ MonoBehaviour:
   team: 
   healthBar: {fileID: 5351826093012194946}
   manaCost: 0
-  locomotion: {fileID: 7687669926840374499}
+  inCombat: 0
+  attackRange: 0
+  attackCooldown: 1
+--- !u!136 &-4644644417566368281
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2700060802551063989}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 1.13
+  m_Height: 1
+  m_Direction: 1
+  m_Center: {x: 0, y: 1.16, z: 0}
 --- !u!1 &2771580347701061522
 GameObject:
   m_ObjectHideFlags: 0
