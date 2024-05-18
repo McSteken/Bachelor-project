@@ -8,7 +8,7 @@ public class ManaSystem : MonoBehaviour
         public reader cardFetcher;    
         public float maxMana = 10;
         public float startingMana = 5;
-        public float passiveManaRegen = 0.001f;
+        public float passiveManaRegen = 1f;
 
         public float manaCost;
 
@@ -39,12 +39,12 @@ public class ManaSystem : MonoBehaviour
     public void RegenerateMana() {
         if (currentManaLeft < maxMana) {
 
-            currentManaLeft += passiveManaRegen;
+            currentManaLeft += passiveManaRegen * Time.deltaTime;
             currentManaLeft = Mathf.Clamp(currentManaLeft, 0f, maxMana);
             UpdateManaUI();
         }
         if(currentManaRight < maxMana) {
-            currentManaRight += passiveManaRegen;
+            currentManaRight += passiveManaRegen * Time.deltaTime;
             currentManaRight = Mathf.Clamp(currentManaRight, 0f, maxMana);
             UpdateManaUI();
         }

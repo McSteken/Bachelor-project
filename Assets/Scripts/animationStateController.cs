@@ -19,7 +19,7 @@ public class animationStateController : MonoBehaviour
     void Update()
     {
 
-        if (locomotion.enemy)
+        if (combat.inCombat)
         {
             animator.SetBool("isAttacking", true);
 

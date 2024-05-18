@@ -114,10 +114,12 @@ public class DigitalCardHandler : MonoBehaviour
                             worldPostion = cam.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, 814.0065f));
                             worldPostion.y = 40;
 
-                            spawner.spawnMonster(worldPostion, leftCards[index].Item2, "Left");
-                            //spawner.spawnMonster(leftCards[index].Item2, leftCards[index].Item1.transform.position);
-
-                            ReplaceCard(ref leftCards, index);
+                            int spawnResult = spawner.spawnMonster(worldPostion, leftCards[index].Item2, "Left");
+                            if (spawnResult == 1)
+                            {
+                                leftCards[index].Item1.SetActive(false);
+                                ReplaceCard(ref leftCards, index);
+                            }
                         }
                         else if(touch.position.x > Screen.width / 2 && rightSelectedCard)
                         {
@@ -129,9 +131,12 @@ public class DigitalCardHandler : MonoBehaviour
                             worldPostion = cam.ScreenToWorldPoint(new Vector3(touch.position.x, touch.position.y, 814.0065f));
                             worldPostion.y = 40;
 
-                            spawner.spawnMonster(worldPostion, rightCards[index].Item2, "Right");
-
-                            ReplaceCard(ref rightCards, index);
+                            int spawnResult = spawner.spawnMonster(worldPostion, rightCards[index].Item2, "Right");
+                            if (spawnResult == 1)
+                            {
+                                rightCards[index].Item1.SetActive(false);
+                                ReplaceCard(ref rightCards, index);
+                            }
                         }
                     }
                     break;
@@ -168,6 +173,16 @@ public class DigitalCardHandler : MonoBehaviour
     {
         // Will run when a card of index has been placed from cards list. Card is then replaced and positioned in the correct position
 
+        StartCoroutine(ReplaceCardWithDelay(cardList, index));
+
+    }
+
+    private IEnumerator ReplaceCardWithDelay(List<(GameObject, int)> cardList, int index)
+    {
+        // Wait for 1 second
+        yield return new WaitForSeconds(1f);
+
+        // Get the old card
         GameObject oldCard = cardList[index].Item1;
 
         // Creates a new card in the same position and rotation as the one being replaced
@@ -180,6 +195,5 @@ public class DigitalCardHandler : MonoBehaviour
         // Destroys the old card and replaces it with the new one in the list
         Destroy(oldCard);
         cardList[index] = (newCard, id);
-
     }
 }
