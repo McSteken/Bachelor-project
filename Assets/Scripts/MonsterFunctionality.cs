@@ -9,6 +9,7 @@ using System;
 using UnityEngine.UI;
 using TMPro;
 using System.Drawing;
+using UnityEngine.UIElements;
 
 public class MonsterFunctionality : MonoBehaviour
 {
@@ -27,6 +28,9 @@ public class MonsterFunctionality : MonoBehaviour
 	public GameObject[] monsterList;
 
     public GameObject spawnEffectObject;
+
+	private List<bool> BoolListLeft;
+	private List<bool> BoolListRight;
 	
 
 	public void spawnMonster(Vector3 position, int id, string Team)
@@ -167,8 +171,10 @@ public class MonsterFunctionality : MonoBehaviour
 		cameraFeed = FindObjectOfType<CameraFeed>();
 
         cam = Camera.main;
-
-    }
+        BoolListRight = new List<bool>(new bool[30]);
+        BoolListLeft = new List<bool>(new bool[30]);
+        
+	}
 
 	// CardFetcher has to be assigned asap so that other scripts can call the spawner
     private void Awake()
@@ -189,9 +195,17 @@ public class MonsterFunctionality : MonoBehaviour
             // Calculates the worldposition from the screenspace
             worldPostion = cam.ScreenToWorldPoint(new Vector3(Screen.width * arucoMarkers[i].Item1.X, Screen.height * arucoMarkers[i].Item1.Y, 814.0065f));
             worldPostion.y = 40;
-            worldPostion.x *= -1;
-
-			spawnMonster(worldPostion, arucoMarkers[i].Item2, Team);
+			worldPostion.x *= -1;
+            if(Team == "Left" && arucoMarkers[i].Item1.X < 0.5 && !BoolListLeft[i])
+            {
+                BoolListLeft[i] = true;
+				spawnMonster(worldPostion, arucoMarkers[i].Item2, Team);
+			}
+			else if(Team =="Right" && arucoMarkers[i].Item1.X > 0.5 && !BoolListRight[i])
+            {
+				BoolListRight[i] = true;
+				spawnMonster(worldPostion, arucoMarkers[i].Item2, Team);
+			}
         }
     }
 
