@@ -237,6 +237,7 @@ public class AI_combat : MonoBehaviour
             if (hitCollider.gameObject != gameObject && hitCollider.gameObject.GetComponent<AI_combat>().team != team) // Avoids itself
             {
                 inCombat = true;
+                noEnemies = false;
 
                 if (Time.time - lastAttackTime > attackCooldown)
                 {

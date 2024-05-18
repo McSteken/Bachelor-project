@@ -28,8 +28,8 @@ public class MonsterFunctionality : MonoBehaviour
 
     public GameObject spawnEffectObject;
 	
-
-	public void spawnMonster(Vector3 position, int id, string Team)
+    // Returns 0 if monster was not able to spawn, otherwise 1
+	public int spawnMonster(Vector3 position, int id, string Team)
 	{
 
         // Generate random id for testing
@@ -85,20 +85,24 @@ public class MonsterFunctionality : MonoBehaviour
             if(manaSystem.cardAffordable(monsterAI.GetComponent<AI_combat>().manaCost, manaSystem.currentManaLeft) && Team != "Left")
             {
                 manaSystem.UseCard(monsterAI.GetComponent<AI_combat>().manaCost,ref manaSystem.currentManaLeft);
+
+                // Particle effect that plays when card is placed
 				GameObject spawnEffect = Instantiate(spawnEffectObject, spawnPosition, spawnRotation);
 				Destroy(spawnEffect, 3);
 			}
             else if (manaSystem.cardAffordable(monsterAI.GetComponent<AI_combat>().manaCost, manaSystem.currentManaRight) && Team != "Right")
             {
                 manaSystem.UseCard(monsterAI.GetComponent<AI_combat>().manaCost,ref manaSystem.currentManaRight);
-				GameObject spawnEffect = Instantiate(spawnEffectObject, spawnPosition, spawnRotation);
+
+                // Particle effect that plays when card is placed
+                GameObject spawnEffect = Instantiate(spawnEffectObject, spawnPosition, spawnRotation);
 				Destroy(spawnEffect, 3);
 			}
             else
             {
                 Debug.Log("Not enough mana");
                 Destroy(monsterAI);
-                return;
+                return 0;
             }
 
             // Makes the monster a child of "Funktionalitet - spelplan"
@@ -132,7 +136,9 @@ public class MonsterFunctionality : MonoBehaviour
 
             Debug.Log("Monster Spawned with id: " + id);
 
+            
         }
+        return 1;
 	}
 
     public int AssignRandomToDigitalCard(ref GameObject digitalCard)
