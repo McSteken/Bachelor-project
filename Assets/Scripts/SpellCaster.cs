@@ -59,7 +59,7 @@ public class SpellCaster : MonoBehaviour
 		for (int i = 0; i < allHostilesDistances.Length; i++)
 		{
 			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
-			if (allHostilesDistances[i].Item2 < 5f && ai_combat.maxHealth > ai_combat.health && ai_combat.team == "Left")
+			if (allHostilesDistances[i].Item2 < 25f && ai_combat.maxHealth > ai_combat.health && ai_combat.team == "Left")
             {
                 ai_combat.health += 15f;
             }
@@ -90,7 +90,7 @@ public class SpellCaster : MonoBehaviour
 		for (int i = 0; i < allHostilesDistances.Length; i++)
 		{
 			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
-			if (allHostilesDistances[i].Item2 < 200f && ai_combat.maxHealth > ai_combat.health && ai_combat.team == "Right")
+			if (allHostilesDistances[i].Item2 < 25f && ai_combat.maxHealth > ai_combat.health && ai_combat.team == "Right")
 			{
 				ai_combat.health += 15f;
 			}
@@ -115,7 +115,7 @@ public class SpellCaster : MonoBehaviour
 		for (int i = 0; i < allHostilesDistances.Length; i++)
 		{
 			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
-			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team != "Right")
+			if (allHostilesDistances[i].Item2 < 25f && ai_combat.team != "Right")
 			{
 				ai_combat.health -= 175f;
 			}
@@ -139,7 +139,7 @@ public class SpellCaster : MonoBehaviour
 		for (int i = 0; i < allHostilesDistances.Length; i++)
 		{
 			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
-			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team != "Left")
+			if (allHostilesDistances[i].Item2 < 25f && ai_combat.team != "Left")
 			{
 				ai_combat.health -= 175f;
 			}
@@ -163,7 +163,7 @@ public class SpellCaster : MonoBehaviour
 		for (int i = 0; i < allHostilesDistances.Length; i++)
 		{
 			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
-			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team == "Right")
+			if (allHostilesDistances[i].Item2 < 25f && ai_combat.team == "Right")
 			{
 				ai_combat.baseDamage += 30f;
 			}
@@ -187,7 +187,7 @@ public class SpellCaster : MonoBehaviour
 		for (int i = 0; i < allHostilesDistances.Length; i++)
 		{
 			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
-			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team == "Left")
+			if (allHostilesDistances[i].Item2 < 25f && ai_combat.team == "Left")
 			{
 				ai_combat.baseDamage += 30f;
 			}
@@ -211,7 +211,7 @@ public class SpellCaster : MonoBehaviour
 		for (int i = 0; i < allHostilesDistances.Length; i++)
 		{
 			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
-			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team == "Right")
+			if (allHostilesDistances[i].Item2 < 25f && ai_combat.team == "Right")
 			{
 				ai_combat.health += 150f;
 			}
@@ -235,7 +235,7 @@ public class SpellCaster : MonoBehaviour
 		for (int i = 0; i < allHostilesDistances.Length; i++)
 		{
 			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
-			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team == "Left")
+			if (allHostilesDistances[i].Item2 < 25f && ai_combat.team == "Left")
 			{
 				ai_combat.health += 150f;
 			}
@@ -259,7 +259,7 @@ public class SpellCaster : MonoBehaviour
 		for (int i = 0; i < allHostilesDistances.Length; i++)
 		{
 			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
-			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team != "Right")
+			if (allHostilesDistances[i].Item2 < 25f && ai_combat.team != "Right")
 			{
 				ai_combat.health -= 18f;
 			}
@@ -283,7 +283,7 @@ public class SpellCaster : MonoBehaviour
 		for (int i = 0; i < allHostilesDistances.Length; i++)
 		{
 			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
-			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team != "Left")
+			if (allHostilesDistances[i].Item2 < 25f && ai_combat.team != "Left")
 			{
 				ai_combat.health -= 18f;
 			}
@@ -307,7 +307,7 @@ public class SpellCaster : MonoBehaviour
 		for (int i = 0; i < allHostilesDistances.Length; i++)
 		{
 			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
-			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team != "Right")
+			if (allHostilesDistances[i].Item2 < 25f && ai_combat.team != "Right")
 			{
 				ai_combat.baseDamage -= 25f;
 			}
@@ -331,7 +331,7 @@ public class SpellCaster : MonoBehaviour
 		for (int i = 0; i < allHostilesDistances.Length; i++)
 		{
 			AI_combat ai_combat = allHostilesDistances[i].Item1.GetComponent<AI_combat>();
-			if (allHostilesDistances[i].Item2 < 5f && ai_combat.team != "Right")
+			if (allHostilesDistances[i].Item2 < 25f && ai_combat.team != "Right")
 			{
 				ai_combat.baseDamage -= 25f;
 			}
