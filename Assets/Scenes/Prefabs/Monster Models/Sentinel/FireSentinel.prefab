@@ -5062,6 +5062,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 642842690225284788, guid: da27204136cce014b9b941d923e49e12, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: e68b7e895b6fd6f4d961f3ad564f0d2b, type: 3}
+    - target: {fileID: 642842690225284788, guid: da27204136cce014b9b941d923e49e12, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 642842690225284788, guid: da27204136cce014b9b941d923e49e12, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 642842690225284788, guid: da27204136cce014b9b941d923e49e12, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4051716931687501935, guid: da27204136cce014b9b941d923e49e12, type: 3}
+      propertyPath: m_PresetInfoIsWorld
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5090336524231771218, guid: da27204136cce014b9b941d923e49e12, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0

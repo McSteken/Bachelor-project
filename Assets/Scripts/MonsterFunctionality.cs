@@ -10,6 +10,7 @@ using UnityEngine.UI;
 using TMPro;
 using System.Drawing;
 using UnityEngine.UIElements;
+using static reader;
 
 public class MonsterFunctionality : MonoBehaviour
 {
@@ -33,6 +34,8 @@ public class MonsterFunctionality : MonoBehaviour
 	public GameObject[] monsterList;
 
     public GameObject spawnEffectObject;
+
+    public GameObject TeamIdentifier;
 
     public int LastPlayedLeft;
     public int LastPlayedRight;
@@ -89,8 +92,19 @@ public class MonsterFunctionality : MonoBehaviour
 
             // Spawns defined monster at "spawnLocation" with rotation set to "spawnRotation". 
             GameObject monsterAI = Instantiate(monsterList[id], spawnPosition, spawnRotation);
-
-            monsterAI.GetComponent<AI_combat>().manaCost = cardFetcher.newCardList.Card[id].mana;
+			//GameObject clone = Instantiate(TeamIdentifier, new Vector3(0, 0, 0), Quaternion.Euler(0, 0, 0)) as GameObject;
+			// clone.transform.SetParent(monsterAI.transform);
+			//clone.transform.localPosition = new Vector3(0,5,0);'
+            if(Team == "Left")
+            {
+				monsterAI.transform.GetComponentInChildren<Graphic>().color = new UnityEngine.Color(253f / 255f, 34f / 255f, 72f / 255f);
+			}
+			
+			else if(Team == "Right")
+            {
+				monsterAI.transform.GetComponentInChildren<Graphic>().color = new UnityEngine.Color(47f/255f, 214f / 255f, 62f / 255f);
+			}
+			monsterAI.GetComponent<AI_combat>().manaCost = cardFetcher.newCardList.Card[id].mana;
 
             if(manaSystem.cardAffordable(monsterAI.GetComponent<AI_combat>().manaCost, manaSystem.currentManaLeft) && Team != "Left")
             {
