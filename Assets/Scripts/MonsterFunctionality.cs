@@ -34,8 +34,8 @@ public class MonsterFunctionality : MonoBehaviour
 
     public GameObject spawnEffectObject;
 
-    public List<bool> boolListLeft;
-    public List<bool> boolListRight;
+    public int LastPlayedLeft;
+    public int LastPlayedRight;
 	
     // Returns 0 if monster was not able to spawn, otherwise 1
 	public int spawnMonster(Vector3 position, int id, string Team)
@@ -112,7 +112,7 @@ public class MonsterFunctionality : MonoBehaviour
             {
                 if(Team == "Right")
                 {
-                    boolListRight[id] = false;
+                    LastPlayedRight = 900;
 					//GameObject noMana = Instantiate(noManaTextRight);
 					//noMana.transform.parent = canvasLocation.transform;
 					//noMana.gameObject.transform.localPosition *= -1;
@@ -120,7 +120,7 @@ public class MonsterFunctionality : MonoBehaviour
 				}
                 else if(Team == "Left")
                 {
-                    boolListLeft[id] = false;
+                    LastPlayedLeft = 900;
 					//GameObject noMana = Instantiate(noManaTextLeft);
 					//noMana.transform.parent = canvasLocation.transform;
 				}
@@ -196,8 +196,8 @@ public class MonsterFunctionality : MonoBehaviour
 		cameraFeed = FindObjectOfType<CameraFeed>();
 
         cam = Camera.main;
-        boolListLeft = new List<bool>(new bool[36]);
-		boolListRight = new List<bool>(new bool[36]);
+        LastPlayedLeft = 900;
+        LastPlayedRight = 900;
 
 	}
 
@@ -221,24 +221,25 @@ public class MonsterFunctionality : MonoBehaviour
             worldPostion = cam.ScreenToWorldPoint(new Vector3(Screen.width * arucoMarkers[i].Item1.X, Screen.height * arucoMarkers[i].Item1.Y, 814.0065f));
             worldPostion.y = 40;
             worldPostion.x *= -1;
-            Debug.Log("HE");
-            if (arucoMarkers[i].Item1.X < 0.5 && Team == "Left" && !boolListLeft[i])
+
+            if (arucoMarkers[i].Item1.X < 0.5 && Team == "Left" && LastPlayedLeft != arucoMarkers[i].Item2)
             {
                 
 				int t = spawnMonster(worldPostion, arucoMarkers[i].Item2, Team);
                 if(t == 1)
                 {
-                    boolListLeft[arucoMarkers[i].Item2] = true;
-                }
+					LastPlayedLeft = arucoMarkers[i].Item2;
+
+				}
 			}
-            else if(arucoMarkers[i].Item1.X > 0.5 && Team == "Right" && !boolListRight[i])
+            else if(arucoMarkers[i].Item1.X > 0.5 && Team == "Right" && LastPlayedRight != arucoMarkers[i].Item2)
             {
                
 				int t = spawnMonster(worldPostion, arucoMarkers[i].Item2, Team);
                 if(t == 1)
                 {
-                    boolListRight[arucoMarkers[i].Item2] = true;
-                }
+					LastPlayedRight = arucoMarkers[i].Item2;
+				}
 			}
 			
         }
