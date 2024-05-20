@@ -29,8 +29,8 @@ public class MonsterFunctionality : MonoBehaviour
 
     public GameObject spawnEffectObject;
 
-	private List<bool> BoolListLeft;
-	private List<bool> BoolListRight;
+    private List<bool> boolListLeft;
+    private List<bool> boolListRight;
 	
     // Returns 0 if monster was not able to spawn, otherwise 1
 	public int spawnMonster(Vector3 position, int id, string Team)
@@ -45,6 +45,7 @@ public class MonsterFunctionality : MonoBehaviour
 
             /* Kallar p� spawnSpell. TODO: G�r att denna endast kallas d� det �r en spell 
 	 	 * och inte ett monster samt best�m team och kalla p� r�tt spawn funktion (left/right).*/
+
             if (Team == "Right")
             {
                 Debug.Log("Right");
@@ -104,6 +105,14 @@ public class MonsterFunctionality : MonoBehaviour
 			}
             else
             {
+                if(Team == "Right")
+                {
+                    boolListRight[id] = false;
+                }
+                else if(Team == "Left")
+                {
+                    boolListLeft[id] = false;
+                }
                 Debug.Log("Not enough mana");
                 Destroy(monsterAI);
                 return 0;
@@ -176,9 +185,9 @@ public class MonsterFunctionality : MonoBehaviour
 		cameraFeed = FindObjectOfType<CameraFeed>();
 
         cam = Camera.main;
-        BoolListRight = new List<bool>(new bool[30]);
-        BoolListLeft = new List<bool>(new bool[30]);
-        
+        boolListLeft = new List<bool>(new bool[36]);
+		boolListRight = new List<bool>(new bool[36]);
+
 	}
 
 	// CardFetcher has to be assigned asap so that other scripts can call the spawner
@@ -200,17 +209,19 @@ public class MonsterFunctionality : MonoBehaviour
             // Calculates the worldposition from the screenspace
             worldPostion = cam.ScreenToWorldPoint(new Vector3(Screen.width * arucoMarkers[i].Item1.X, Screen.height * arucoMarkers[i].Item1.Y, 814.0065f));
             worldPostion.y = 40;
-			worldPostion.x *= -1;
-            if(Team == "Left" && arucoMarkers[i].Item1.X < 0.5 && !BoolListLeft[i])
+            worldPostion.x *= -1;
+            Debug.Log("HE");
+            if (arucoMarkers[i].Item1.X < 0.5 && Team == "Left" && !boolListLeft[i])
             {
-                BoolListLeft[i] = true;
+                boolListLeft[i] = true;
 				spawnMonster(worldPostion, arucoMarkers[i].Item2, Team);
 			}
-			else if(Team =="Right" && arucoMarkers[i].Item1.X > 0.5 && !BoolListRight[i])
+            else if(arucoMarkers[i].Item1.X > 0.5 && Team == "Right" && !boolListRight[i])
             {
-				BoolListRight[i] = true;
+                boolListRight[i] = true;
 				spawnMonster(worldPostion, arucoMarkers[i].Item2, Team);
 			}
+			
         }
     }
 
