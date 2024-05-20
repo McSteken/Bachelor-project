@@ -9,10 +9,16 @@ using System;
 using UnityEngine.UI;
 using TMPro;
 using System.Drawing;
+using UnityEngine.UIElements;
 
 public class MonsterFunctionality : MonoBehaviour
 {
-    private Camera cam;
+    public GameObject noManaTextLeft;
+	public GameObject noManaTextRight;
+    public GameObject canvasLocation;
+	
+
+	private Camera cam;
 
 	public GameObject prefabLocation;
 
@@ -107,11 +113,17 @@ public class MonsterFunctionality : MonoBehaviour
                 if(Team == "Right")
                 {
                     boolListRight[id] = false;
-                }
+					//GameObject noMana = Instantiate(noManaTextRight);
+					//noMana.transform.parent = canvasLocation.transform;
+					//noMana.gameObject.transform.localPosition *= -1;
+
+				}
                 else if(Team == "Left")
                 {
                     boolListLeft[id] = false;
-                }
+					//GameObject noMana = Instantiate(noManaTextLeft);
+					//noMana.transform.parent = canvasLocation.transform;
+				}
                 Debug.Log("Not enough mana");
                 Destroy(monsterAI);
                 return 0;
