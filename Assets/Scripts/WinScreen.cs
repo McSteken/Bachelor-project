@@ -9,8 +9,9 @@ using UnityEngine.SceneManagement;
 public class WinScreen : MonoBehaviour
 {
     public GameObject WinScreenCanvas;
-    public TextMeshProUGUI WinText;
-    public TextMeshProUGUI timeText;
+    public TextMeshProUGUI WinTextLeft;
+	public TextMeshProUGUI WinTextRight;
+	public TextMeshProUGUI timeText;
     [SerializeField] GameObject ArucoCanvas;
 
     private GameObject[] towers;
@@ -67,14 +68,16 @@ public class WinScreen : MonoBehaviour
             if (LeftTowers == 0)
             {
                 WinScreenCanvas.SetActive(true);
-                WinText.text = "Right player has won!";
-                Time.timeScale = 0f;
+                WinTextLeft.text = "You Lost! :(";
+				WinTextRight.text = "You Won! :D";
+				Time.timeScale = 0f;
             }
             else if (RightTowers == 0)
             {
                 WinScreenCanvas.SetActive(true);
-                WinText.text = "Left player has won!";
-                Time.timeScale = 0f;
+                WinTextLeft.text = "You Won! :D";
+				WinTextRight.text = "You Lost! :(";
+				Time.timeScale = 0f;
             }
 
             else if (timeLeft <= 0)
@@ -82,20 +85,23 @@ public class WinScreen : MonoBehaviour
                 if (LeftTowers < RightTowers)
                 {
                     WinScreenCanvas.SetActive(true);
-                    WinText.text = "Right player has won!";
-                    Time.timeScale = 0f;
+					WinTextLeft.text = "You Lost! :(";
+					WinTextRight.text = "You Won! :D";
+					Time.timeScale = 0f;
                 }
                 else if (RightTowers < LeftTowers)
                 {
                     WinScreenCanvas.SetActive(true);
-                    WinText.text = "Left player has won!";
-                    Time.timeScale = 0f;
+					WinTextLeft.text = "You Won! :D";
+					WinTextRight.text = "You Lost! :(";
+					Time.timeScale = 0f;
                 }
                 else if (RightTowers == LeftTowers)
                 {
                     WinScreenCanvas.SetActive(true);
-                    WinText.text = "It is a tie!";
-                    Time.timeScale = 0f;
+					WinTextLeft.text = "It's a Tie! :|";
+					WinTextRight.text = "It's a Tie! :|";
+					Time.timeScale = 0f;
                 }
             }
 
