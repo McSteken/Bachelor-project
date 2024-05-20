@@ -9,6 +9,18 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: a21cd1aaa86674641bd4b4e75171b09b, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a21cd1aaa86674641bd4b4e75171b09b, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a21cd1aaa86674641bd4b4e75171b09b, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a21cd1aaa86674641bd4b4e75171b09b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
       objectReference: {fileID: 0}
@@ -47,6 +59,10 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: a21cd1aaa86674641bd4b4e75171b09b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: a21cd1aaa86674641bd4b4e75171b09b, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: a21cd1aaa86674641bd4b4e75171b09b, type: 3}
       propertyPath: m_Name
@@ -133,9 +149,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04669f41430b85d459a47a815878041e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemy: {fileID: 0}
+  combat: {fileID: 0}
   detectRange: 100
-  attackRange: 20
 --- !u!114 &3331715632116657841
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -155,4 +170,6 @@ MonoBehaviour:
   team: Left
   healthBar: {fileID: 294043347561769660, guid: 370730dcd780d444a80bc365521b4109, type: 3}
   manaCost: 0
-  locomotion: {fileID: 9099686776609875802, guid: 370730dcd780d444a80bc365521b4109, type: 3}
+  inCombat: 0
+  attackRange: 0
+  attackCooldown: 1
