@@ -28,8 +28,8 @@ public class MonsterFunctionality : MonoBehaviour
 
     public GameObject spawnEffectObject;
 
-    private List<bool> boolListLeft;
-    private List<bool> boolListRight;
+    public List<bool> boolListLeft;
+    public List<bool> boolListRight;
 	
     // Returns 0 if monster was not able to spawn, otherwise 1
 	public int spawnMonster(Vector3 position, int id, string Team)
@@ -212,13 +212,21 @@ public class MonsterFunctionality : MonoBehaviour
             Debug.Log("HE");
             if (arucoMarkers[i].Item1.X < 0.5 && Team == "Left" && !boolListLeft[i])
             {
-                boolListLeft[i] = true;
-				spawnMonster(worldPostion, arucoMarkers[i].Item2, Team);
+                
+				int t = spawnMonster(worldPostion, arucoMarkers[i].Item2, Team);
+                if(t == 1)
+                {
+                    boolListLeft[arucoMarkers[i].Item2] = true;
+                }
 			}
             else if(arucoMarkers[i].Item1.X > 0.5 && Team == "Right" && !boolListRight[i])
             {
-                boolListRight[i] = true;
-				spawnMonster(worldPostion, arucoMarkers[i].Item2, Team);
+               
+				int t = spawnMonster(worldPostion, arucoMarkers[i].Item2, Team);
+                if(t == 1)
+                {
+                    boolListRight[arucoMarkers[i].Item2] = true;
+                }
 			}
 			
         }
