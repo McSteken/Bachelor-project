@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.18122235, g: 0.22682112, b: 0.30734268, a: 1}
+  m_IndirectSpecularColor: {r: 0.18122195, g: 0.22682035, b: 0.30734152, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -4776,6 +4776,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1016429569}
   - component: {fileID: 1016429568}
+  - component: {fileID: 1016429570}
   m_Layer: 0
   m_Name: Music
   m_TagString: Untagged
@@ -4894,6 +4895,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1016429570
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1016429567}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates: []
 --- !u!4 &1036736314 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1453077329581725352, guid: f7141bbcfacbd534ab957f719927b872, type: 3}
@@ -13699,6 +13713,7 @@ GameObject:
   - component: {fileID: 2052835458}
   - component: {fileID: 2052835460}
   - component: {fileID: 2052835461}
+  - component: {fileID: 2052835462}
   m_Layer: 0
   m_Name: Monster
   m_TagString: Untagged
@@ -13736,6 +13751,8 @@ MonoBehaviour:
   noManaTextLeft: {fileID: 0}
   noManaTextRight: {fileID: 0}
   canvasLocation: {fileID: 0}
+  spawnSound: {fileID: 8300000, guid: fc1fc2a2baa31734eab12d6e5465e918, type: 3}
+  noManaSound: {fileID: 8300000, guid: f4d45562613b2234d9bbdf1fc43b87f6, type: 3}
   prefabLocation: {fileID: 2013192609540856705, guid: 2a43bd52a4ebfbf41b2669daed6c94e4, type: 3}
   cardFetcher: {fileID: 2052835461}
   manaSystem: {fileID: 0}
@@ -13789,6 +13806,102 @@ MonoBehaviour:
   db: {fileID: 4900000, guid: f8ae71e6b6f9d1c459e701b5590aac87, type: 3}
   newCardList:
     Card: []
+--- !u!82 &2052835462
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2052835457}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &2080641141
 GameObject:
   m_ObjectHideFlags: 0

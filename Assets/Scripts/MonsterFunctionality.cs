@@ -18,6 +18,10 @@ public class MonsterFunctionality : MonoBehaviour
 	public GameObject noManaTextRight;
     public GameObject canvasLocation;
 	
+    [SerializeField] private AudioClip spawnSound;
+    [SerializeField] private AudioClip noManaSound;
+
+    private AudioSource audioSource;
 
 	private Camera cam;
 
@@ -110,6 +114,9 @@ public class MonsterFunctionality : MonoBehaviour
             {
                 manaSystem.UseCard(monsterAI.GetComponent<AI_combat>().manaCost,ref manaSystem.currentManaLeft);
 
+                // Plays sound when card is placed
+                audioSource.PlayOneShot(spawnSound);
+
                 // Particle effect that plays when card is placed
 				GameObject spawnEffect = Instantiate(spawnEffectObject, spawnPosition, spawnRotation);
 				Destroy(spawnEffect, 3);
@@ -117,6 +124,9 @@ public class MonsterFunctionality : MonoBehaviour
             else if (manaSystem.cardAffordable(monsterAI.GetComponent<AI_combat>().manaCost, manaSystem.currentManaRight) && Team != "Right")
             {
                 manaSystem.UseCard(monsterAI.GetComponent<AI_combat>().manaCost,ref manaSystem.currentManaRight);
+
+                // Plays sound when card is placed
+                audioSource.PlayOneShot(spawnSound);
 
                 // Particle effect that plays when card is placed
                 GameObject spawnEffect = Instantiate(spawnEffectObject, spawnPosition, spawnRotation);
@@ -140,6 +150,7 @@ public class MonsterFunctionality : MonoBehaviour
 				}
                 Debug.Log("Not enough mana");
                 Destroy(monsterAI);
+                audioSource.PlayOneShot(noManaSound);
                 return 0;
             }
 
@@ -213,6 +224,7 @@ public class MonsterFunctionality : MonoBehaviour
         LastPlayedLeft = 900;
         LastPlayedRight = 900;
 
+        audioSource = GetComponent<AudioSource>();
 	}
 
 	// CardFetcher has to be assigned asap so that other scripts can call the spawner
