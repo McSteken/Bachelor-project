@@ -21,6 +21,13 @@ public class WinScreen : MonoBehaviour
     int seconds = 0;
     float timeLeft = 300.0f;
 
+
+    [SerializeField] AudioClip winMusic;
+    [SerializeField] AudioClip clockTickingSound;
+    [SerializeField] AudioSource audioSource;
+
+    [SerializeField] AudioSource musicAudioSource;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -33,6 +40,11 @@ public class WinScreen : MonoBehaviour
     {
         timeLeft -= Time.deltaTime;
         seconds = (int)timeLeft;
+
+        if (timeLeft < 10f && timeLeft > 0f && !audioSource.isPlaying)
+        {
+            audioSource.PlayOneShot(clockTickingSound);
+        }
 
         timeText.text = seconds.ToString();
 
@@ -67,6 +79,9 @@ public class WinScreen : MonoBehaviour
         {
             if (LeftTowers == 0)
             {
+                musicAudioSource.Stop();
+                audioSource.PlayOneShot(winMusic);
+
                 WinScreenCanvas.SetActive(true);
                 WinTextLeft.text = "You Lost! :(";
 				WinTextRight.text = "You Won! :D";
@@ -74,6 +89,9 @@ public class WinScreen : MonoBehaviour
             }
             else if (RightTowers == 0)
             {
+                musicAudioSource.Stop();
+                audioSource.PlayOneShot(winMusic);
+
                 WinScreenCanvas.SetActive(true);
                 WinTextLeft.text = "You Won! :D";
 				WinTextRight.text = "You Lost! :(";
@@ -82,6 +100,9 @@ public class WinScreen : MonoBehaviour
 
             else if (timeLeft <= 0)
             {
+                musicAudioSource.Stop();
+                audioSource.PlayOneShot(winMusic);
+
                 if (LeftTowers < RightTowers)
                 {
                     WinScreenCanvas.SetActive(true);
