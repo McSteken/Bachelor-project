@@ -118,6 +118,7 @@ public class DigitalCardHandler : MonoBehaviour
                             if (spawnResult == 1)
                             {
                                 leftCards[index].Item1.SetActive(false);
+                                leftSelectedCard = null; // Stops card from being spammed
                                 ReplaceCard(ref leftCards, index);
                             }
                         }
@@ -135,6 +136,7 @@ public class DigitalCardHandler : MonoBehaviour
                             if (spawnResult == 1)
                             {
                                 rightCards[index].Item1.SetActive(false);
+                                rightSelectedCard = null; // Stops card from being spammed
                                 ReplaceCard(ref rightCards, index);
                             }
                         }

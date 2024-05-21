@@ -169,6 +169,7 @@ public class MonsterFunctionality : MonoBehaviour
             monsterAI.GetComponent<AI_combat>().elementType = cardFetcher.newCardList.Card[id].type;
             monsterAI.GetComponent<AI_combat>().health = cardFetcher.newCardList.Card[id].health;
             monsterAI.GetComponent<AI_combat>().baseDamage = cardFetcher.newCardList.Card[id].baseDamage;
+            monsterAI.GetComponent<AI_combat>().attackCooldown = (1 / (float)cardFetcher.newCardList.Card[id].attackSpeed) * UnityEngine.Random.Range(0.95f, 1.0f);
             
 
             // Sätter base attackrange till 30, om dem har en högre i databasen får dem den. Detta är för att monster intersectar varandra och torn med attack range < 30
